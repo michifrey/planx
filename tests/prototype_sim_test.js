@@ -42,11 +42,48 @@ for (const seed of seeds) {
   const dt = 1 / 20;
   const seen = { buildings: new Set(), units: new Set(), tech: 1, maxUnits: 0, combat: false };
   let steps = 0;
+  // Gelände: Höhenstufen vorhanden, Rampen angelegt, beide Starts über Rampen verbunden
+  const W = ctx.PX.RULES.MAP_W;
+  const levels = new Set(game.level);
+  if (levels.size < 2) fail(`seed ${seed}: keine Höhenstufen erzeugt`);
+  if (!game.ramp.some((r) => r)) fail(`seed ${seed}: keine Rampen erzeugt`);
+  {
+    const unitTile = (o) => { const u = game.entities.find((e) => e.kind === 'unit' && e.owner === o); return { x: Math.floor(u.x), y: Math.floor(u.y) }; };
+    const a = unitTile(0), b = unitTile(1);
+    const seen2 = new Uint8Array(game.level.length), stack = [a.y * W + a.x];
+    seen2[stack[0]] = 1;
+    let ok = false;
+    while (stack.length) {
+      const c = stack.pop(), x = c % W, y = (c / W) | 0;
+      if (x === b.x && y === b.y) { ok = true; break; }
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy, k = ny * W + nx;
+        if (seen2[k] || !Sim.canStep(game, x, y, nx, ny, true)) continue;
+        seen2[k] = 1; stack.push(k);
+      }
+    }
+    if (!ok) fail(`seed ${seed}: Startpunkte nicht über Rampen verbunden`);
+  }
+  const lastTile = new Map();
   const t0 = Date.now();
   while (game.t < minutes * 60 && game.winner == null) {
     Sim.step(game, dt);
     steps++;
     if (game.fx.some((f) => f.type === 'shot' || f.type === 'shell')) seen.combat = true;
+    // Höhenwechsel nur über Rampen (keine Sprünge über Klippen)
+    for (const e of game.entities) {
+      if (e.kind !== 'unit' || e.def.air) continue;
+      const k = Math.floor(e.y) * W + Math.floor(e.x), prev = lastTile.get(e.id);
+      lastTile.set(e.id, k);
+      if (prev === undefined || prev === k) continue;
+      const la = game.level[prev], lb = game.level[k];
+      if (la === lb) continue;
+      const low = la < lb ? prev : k;
+      if (Math.abs(la - lb) !== 1 || !game.ramp[low]) {
+        seen.cliffJumps = (seen.cliffJumps || 0) + 1;
+        if (seen.cliffJumps <= 3) fail(`seed ${seed}: ${e.type} wechselt ohne Rampe die Höhe (${prev % W},${(prev / W) | 0} -> ${k % W},${(k / W) | 0})`);
+      }
+    }
     if (steps % 200 === 0) {
       for (const e of game.entities) {
         if (!Number.isFinite(e.x) || !Number.isFinite(e.y) || !Number.isFinite(e.hp)) fail(`seed ${seed}: ungültige Position/Struktur bei ${e.type}`);

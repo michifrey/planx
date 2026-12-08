@@ -57,6 +57,7 @@ PX.Sim = (function () {
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
+  var DIRS = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, SQRT2], [1, -1, SQRT2], [-1, 1, SQRT2], [-1, -1, SQRT2]];
   function idx(x, y) { return y * W + x; }
   function inMap(x, y) { return x >= 0 && y >= 0 && x < W && y < H; }
   function dist(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); }
@@ -71,19 +72,59 @@ PX.Sim = (function () {
   }
 
   // ---------- Karte ----------
+  // Höhenstufen: game.level (0–2) je Feld, game.ramp = 1 für Rampenfelder (auf der unteren Stufe),
+  // game.rampDir = Richtung zur höheren Stufe (Index in DIRS 0–3).
+  // Ein Schritt zwischen zwei orthogonalen Nachbarn ist erlaubt, wenn beide gleich hoch sind oder
+  // das untere Feld eine Rampe ist und der Höhenunterschied genau 1 beträgt.
+  function stepOk(game, a, b, orth) {
+    var la = game.level[a], lb = game.level[b];
+    if (la === lb) return true;
+    if (!orth || (la - lb !== 1 && lb - la !== 1)) return false;
+    return game.ramp[la < lb ? a : b] === 1;
+  }
+  // Diagonale Schritte: beide L-Wege müssen begehbar sein (strict) bzw. einer genügt (lenient)
+  function diagOk(game, x, y, dx, dy, strict) {
+    var c = idx(x, y), h = idx(x + dx, y), v = idx(x, y + dy), d = idx(x + dx, y + dy);
+    var p1 = stepOk(game, c, h, true) && stepOk(game, h, d, true);
+    var p2 = stepOk(game, c, v, true) && stepOk(game, v, d, true);
+    return strict ? p1 && p2 : p1 || p2;
+  }
+  function levelAt(game, x, y) {
+    var tx = Math.floor(x), ty = Math.floor(y);
+    if (!inMap(tx, ty)) return 0;
+    return game.level[idx(tx, ty)];
+  }
+  // Durchgehende Höhe (in Stufen) für Darstellung und Sichtlinie: Rampen steigen linear an
+  function heightAt(game, x, y) {
+    var tx = Math.floor(x), ty = Math.floor(y);
+    if (!inMap(tx, ty)) return 0;
+    var i = idx(tx, ty), l = game.level[i];
+    if (!game.ramp[i]) return l;
+    var fx = x - tx, fy = y - ty, f;
+    switch (game.rampDir[i]) {
+      case 0: f = fx; break; case 1: f = 1 - fx; break; case 2: f = fy; break; default: f = 1 - fy;
+    }
+    return l + f;
+  }
+
   function genMap(game) {
     var rng = game.rng;
     var terrain = game.terrain = new Uint8Array(W * H);
     var amount = game.amount = new Float32Array(W * H);
+    var level = game.level = new Uint8Array(W * H);
+    var ramp = game.ramp = new Uint8Array(W * H);
+    var rampDir = game.rampDir = new Uint8Array(W * H);
     var starts = game.starts = [{ x: 13, y: H - 13 }, { x: W - 14, y: 12 }];
 
     function mirror(x, y) { return { x: W - 1 - x, y: H - 1 - y }; }
+    function mi(i) { return W * H - 1 - i; }
     function blob(cx, cy, r, type, amt) {
+      var cl = level[idx(Math.round(cx), Math.round(cy))];
       for (var y = Math.floor(cy - r - 1); y <= cy + r + 1; y++)
         for (var x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
           if (!inMap(x, y)) continue;
           var d = dist(x, y, cx, cy) + (rng() - 0.5) * 1.1;
-          if (d <= r) { terrain[idx(x, y)] = type; amount[idx(x, y)] = amt; }
+          if (d <= r) { terrain[idx(x, y)] = type; amount[idx(x, y)] = amt; if (type !== T.ROCK) level[idx(x, y)] = cl; }
         }
     }
     function bothBlob(cx, cy, r, type, amt) {
@@ -92,27 +133,62 @@ PX.Sim = (function () {
       blob(m.x, m.y, r, type, amt);
     }
     function nearStart(x, y, r) { return starts.some(function (s) { return dist(x, y, s.x, s.y) < r; }); }
+    function noise(scale) {
+      var gw = Math.ceil(W / scale) + 2, gh = Math.ceil(H / scale) + 2, g = new Float32Array(gw * gh);
+      for (var i = 0; i < g.length; i++) g[i] = rng();
+      return function (x, y) {
+        var fx = x / scale, fy = y / scale, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
+        tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        var a = g[iy * gw + ix], b = g[iy * gw + ix + 1], c = g[(iy + 1) * gw + ix], d = g[(iy + 1) * gw + ix + 1];
+        return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+      };
+    }
 
-    // Felsgruppen
+    // 1) Höhenstufen aus symmetrischem Rauschen
+    var n1 = noise(15), n2 = noise(6);
+    var raw = new Float32Array(W * H);
+    for (var y0 = 0; y0 < H; y0++)
+      for (var x0 = 0; x0 < W; x0++) raw[idx(x0, y0)] = n1(x0, y0) * 0.72 + n2(x0, y0) * 0.28;
+    for (var i0 = 0; i0 < W * H; i0++) {
+      var v = (raw[i0] + raw[mi(i0)]) / 2;
+      var x1 = i0 % W, y1 = (i0 / W) | 0;
+      var dc = dist(x1, y1, W / 2, H / 2) / (W / 2);
+      v -= 0.06 * Math.max(0, 0.5 - dc);           // Mitte eher tief
+      level[i0] = v > R.HEIGHT.high ? 2 : v > R.HEIGHT.mid ? 1 : 0;
+      var ds = Math.min(dist(x1, y1, starts[0].x, starts[0].y), dist(x1, y1, starts[1].x, starts[1].y));
+      if (ds < R.HEIGHT.plateau) level[i0] = 1;      // Startplateau
+      else if (ds < R.HEIGHT.plateau + 4 && level[i0] === 2) level[i0] = 1;
+    }
+    // Glätten: Einzelfelder und Zacken entfernen (Mehrheitsfilter, symmetrisch)
+    for (var pass = 0; pass < 2; pass++) {
+      var copy = level.slice();
+      for (var yy = 1; yy < H - 1; yy++)
+        for (var xx = 1; xx < W - 1; xx++) {
+          var cnt = [0, 0, 0], k0 = idx(xx, yy);
+          for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) cnt[copy[k0 + oy * W + ox]]++;
+          var own = copy[k0];
+          if (cnt[own] < 4) { var best = own; for (var l = 0; l < 3; l++) if (cnt[l] > cnt[best]) best = l; level[k0] = best; }
+        }
+    }
+
+    // 2) Felsgruppen
     var placed = 0, guard = 0;
-    while (placed < 26 && guard++ < 500) {
+    while (placed < 18 && guard++ < 500) {
       var x = 4 + rng() * (W - 8), y = 4 + rng() * (H - 8);
       if (nearStart(x, y, 15)) continue;
       var m = mirror(x, y);
       if (nearStart(m.x, m.y, 15)) continue;
-      bothBlob(x, y, 1.5 + rng() * 2.8, T.ROCK, 0);
+      bothBlob(x, y, 1.3 + rng() * 2.2, T.ROCK, 0);
       placed++;
     }
-    // Ränder als Felsrand
     for (var i = 0; i < W; i++) { terrain[idx(i, 0)] = T.ROCK; terrain[idx(i, H - 1)] = T.ROCK; }
     for (var j = 0; j < H; j++) { terrain[idx(0, j)] = T.ROCK; terrain[idx(W - 1, j)] = T.ROCK; }
 
-    // Lagerstätten nahe den Startpunkten (gespiegelt)
+    // 3) Lagerstätten (übernehmen die Höhe ihres Zentrums)
     var s = starts[0];
     bothBlob(s.x + 9, s.y - 2, 1.9, T.ORE, R.DEPOSIT.ore);
     bothBlob(s.x + 1, s.y - 10, 1.6, T.CRYSTAL, R.DEPOSIT.crystal);
     bothBlob(s.x - 6, s.y - 6, 1.7, T.ICE, R.DEPOSIT.ice);
-    // Ausbaufelder Richtung Mitte
     bothBlob(s.x + 22, s.y - 6, 2.1, T.ORE, R.DEPOSIT.ore * 1.3);
     bothBlob(s.x + 4, s.y - 26, 2.1, T.ORE, R.DEPOSIT.ore * 1.3);
     bothBlob(s.x + 20, s.y - 18, 1.6, T.CRYSTAL, R.DEPOSIT.crystal * 1.4);
@@ -123,43 +199,120 @@ PX.Sim = (function () {
     starts.forEach(function (st) {
       for (var y = st.y - 4; y <= st.y + 4; y++)
         for (var x = st.x - 4; x <= st.x + 4; x++)
-          if (inMap(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1) { terrain[idx(x, y)] = T.GROUND; amount[idx(x, y)] = 0; }
+          if (inMap(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1) { terrain[idx(x, y)] = T.GROUND; amount[idx(x, y)] = 0; level[idx(x, y)] = 1; }
     });
 
-    // Verbindung sicherstellen: Felsen entfernen, bis beide Starts verbunden sind
-    var tries = 0;
-    while (!connected(terrain, starts[0], starts[1]) && tries++ < 400) {
-      var cx = 2 + Math.floor(rng() * (W - 4)), cy = 2 + Math.floor(rng() * (H - 4));
-      for (var yy = cy - 3; yy <= cy + 3; yy++)
-        for (var xx = cx - 3; xx <= cx + 3; xx++) {
-          if (xx <= 0 || yy <= 0 || xx >= W - 1 || yy >= H - 1) continue;
-          if (terrain[idx(xx, yy)] === T.ROCK) terrain[idx(xx, yy)] = T.GROUND;
-          var mm = mirror(xx, yy);
-          if (terrain[idx(mm.x, mm.y)] === T.ROCK) terrain[idx(mm.x, mm.y)] = T.GROUND;
+    // 4) Rampen: so lange verbinden, bis alle begehbaren Gebiete zusammenhängen
+    function open(i) { return terrain[i] !== T.ROCK; }
+    function regions() {
+      var reg = new Int32Array(W * H).fill(-1), sizes = [], stack = [];
+      for (var st = 0; st < W * H; st++) {
+        if (!open(st) || reg[st] >= 0) continue;
+        var id = sizes.length, n = 0;
+        reg[st] = id; stack.push(st);
+        while (stack.length) {
+          var c = stack.pop(), cx = c % W, cy = (c / W) | 0; n++;
+          for (var k = 0; k < 4; k++) {
+            var nx = cx + DIRS[k][0], ny = cy + DIRS[k][1];
+            if (!inMap(nx, ny)) continue;
+            var nk = idx(nx, ny);
+            if (reg[nk] >= 0 || !open(nk) || !stepOk(game, c, nk, true)) continue;
+            reg[nk] = id; stack.push(nk);
+          }
         }
+        sizes.push(n);
+      }
+      return { reg: reg, sizes: sizes };
     }
-  }
-  function connected(terrain, a, b) {
-    var seen = new Uint8Array(W * H), stack = [idx(a.x, a.y)];
-    seen[stack[0]] = 1;
-    while (stack.length) {
-      var c = stack.pop(), x = c % W, y = (c / W) | 0;
-      if (x === b.x && y === b.y) return true;
-      var n = [c - 1, c + 1, c - W, c + W];
-      for (var i = 0; i < 4; i++) {
-        var k = n[i];
-        if (k < 0 || k >= W * H || seen[k] || terrain[k] === T.ROCK) continue;
-        if ((i === 0 && x === 0) || (i === 1 && x === W - 1)) continue;
-        seen[k] = 1; stack.push(k);
+    // Kandidat: 3 breite Kante, unteres Feld + Zugang davor auf Stufe L, obere Felder auf L+1
+    function rampCandidates(filter) {
+      var out = [];
+      for (var y = 2; y < H - 2; y++)
+        for (var x = 2; x < W - 2; x++) {
+          var lo = idx(x, y), L = level[lo];
+          if (!open(lo) || ramp[lo] || terrain[lo] !== T.GROUND) continue;
+          for (var k = 0; k < 4; k++) {
+            var dx = DIRS[k][0], dy = DIRS[k][1], px = dy, py = dx, ok = true;
+            for (var w = -1; w <= 1 && ok; w++) {
+              var ax = x + px * w, ay = y + py * w;
+              if (!inMap(ax + dx, ay + dy) || !inMap(ax - dx, ay - dy)) { ok = false; break; }
+              var a = idx(ax, ay), up = idx(ax + dx, ay + dy), back = idx(ax - dx, ay - dy);
+              if (level[a] !== L || !open(a) || terrain[a] !== T.GROUND || ramp[a]) ok = false;
+              else if (level[up] !== L + 1 || !open(up)) ok = false;
+              else if (level[back] !== L || !open(back)) ok = false;
+            }
+            if (ok && (!filter || filter(lo, idx(x + dx, y + dy)))) out.push({ x: x, y: y, k: k });
+          }
+        }
+      return out;
+    }
+    function carve(c) {
+      var dx = DIRS[c.k][0], dy = DIRS[c.k][1], px = dy, py = dx;
+      for (var w = -1; w <= 1; w++) {
+        var a = idx(c.x + px * w, c.y + py * w);
+        ramp[a] = 1; rampDir[a] = c.k;
+        var b = mi(a);
+        ramp[b] = 1; rampDir[b] = c.k ^ 1;        // gespiegelt: Richtung umkehren (0↔1, 2↔3)
       }
     }
-    return false;
+    var ramps = [];
+    function farFromRamps(c, d) { return ramps.every(function (r) { return dist(r.x, r.y, c.x, c.y) > d && dist(W - 1 - r.x, H - 1 - r.y, c.x, c.y) > d; }); }
+    for (var round = 0; round < 60; round++) {
+      var rg = regions(), home = rg.reg[idx(starts[0].x, starts[0].y)];
+      var missing = false;
+      for (var q = 0; q < rg.sizes.length; q++) if (q !== home && rg.sizes[q] >= 1) { missing = true; break; }
+      if (!missing && rg.reg[idx(starts[1].x, starts[1].y)] === home) break;
+      // Kleine Inseln einebnen statt Rampen zu bauen
+      var flattened = false;
+      for (var t = 0; t < W * H; t++) {
+        var rid = rg.reg[t];
+        if (rid < 0 || rid === home || rg.sizes[rid] > 10) continue;
+        var tx = t % W, ty = (t / W) | 0;
+        for (var k = 0; k < 4; k++) {
+          var nx = tx + DIRS[k][0], ny = ty + DIRS[k][1];
+          if (inMap(nx, ny) && open(idx(nx, ny)) && rg.reg[idx(nx, ny)] !== rid) { level[t] = level[idx(nx, ny)]; level[mi(t)] = level[t]; flattened = true; break; }
+        }
+      }
+      if (flattened) continue;
+      var cands = rampCandidates(function (lo, up) { return (rg.reg[lo] === home) !== (rg.reg[up] === home); });
+      var good = cands.filter(function (c) { return farFromRamps(c, 6); });
+      if (good.length) cands = good;
+      if (cands.length) {
+        // bevorzugt Rampen, die von der eigenen Basis aus erreichbar sind und Richtung Mitte zeigen
+        cands.sort(function (a, b) { return dist(a.x, a.y, W / 2, H / 2) - dist(b.x, b.y, W / 2, H / 2); });
+        var pick = cands[Math.floor(rng() * Math.min(cands.length, 8))];
+        carve(pick); ramps.push(pick);
+        continue;
+      }
+      // Kein Übergang mit Höhenunterschied 1: abgetrenntes Gebiet eine Stufe absenken
+      for (var u = 0; u < W * H; u++) {
+        var r2 = rg.reg[u];
+        if (r2 >= 0 && r2 !== home && level[u] > 0) { level[u]--; }
+      }
+      for (var u2 = 0; u2 < W * H; u2++) level[mi(u2)] = Math.min(level[u2], level[mi(u2)]);
+    }
+    // Zusätzliche Rampen für mehrere Zugänge (Plateaus sollen nicht nur einen Eingang haben)
+    var extra = rampCandidates(null).filter(function (c) { return farFromRamps(c, 14) && !nearStart(c.x, c.y, 7); });
+    for (var e = 0; e < R.HEIGHT.extraRamps && extra.length; e++) {
+      var p = extra.splice(Math.floor(rng() * extra.length), 1)[0];
+      if (!farFromRamps(p, 14)) { e--; continue; }
+      carve(p); ramps.push(p);
+    }
+    game.ramps = ramps;
   }
 
   function passable(game, x, y) {
     if (!inMap(x, y)) return false;
     var i = idx(x, y);
     return game.terrain[i] !== T.ROCK && game.occ[i] === 0;
+  }
+  // Schritt von (x,y) zum Nachbarn (nx,ny) inkl. Höhenregeln (strict für Wegfindung)
+  function canStep(game, x, y, nx, ny, strict) {
+    if (!passable(game, nx, ny)) return false;
+    var dx = nx - x, dy = ny - y;
+    if (dx === 0 || dy === 0) return stepOk(game, idx(x, y), idx(nx, ny), true);
+    if (strict && (!passable(game, x + dx, y) || !passable(game, x, y + dy))) return false;
+    return diagOk(game, x, y, dx, dy, strict);
   }
 
   // ---------- Flussfelder (Wegfindung) ----------
@@ -184,7 +337,6 @@ PX.Sim = (function () {
     return top;
   };
 
-  var DIRS = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, SQRT2], [1, -1, SQRT2], [-1, 1, SQRT2], [-1, -1, SQRT2]];
 
   function buildField(game, seeds) {
     var field = new Float64Array(W * H).fill(Infinity), heap = new Heap();
@@ -195,8 +347,7 @@ PX.Sim = (function () {
       var x = c % W, y = (c / W) | 0;
       for (var k = 0; k < 8; k++) {
         var nx = x + DIRS[k][0], ny = y + DIRS[k][1];
-        if (!passable(game, nx, ny)) continue;
-        if (k >= 4 && (!passable(game, x + DIRS[k][0], y) || !passable(game, x, y + DIRS[k][1]))) continue;
+        if (!canStep(game, x, y, nx, ny, true)) continue;
         var ni = idx(nx, ny), nd = d + DIRS[k][2];
         if (nd < field[ni]) { field[ni] = nd; heap.push(ni, nd); }
       }
@@ -248,7 +399,7 @@ PX.Sim = (function () {
     for (var k = 0; k < 8; k++) {
       var nx = tx + DIRS[k][0], ny = ty + DIRS[k][1];
       if (!inMap(nx, ny)) continue;
-      if (k >= 4 && (!passable(game, tx + DIRS[k][0], ty) || !passable(game, tx, ty + DIRS[k][1]))) continue;
+      if (!canStep(game, tx, ty, nx, ny, true)) continue;
       var v = field[idx(nx, ny)];
       if (v < best) { best = v; bx = nx; by = ny; }
     }
@@ -397,7 +548,11 @@ PX.Sim = (function () {
         if (game.terrain[i] === T.ROCK) return { ok: false, reason: 'Fels blockiert den Bauplatz' };
         if (game.occ[i]) return { ok: false, reason: 'Bauplatz belegt' };
         if (game.terrain[i] !== T.GROUND && typeId !== 'bergwerk') return { ok: false, reason: 'Lagerstätte nicht überbauen' };
+        if (game.level[i] !== game.level[idx(tx, ty)]) return { ok: false, reason: 'Bauplatz muss eben sein (Klippe)' };
       }
+    for (var ry = ty - 1; ry <= ty + def.size; ry++)
+      for (var rx = tx - 1; rx <= tx + def.size; rx++)
+        if (inMap(rx, ry) && game.ramp[idx(rx, ry)]) return { ok: false, reason: 'Rampen müssen frei bleiben' };
     var blockers = game.entities.some(function (u) {
       return u.kind === 'unit' && u.owner !== owner && !u.def.air && u.x >= tx && u.x <= tx + def.size && u.y >= ty && u.y <= ty + def.size;
     });
@@ -515,8 +670,14 @@ PX.Sim = (function () {
     }
     return Math.max(0, dist(u.x, u.y, t.x, t.y) - t.def.radius);
   }
+  // Höhenvorteil: Bodeneinheiten auf höherer Stufe schiessen weiter
+  function effRange(game, u, t) {
+    if (u.def.air || (t.kind === 'unit' && t.def.air)) return u.def.range;
+    return u.def.range + (levelAt(game, u.x, u.y) > levelAt(game, t.x, t.y) ? R.HEIGHT.rangeBonus : 0);
+  }
   function visibleTo(game, owner, e) {
     var vis = game.players[owner].visible;
+    if (e.revealUntil > game.t && e.owner !== owner) return true;
     if (e.kind === 'unit') return !!vis[idx(Math.floor(e.x), Math.floor(e.y))];
     for (var y = e.ty; y < e.ty + e.size; y++) for (var x = e.tx; x < e.tx + e.size; x++) if (vis[idx(x, y)]) return true;
     return false;
@@ -551,6 +712,7 @@ PX.Sim = (function () {
   function fire(game, u, t) {
     var dmg = u.def.dps * u.def.cooldown * auraMul(game, u);
     u.cd = u.def.cooldown;
+    u.revealUntil = game.t + R.HEIGHT.revealOnFire;   // Mündungsfeuer verrät die Stellung
     u.facing = Math.atan2(t.y - u.y, t.x - u.x);
     game.fx.push({ type: u.def.splash ? 'shell' : 'shot', x1: u.x, y1: u.y, x2: t.x, y2: t.y, owner: u.owner, life: u.def.splash ? 0.35 : 0.12, max: u.def.splash ? 0.35 : 0.12, heavy: u.def.dps > 60 });
     if (u.def.splash) {
@@ -620,13 +782,13 @@ PX.Sim = (function () {
       }
   }
 
-  function acquire(game, u, radius) {
+  function acquire(game, u, radius, hold) {
     var best = null, bestD = Infinity, bestPri = -1;
     nearby(game, u.x, u.y, radius + 3, function (o) {
       if (o.owner === u.owner || !canHit(u, o)) return;
       if (!visibleTo(game, u.owner, o)) return;
       var d = edgeDist(u, o);
-      if (d > radius) return;
+      if (d > (hold ? effRange(game, u, o) : radius)) return;
       // Bewaffnete Einheiten zuerst, dann übrige Einheiten, dann Gebäude
       var pri = o.kind === 'unit' ? (o.def.dps ? 2 : 1) : 0;
       if (pri > bestPri || (pri === bestPri && d < bestD)) { best = o; bestD = d; bestPri = pri; }
@@ -684,7 +846,8 @@ PX.Sim = (function () {
         var cx = Math.floor(u.x), cy = Math.floor(u.y);
         for (var yy = cy - 1; yy <= cy + 1; yy++)
           for (var xx = cx - 1; xx <= cx + 1; xx++) {
-            if (passable(game, xx, yy)) continue;
+            if (xx === cx && yy === cy) continue;
+            if (passable(game, xx, yy) && inMap(cx, cy) && canStep(game, cx, cy, xx, yy, false)) continue;
             var qx = Math.max(xx, Math.min(u.x, xx + 1)), qy = Math.max(yy, Math.min(u.y, yy + 1));
             var ddx = u.x - qx, ddy = u.y - qy, d2 = Math.sqrt(ddx * ddx + ddy * ddy);
             if (d2 >= r) continue;
@@ -741,7 +904,7 @@ PX.Sim = (function () {
       u.scan -= dt;
       if (u.scan <= 0) {
         u.scan = 0.3 + (u.id % 5) * 0.03;
-        target = acquire(game, u, o.type === 'hold' ? u.def.range : Math.max(u.def.range, u.def.sight));
+        target = acquire(game, u, Math.max(u.def.range + R.HEIGHT.rangeBonus, u.def.sight), o.type === 'hold');
       }
     }
     // Idle-Einheiten verfolgen nicht endlos
@@ -750,7 +913,7 @@ PX.Sim = (function () {
 
     if (target) {
       var d = edgeDist(u, target);
-      if (d <= u.def.range && d >= u.def.minRange) {
+      if (d <= effRange(game, u, target) && d >= u.def.minRange) {
         u.facing = Math.atan2(target.y - u.y, target.x - u.x);
         if (u.cd <= 0) fire(game, u, target);
         return;
@@ -946,9 +1109,16 @@ PX.Sim = (function () {
         if (e.kind === 'building' && e.state === 'bauplatz') return;
         var r = Math.round(e.kind === 'unit' ? e.def.sight : e.def.sight + e.size / 2);
         var cx = Math.floor(e.x), cy = Math.floor(e.y), c = circle(r);
+        // Sicht reicht nur bis zur eigenen Stufe; auf Rampen eine Stufe höher, Luft sieht alles
+        var ci = idx(Math.max(0, Math.min(W - 1, cx)), Math.max(0, Math.min(H - 1, cy)));
+        var eye = e.kind === 'unit' && e.def.air ? 9 : game.level[ci] + game.ramp[ci];
         for (var i = 0; i < c.length; i++) {
           var x = cx + c[i][0], y = cy + c[i][1];
-          if (x >= 0 && y >= 0 && x < W && y < H) { var k = y * W + x; p.visible[k] = 1; p.explored[k] = 1; }
+          if (x >= 0 && y >= 0 && x < W && y < H) {
+            var k = y * W + x;
+            if (game.level[k] > eye) continue;
+            p.visible[k] = 1; p.explored[k] = 1;
+          }
         }
       });
       game.entities.forEach(function (e) {
@@ -997,6 +1167,7 @@ PX.Sim = (function () {
     researchBlock: researchBlock, startResearch: startResearch, cancelBuilding: cancelBuilding,
     missingRequirements: missingRequirements, buildingsOf: buildingsOf, hasOperational: hasOperational,
     visibleTo: visibleTo, canHit: canHit, bName: bName, costText: costText, passable: passable,
-    nearestPassable: nearestPassable, edgeDist: edgeDist, dist: dist, idx: idx, msg: msg, spawnUnit: spawnUnit
+    nearestPassable: nearestPassable, canStep: canStep, levelAt: levelAt, heightAt: heightAt, effRange: effRange,
+    edgeDist: edgeDist, dist: dist, idx: idx, msg: msg, spawnUnit: spawnUnit
   };
 })();
