@@ -1,0 +1,62 @@
+[
+  {
+    "year": -14800,
+    "event": "Frühe Aural-Überlieferung",
+    "system": "auralis",
+    "status": "planx-extension"
+  },
+  {
+    "year": 2189,
+    "event": "Erste dauerhafte terranische Auswanderungswelle",
+    "system": "sol",
+    "status": "planx-extension"
+  },
+  {
+    "year": 2612,
+    "event": "Concordia wird selbsttragende Kolonie",
+    "system": "concordia",
+    "status": "planx-extension"
+  },
+  {
+    "year": 3128,
+    "event": "Konventcharta und frühe Durnakai-Verträge",
+    "system": "concordia",
+    "status": "planx-extension"
+  },
+  {
+    "year": 3346,
+    "event": "Öffentliche Kontakte zu Aelyr-Gartenhäusern",
+    "system": "thaloria",
+    "status": "planx-extension"
+  },
+  {
+    "year": 3620,
+    "event": "Konflikt um Nhar’kai-Sternenrechte",
+    "system": "kharos",
+    "status": "planx-extension"
+  },
+  {
+    "year": 3891,
+    "event": "Meridianbruch; vorläufiger Adaptionszeitraum der Wolohoblee-Ereignisse",
+    "system": "vesper",
+    "status": "planx-extension"
+  },
+  {
+    "year": 3934,
+    "event": "Erste multilaterale Transitvereinbarungen",
+    "system": "caelis",
+    "status": "planx-extension"
+  },
+  {
+    "year": 4160,
+    "event": "Haven wird gleichberechtigter Heimatpol",
+    "system": "haven",
+    "status": "planx-extension"
+  },
+  {
+    "year": 4276,
+    "event": "Neue Signale im Meridian-Knoten; Beginn der Hauptkampagne",
+    "system": "vesper",
+    "status": "planx-extension"
+  }
+]

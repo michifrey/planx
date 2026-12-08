@@ -8,6 +8,8 @@ Ein Science-Fiction-Universum für ein Weltraum-Strategiespiel mit sechs Völker
 
 ## Einstieg
 
+- [UI-Plan und klickbarer Entwurf](docs/ui/README.md)
+- [Zoombare Sternenkarte](sternenkarte.html)
 - [Weltbibel und Kanon](docs/lore/weltbibel.md)
 - [Geschichte und Zeitleiste](docs/lore/geschichte.md)
 - [Diplomatie und Beziehungen](docs/lore/diplomatie.md)
@@ -36,3 +38,27 @@ Jeder Volksordner enthält Herkunft und Kultur, Einheiten-Datenblätter, Helden,
 Jede Fraktion kann kolonisieren, handeln und kämpfen. Ihre Wirtschaft, Architektur und politischen Interessen unterscheiden sich grundlegend. Niemand ist von Natur aus gut oder böse. Die Wiederöffnung des beschädigten Meridian-Netzes bringt sechs Gesellschaften zusammen, die dieselbe Katastrophe unterschiedlich erinnern.
 
 Ein Flaggschiff ist eine Machtbasis, kein automatischer Sieg. Die menschliche Armada von **120 Trägern, 200 Kreuzern und einem 40-km-Flaggschiff** ist ein erzählerischer Grossverband; sie ist keine Startarmee jedes Matches.
+
+## Unabhängige Gruppen
+
+- [Raider-Bruchverbände](voelker/raiders/README.md): verschiedene Spezies, Bergung, graue Märkte und umkämpfte Häfen.
+- [Gunevay](voelker/gunevay/README.md): nomadischer Handel in Partnerschaft mit riesigen Space-Walen.
+
+Sie sind zunächst eigenständige Weltakteure, keine bereits implementierten spielbaren Hauptfraktionen.
+
+## Umfang dieser Fassung
+
+- 6 Hauptvölker und 2 unabhängige Gruppen
+- 101 Einheitentypen mit Datenblättern; 32 Gegenwartshelden und 3 historische Prologfiguren
+- 18 Systeme mit 54 Welten, eigenen System-Artworks und 21 Wurmlochverbindungen
+- 38 Original-Konzeptbilder sowie exakte Sternenkarte als SVG und HTML
+- Wirtschaft, Basisbau, 13 Bautypen, 6 Wunderprojekte, Diplomatie und Sprache
+- UI-Plan und klickbarer Entwurf mit acht Ansichten
+
+## Prüfen und öffnen
+
+`python3 scripts/validate_world.py` prüft Daten, Beziehungen, Bild-Hashes und lokale Markdown-Verweise. `sternenkarte.html` und `ui-konzept.html` lassen sich nach einem Clone lokal im Browser öffnen. GitHub zeigt HTML-Dateien in der Repositoryansicht als Quelltext; es ist noch keine Website gehostet.
+
+## Entwicklungsstand
+
+Das ist eine umfassende Welt- und Designgrundlage mit Beispieloberflächen. Die Spielsimulation, ein getestetes Balancing, Mehrspielerbetrieb, professionelle Fonts und produktionsfertige 3D-Assets sind noch zu entwickeln. Die Datenstruktur trennt ursprüngliche Erzählung, neue Adaption und Prototypwerte.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eagleshorn-archiv",
+    "faction": "terraner",
+    "name": "Eagleshorn-Archiv der Zuflucht",
+    "effect": "Verbindet freiwillige Archive und eröffnet eine diplomatische Kampagnenlösung.",
+    "limit": "Benötigt Zustimmung mehrerer Völker und geschützte zivile Daten."
+  },
+  {
+    "id": "koronagarten",
+    "faction": "heliopathen",
+    "name": "Koronagarten der vereinten Becken",
+    "effect": "Versorgt einen grossen zivilen Raum mit gepufferten Wärme- und Kühlkreisläufen.",
+    "limit": "Aufwendige Wasser- und Wartungskette; kein unbegrenzter Energieerzeuger."
+  },
+  {
+    "id": "freie-muster",
+    "faction": "schattenwesen",
+    "name": "Archiv der freien Muster",
+    "effect": "Bewahrt verteilte Erinnerungen ohne eine zentrale Zwangsinstanz.",
+    "limit": "Freiwillige Freigaben und materielle Anker nötig; kein Klonwerk."
+  },
+  {
+    "id": "offener-chor",
+    "faction": "lightbringer",
+    "name": "Prisma des offenen Chors",
+    "effect": "Ermöglicht verlässliche gemeinsame Resonanzprüfung für Tore.",
+    "limit": "Politische Offenlegung und störungsarme Infrastruktur erforderlich."
+  },
+  {
+    "id": "weltenhain",
+    "faction": "space-elfen",
+    "name": "Wandernder Weltenhain",
+    "effect": "Eine mobile ökologische Heimat mit langfristiger Artenrettung und Kolonistenversorgung.",
+    "limit": "Jahrelange innerweltliche Pflege; Bevölkerung besitzt eigene Rechte."
+  },
+  {
+    "id": "meridianschmiede",
+    "faction": "space-zwerge",
+    "name": "Meridianschmiede",
+    "effect": "Repariert seltene Grossmodule und öffnet gemeinsame Schwerlastprojekte.",
+    "limit": "Extreme Energie- und Materiallast; keine kostenlose Armada."
+  }
+]

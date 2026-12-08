@@ -1,0 +1,302 @@
+[
+  {
+    "id": "gunevay-haendler",
+    "faction": "gunevay",
+    "name": "Walpfad-Händler",
+    "category": "Unterstützung",
+    "tier": 2,
+    "role": "Unterstützung",
+    "description": "Gunevay-Vermittler mit Ledger und mehrsprachigen Handelsbelegen.",
+    "abilities": [
+      {
+        "name": "Marktgespräch",
+        "effect": "Marktgespräch eröffnet ein konkretes Angebot.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Zeugenvergleich",
+        "effect": "Zeugenvergleich prüft Mengen und Zusagen.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Stark in Austausch und Vertrauen.",
+    "weaknesses": "Benötigt sichere Begegnung.",
+    "peculiarities": "Verträge brauchen beidseitige Zustimmung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "gunevay-navigator",
+    "faction": "gunevay",
+    "name": "Walrufer",
+    "category": "Unterstützung",
+    "tier": 2,
+    "role": "Unterstützung",
+    "description": "Spezialist kommuniziert mit dem empfindungsfähigen Walpartner.",
+    "abilities": [
+      {
+        "name": "Routenruf",
+        "effect": "Routenruf schlägt eine überprüfte Reise vor.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Ruhezeichen",
+        "effect": "Ruhezeichen verbessert lokale Walpflege.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Ermöglicht sichere Migration.",
+    "weaknesses": "Kann einen Wal nicht gegen seinen Willen befehlen.",
+    "peculiarities": "Walzustimmung ist ein eigener sichtbarer Status.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "gunevay-raumwal",
+    "faction": "gunevay",
+    "name": "Raumwal",
+    "category": "Lebensschiff",
+    "tier": 2,
+    "role": "Lebensschiff",
+    "description": "Gewaltiges lebendes Weltraumwesen mit natürlichem Resonanzorgan und äusserem bequemem Tragegeschirr.",
+    "abilities": [
+      {
+        "name": "Sanfter",
+        "effect": "Sanfter Transit nutzt ein geöffnetes passendes Wurmloch.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Flossenmantel",
+        "effect": "Flossenmantel schützt begrenzt kleine Begleiter.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Hohe Tragkraft und Ausdauer.",
+    "weaknesses": "Erholung, Habitatversorgung und medizinische Pflege nötig.",
+    "peculiarities": "Keine Ware; der Wal ist ein Partner und keine erbeutbare Ressource.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15000,
+      "cost": {},
+      "supply": 4,
+      "production_seconds": 0
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract",
+    "production": "not-produced-partnership"
+  },
+  {
+    "id": "gunevay-aeltestenwal",
+    "faction": "gunevay",
+    "name": "Ältestenwal",
+    "category": "Lebensschiff",
+    "tier": 2,
+    "role": "Lebensschiff",
+    "description": "Sehr alter Wal trägt einen mobilen Markthafen und mehrere Wohngondeln.",
+    "abilities": [
+      {
+        "name": "Marktanker",
+        "effect": "Marktanker öffnet bei ruhiger Lage Dockkapazität.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Gemeinsamer",
+        "effect": "Gemeinsamer Ruf koordiniert die Migration naher Wale.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Mobile Handelsstadt und grosses Gedächtnis.",
+    "weaknesses": "Sehr langsam beim Wenden; hoher Schutz- und Pflegebedarf.",
+    "peculiarities": "Städte hängen aussen; der lebende Körper bleibt sichtbar.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15000,
+      "cost": {},
+      "supply": 4,
+      "production_seconds": 0
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract",
+    "production": "not-produced-partnership"
+  },
+  {
+    "id": "gunevay-handelsfaehre",
+    "faction": "gunevay",
+    "name": "Handelsfähre",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Landung",
+    "description": "Kleines Schiff bringt Güter und Händler zwischen Marktwal und Planet.",
+    "abilities": [
+      {
+        "name": "Lieferauftrag",
+        "effect": "Lieferauftrag transportiert tatsächliche Waren.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Rücknahme",
+        "effect": "Rücknahme sammelt bestätigte Rückfracht.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Flexibler Handel ohne Wal-Landung.",
+    "weaknesses": "Kleine Frachtmenge und geringe Panzerung.",
+    "peculiarities": "Grosse Wale landen nicht routinemässig auf Planeten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "gunevay-eskorte",
+    "faction": "gunevay",
+    "name": "Walwächter-Eskorte",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Raum",
+    "description": "Bewaffnetes Schutzschiff verschiedener regionaler Bauarten unter Konvoimandat.",
+    "abilities": [
+      {
+        "name": "Konvoischutz",
+        "effect": "Konvoischutz stärkt Abfangbereitschaft.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Warnruf",
+        "effect": "Warnruf übermittelt einen beobachteten Angriff.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Defensiver Schutz.",
+    "weaknesses": "Keine schwere Angriffsplattform.",
+    "peculiarities": "Ein Schutzvertrag besitzt Grenzen und eine verantwortliche Besatzung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "gunevay-pflegeschiff",
+    "faction": "gunevay",
+    "name": "Walpflege-Schiff",
+    "category": "Logistik",
+    "tier": 3,
+    "role": "Logistik",
+    "description": "Medizinischer Versorger mit Wasser, Biomaterial und Reparaturarmen für die Gondeln.",
+    "abilities": [
+      {
+        "name": "Pflegeauftrag",
+        "effect": "Pflegeauftrag stellt langsam Gesundheit wieder her.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Geschirrwartung",
+        "effect": "Geschirrwartung repariert äussere Lastaufnahmen.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Erhält Wal und Handelsstadt.",
+    "weaknesses": "Empfindlich und materialabhängig.",
+    "peculiarities": "Schiffsreparatur und biologische Pflege sind getrennte Aufgaben.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "gunevay-lagergondel",
+    "faction": "gunevay",
+    "name": "Markt- und Lagergondel",
+    "category": "Logistik",
+    "tier": 3,
+    "role": "Logistik",
+    "description": "Abkoppelbares bewohnbares Frachtmodul mit endlichem Lager.",
+    "abilities": [
+      {
+        "name": "Umschlag",
+        "effect": "Umschlag verwaltet Lieferungen.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Quarantäne",
+        "effect": "Quarantäne trennt biologische Fracht.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Sicherer lokaler Markt.",
+    "weaknesses": "Ohne Wal oder Schlepper kaum beweglich.",
+    "peculiarities": "Bevölkerung, Fracht und Docklasten werden getrennt gezählt.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  }
+]

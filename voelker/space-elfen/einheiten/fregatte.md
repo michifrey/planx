@@ -1,0 +1,48 @@
+# Dornenfregatte
+
+[Volk](../README.md) · [Einheitenübersicht](README.md)
+
+| Feld | Daten |
+| --- | --- |
+| ID | `space-elfen-fregatte` |
+| Volk | Space-Elfen |
+| Kategorie / Technologiestufe | Raum / 3 |
+| Rolle | Begleitschutz |
+| Verfügbarkeit | Forschbar und produzierbar |
+
+## Beschreibung
+
+Schlanker Rumpf aus mineralisierten Fasern und lebenden Sensorranken.
+
+## Fähigkeiten
+
+| Fähigkeit | Wirkung | Vorläufige Abklingzeit |
+| --- | --- | --- |
+| Dornschirm | Dornschirm unterstützt Abfangschutz. | 60 s |
+| Bioblick | Bioblick erkennt Lebensspuren. | 60 s |
+
+Fähigkeiten setzen Sicht, gültige Ziele, Reichweite und Versorgung voraus. Abklingzeiten laufen in Simulationssekunden; der Prototyp ist noch nicht ausbalanciert. Passive Arbeitsmodi verwenden diesen Wert als Umschalt-/Auftragsintervall, nicht als kostenlose Ressourcenerzeugung.
+
+## Stärken
+
+Gute Eskorte und Erkundung.
+
+## Schwächen und Gegenmöglichkeiten
+
+Langsame Panzerreparatur. Gegenwirkungen gelten auch für KI-Fraktionen. Keine Fähigkeit umgeht grundsätzlich Landung, Produktion oder Diplomatie.
+
+## Besonderheiten
+
+Lebensspuren zeigen keine gesicherten Absichten.
+
+## Produktions- und Versorgungsdaten
+
+| Wert | Prototyp |
+| --- | --- |
+| Strukturpunkte | 15300 |
+| Baukosten | 1870 legierungen, 595 resonanzkristalle, 150 lebensharz |
+| Versorgungsbedarf | 12 Einheiten |
+| Produktionszeit | 408 s |
+| Voraussetzung | Technologiestufe 3; Raumwerft |
+
+Dies sind **abstrakte Spielwerte**, keine physikalischen Leistungsangaben. Einheiten benötigen zusätzlich den lokalen fraktionsspezifischen Energie- und Ersatzteilbedarf. Transporter prüfen Masse, Aufnahmen und freie Wege; Träger benötigen Dockkapazität. Ein Eintrag beschreibt einen Einheitentyp, nicht einen unbegrenzten Vorrat.

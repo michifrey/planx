@@ -1,0 +1,193 @@
+[
+  {
+    "id": "basiskern",
+    "name": "Basiskern",
+    "tier": 1,
+    "requires": [],
+    "cost": {
+      "legierungen": 150,
+      "bauteile": 50
+    },
+    "energy": 5,
+    "role": "Verwaltung, erstes Depot und Bauaufträge"
+  },
+  {
+    "id": "generator",
+    "name": "Energieanlage",
+    "tier": 1,
+    "requires": [
+      "basiskern"
+    ],
+    "cost": {
+      "legierungen": 120,
+      "bauteile": 30
+    },
+    "energy": -35,
+    "role": "Erzeugt lokalen Energiefluss mit fraktionsspezifischem Betriebsmittel"
+  },
+  {
+    "id": "aufbereitung",
+    "name": "Wasser- und Habitatversorgung",
+    "tier": 1,
+    "requires": [
+      "basiskern",
+      "generator"
+    ],
+    "cost": {
+      "legierungen": 100,
+      "bauteile": 25
+    },
+    "energy": 6,
+    "role": "Versorgt Bevölkerung und verarbeitet zugängliches Wasser"
+  },
+  {
+    "id": "bergwerk",
+    "name": "Förderstation",
+    "tier": 1,
+    "requires": [
+      "basiskern",
+      "generator"
+    ],
+    "cost": {
+      "legierungen": 120,
+      "bauteile": 30
+    },
+    "energy": 7,
+    "role": "Fördert eine tatsächlich vorhandene Lagerstätte"
+  },
+  {
+    "id": "depot",
+    "name": "Depot und Umschlag",
+    "tier": 1,
+    "requires": [
+      "basiskern"
+    ],
+    "cost": {
+      "legierungen": 90,
+      "bauteile": 15
+    },
+    "energy": 2,
+    "role": "Lagert physische Güter und ordnet Transporte"
+  },
+  {
+    "id": "huette",
+    "name": "Hütte / Primärverarbeitung",
+    "tier": 2,
+    "requires": [
+      "bergwerk",
+      "generator",
+      "depot"
+    ],
+    "cost": {
+      "legierungen": 200,
+      "bauteile": 60
+    },
+    "energy": 15,
+    "role": "Erze zu Legierungen; erzeugt Wärme"
+  },
+  {
+    "id": "werkstatt",
+    "name": "Basiswerkstatt",
+    "tier": 2,
+    "requires": [
+      "huette",
+      "aufbereitung"
+    ],
+    "cost": {
+      "legierungen": 250,
+      "bauteile": 80
+    },
+    "energy": 12,
+    "role": "Baut leichte Einheiten und repariert Materialschäden"
+  },
+  {
+    "id": "labor",
+    "name": "Labor und Sprachinstitut",
+    "tier": 2,
+    "requires": [
+      "werkstatt"
+    ],
+    "cost": {
+      "legierungen": 180,
+      "bauteile": 120
+    },
+    "energy": 10,
+    "role": "Forschung, Prospektion, Archiv- und Übersetzungsarbeit"
+  },
+  {
+    "id": "raumhafen",
+    "name": "Raumhafen",
+    "tier": 3,
+    "requires": [
+      "werkstatt",
+      "depot",
+      "labor"
+    ],
+    "cost": {
+      "legierungen": 500,
+      "bauteile": 200
+    },
+    "energy": 20,
+    "role": "Regelmässige Orbit-Boden-Logistik und schwere Landung"
+  },
+  {
+    "id": "raumwerft",
+    "name": "Orbitale Werft",
+    "tier": 3,
+    "requires": [
+      "raumhafen"
+    ],
+    "cost": {
+      "legierungen": 900,
+      "bauteile": 350
+    },
+    "energy": 30,
+    "role": "Schiffbau und Dockreparatur im Orbit"
+  },
+  {
+    "id": "orbitalfestung",
+    "name": "Orbitale Festung",
+    "tier": 4,
+    "requires": [
+      "raumwerft",
+      "labor"
+    ],
+    "cost": {
+      "legierungen": 1800,
+      "bauteile": 700
+    },
+    "energy": 45,
+    "role": "Sensorik, Schutz, Lager und Verkehrskontrolle im Orbit"
+  },
+  {
+    "id": "toranker",
+    "name": "Toranker",
+    "tier": 4,
+    "requires": [
+      "raumwerft",
+      "labor"
+    ],
+    "cost": {
+      "legierungen": 1400,
+      "bauteile": 650,
+      "resonanzkristalle": 800
+    },
+    "energy": 50,
+    "role": "Betreibt bekannte Wurmloch-Endpunkte"
+  },
+  {
+    "id": "planetarverwaltung",
+    "name": "Planetarverwaltung",
+    "tier": 3,
+    "requires": [
+      "raumhafen",
+      "aufbereitung"
+    ],
+    "cost": {
+      "legierungen": 400,
+      "bauteile": 150
+    },
+    "energy": 12,
+    "role": "Verbindet Bezirke, Mandate und eine wachsende Zweitheimat"
+  }
+]

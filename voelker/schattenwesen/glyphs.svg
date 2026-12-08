@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img">
+<title>Velith — Zeichenentwurf</title>
+<rect width="960" height="410" fill="#0d1728"/>
+<text x="24" y="35" fill="#fff" font-family="sans-serif" font-size="22">Velith · Glyphentafel v0.1</text>
+<path d="M 43 95 Q 73 105 47 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 43 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="48" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">A</text>
+<path d="M 113 95 Q 143 105 117 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 113 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="118" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">B</text>
+<path d="M 183 95 Q 213 105 187 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 183 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 183 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="188" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">C</text>
+<path d="M 253 95 Q 283 105 257 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 253 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="258" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">D</text>
+<path d="M 323 95 Q 353 105 327 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 323 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 323 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="328" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">E</text>
+<path d="M 393 95 Q 423 105 397 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 393 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 393 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="398" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">F</text>
+<path d="M 463 95 Q 493 105 467 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 463 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 463 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 463 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="468" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">G</text>
+<path d="M 533 95 Q 563 105 537 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 533 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="538" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">H</text>
+<path d="M 603 95 Q 633 105 607 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 603 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 603 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="608" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">I</text>
+<path d="M 673 95 Q 703 105 677 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="678" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">J</text>
+<path d="M 743 95 Q 773 105 747 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 743 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 743 108 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 743 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="748" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">K</text>
+<path d="M 813 95 Q 843 105 817 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 813 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 813 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="818" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">L</text>
+<path d="M 883 95 Q 913 105 887 135" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 102 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 114 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 120 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="888" y="167" fill="#b8c7dc" font-family="sans-serif" font-size="16">M</text>
+<path d="M 43 240 Q 73 250 47 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 43 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 43 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 43 265 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="48" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">N</text>
+<path d="M 113 240 Q 143 250 117 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 113 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 113 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 113 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 113 265 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="118" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">O</text>
+<path d="M 183 240 Q 213 250 187 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 183 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="188" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">P</text>
+<path d="M 253 240 Q 283 250 257 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 253 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 253 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="258" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">Q</text>
+<path d="M 323 240 Q 353 250 327 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 323 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 323 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="328" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">R</text>
+<path d="M 393 240 Q 423 250 397 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 393 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 393 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 393 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="398" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">S</text>
+<path d="M 463 240 Q 493 250 467 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 463 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 463 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="468" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">T</text>
+<path d="M 533 240 Q 563 250 537 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 533 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 533 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 533 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="538" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">U</text>
+<path d="M 603 240 Q 633 250 607 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 603 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 603 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 603 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="608" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">V</text>
+<path d="M 673 240 Q 703 250 677 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 259 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 673 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="678" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">W</text>
+<path d="M 743 240 Q 773 250 747 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 743 265 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 743 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="748" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">X</text>
+<path d="M 813 240 Q 843 250 817 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 813 247 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 813 265 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 813 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="818" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">Y</text>
+<path d="M 883 240 Q 913 250 887 280" fill="none" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 253 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 265 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<path d="M 883 271 l 22 0" stroke="#ad8cff" stroke-width="2.5"/>
+<text x="888" y="312" fill="#b8c7dc" font-family="sans-serif" font-size="16">Z</text>
+<text x="24" y="372" fill="#a7bbd6" font-family="sans-serif" font-size="14">Transliterationsschlüssel A–Z · Originale Entwurfszeichen, kein fertiger Font und kein belegtes historisches Alphabet.</text>
+</svg>

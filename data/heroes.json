@@ -1,0 +1,1474 @@
+[
+  {
+    "id": "terraner-mara-vey",
+    "faction": "terraner",
+    "name": "Mara Vey",
+    "title": "Flottenadmiralin",
+    "birthplace": "Haven",
+    "role": "Flottenführung",
+    "biography": "Als Werftingenieurin koordinierte sie die Evakuierung eines zerbrochenen Trägers. Ihr späterer Aufstieg beruht auf geretteten Besatzungen, nicht auf einer makellosen Schlachtenliste.",
+    "motivation": "Den Meridian öffnen, ohne den Konvent in eine Besatzungsmacht zu verwandeln.",
+    "relationships": "Vertraut der Durnakai-Meisterin Brokka; streitet mit Concordias Vertragsrat über zivile Korridore.",
+    "abilities": [
+      {
+        "name": "Konvoischirm",
+        "effect": "verbessert kurz die Abfangkoordination naher Eskorten.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Geordneter Rückzug",
+        "effect": "markiert einen Rückweg und verbessert vorübergehend die Reparaturorganisation.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Notwerft",
+        "effect": "aktiviert eine zeitlich begrenzte Reparaturwarteschlange mit vollem Materialverbrauch.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Verantwortung",
+        "effect": "Evakuierungsaufträge in ihrem Verband erzeugen weniger Einflussverlust.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in langen Flottenoperationen.",
+    "limits": "Keine direkte Schadenssteigerung; benötigt Eskorte, Vorräte und Rückraum.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "terraner-ilya-rhen",
+    "faction": "terraner",
+    "name": "Ilya Rhen",
+    "title": "Mech-Kommandant",
+    "birthplace": "Haven",
+    "role": "Bodeneinsatz",
+    "biography": "Rhen testete externe Mech-Aufnahmen und verlor beim ersten Fehlversuch eine befreundete Crew. Seitdem bestehen seine Besatzungen auf überprüften Last- und Rettungsplänen.",
+    "motivation": "Die Zahl spektakulärer, aber unnötiger Verluste senken.",
+    "relationships": "Respektiert Korrs Kühlmeisterwissen; misstraut Unternehmen, die Testprotokolle verstecken.",
+    "abilities": [
+      {
+        "name": "Verbandswechsel",
+        "effect": "schaltet nahe Mechs gemeinsam in einen vorhandenen Bewegungsmodus.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Bergungspriorität",
+        "effect": "beschleunigt das Sichern eines ausser Gefecht gesetzten eigenen Piloten.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Reaktorreserve",
+        "effect": "verbessert kurz Leistung und erzwingt danach Kühlung.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Prüfblick",
+        "effect": "zeigt frühzeitig gefährliche Landeflächen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei gemischten Mech-Landungen.",
+    "limits": "Kann keine gesperrte Landung erzwingen; Überlastung trifft auch sein eigenes Gerät.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "terraner-selin-aro",
+    "faction": "terraner",
+    "name": "Selin Aro",
+    "title": "Gesandte",
+    "birthplace": "Concordia",
+    "role": "Diplomatie",
+    "biography": "Aro wuchs auf einem Konvoischiff zwischen vier Sprachräumen auf. Sie lernte, dass eine technisch richtige Übersetzung einen Vertrag politisch falsch wiedergeben kann.",
+    "motivation": "Ein Transitabkommen, das auch kleinen lokalen Völkern eine Stimme gibt.",
+    "relationships": "Arbeitet mit Velar-Archivarin Vael und der Aelyr-Vermittlerin Lethiel.",
+    "abilities": [
+      {
+        "name": "Vertragsfenster",
+        "effect": "eröffnet eine kurze lokale Verhandlungsoption.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Bedeutungsprüfung",
+        "effect": "deckt eine missverständliche Vertragsklausel auf.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Ziviler Korridor",
+        "effect": "beantragt geschützten Transit bei Zustimmung der Beteiligten.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Zuhören",
+        "effect": "Gespräche produzieren zusätzliche Sprachbelege.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim Aufbau verlässlicher Beziehungen.",
+    "limits": "Keine Gedankenkontrolle; ein abgelehntes Angebot bleibt abgelehnt.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "terraner-noah-kest",
+    "faction": "terraner",
+    "name": "Noah Kest",
+    "title": "Logistikarchitekt",
+    "birthplace": "Sol",
+    "role": "Kolonieausbau",
+    "biography": "Kest schrieb offene Baupläne, nachdem ein Lizenzstreit eine abgelegene Kolonie ohne Wasserfilter zurückliess. Seine Herkunftsfamilie profitiert zugleich von solchen Lizenzen.",
+    "motivation": "Grundversorgung von monopolistischen Verträgen lösen.",
+    "relationships": "Kooperiert mit freien Meistern aus Bront; gerät mit der Grossen Erzgilde aneinander.",
+    "abilities": [
+      {
+        "name": "Netzprüfung",
+        "effect": "markiert einen konkreten Versorgungsengpass.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Modulreserve",
+        "effect": "wandelt gelagerte Teile effizienter in Ersatzmodule um.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Umleitung",
+        "effect": "reserviert vorhandene alternative Transportkapazität.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Offener Plan",
+        "effect": "freigegebene zivile Standardbauten benötigen etwas weniger Bauzeit.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim stabilen Kolonieaufbau.",
+    "limits": "Erzeugt keine Rohstoffe; braucht Lager und verfügbare Arbeitskräfte.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "heliopathen-saaruk",
+    "faction": "heliopathen",
+    "name": "Saaruk",
+    "title": "Sternenrufer",
+    "birthplace": "Nharuun",
+    "role": "Flottenführung",
+    "biography": "Ein radialer Exomeister, der als Navigator eine Brutflotte aus einem instabilen Fenster führte. Seine konservative Familie erwartet nun politischen Gehorsam.",
+    "motivation": "Zivile Familienflotten vor dynastischen Machtkämpfen schützen.",
+    "relationships": "Achtet Mara Veys Evakuierungspraxis; widerspricht dem eigenen Sonnenrat.",
+    "abilities": [
+      {
+        "name": "Koronabefehl",
+        "effect": "bündelt kurz die Energieverteilung eines Verbands.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Kühlschirm",
+        "effect": "priorisiert Kühlleistung für verletzliche Schiffe.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Lichtpfad",
+        "effect": "verbessert Navigation auf einer bereits vermessenen Route.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Brutpflicht",
+        "effect": "zivile Träger in seiner Nähe werden schneller priorisiert versorgt.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim Erhalten grosser Verbände.",
+    "limits": "Kann Überhitzung nur verlagern, nicht physikalisch abschaffen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "heliopathen-korr-ith",
+    "faction": "heliopathen",
+    "name": "Korr-Ith",
+    "title": "Exo-Veteran",
+    "birthplace": "Saaret",
+    "role": "Bodenkampf",
+    "biography": "Sein Körper trägt vernarbte Schnittstellen mehrerer Rettungseinsätze. Er pflegt seinen Exorahmen selbst und nimmt keine Heldenverehrung an.",
+    "motivation": "Krieger nach einem Einsatz wieder in ihre Gemeinschaft zurückbringen.",
+    "relationships": "Tauscht sich mit Ilya Rhen über Pilotenrettung aus.",
+    "abilities": [
+      {
+        "name": "Mehrfachhalt",
+        "effect": "stabilisiert nahe Exokrieger gegen Verschiebung.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Wärmetausch",
+        "effect": "nimmt einen Teil fremder Überlastung selbst auf.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Rettungsgriff",
+        "effect": "unterstützt das Bergen einer nahen eigenen Einheit.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Pflege",
+        "effect": "Schnittstellenschäden erholen sich im Depot etwas schneller.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim Schutz schwerer Bodentruppen.",
+    "limits": "Wärmetausch kann ihn ausser Gefecht setzen; keine Fernheilung.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "heliopathen-ithara",
+    "faction": "heliopathen",
+    "name": "Ithara",
+    "title": "Sprecherin der Kühlmeister",
+    "birthplace": "Saaret",
+    "role": "Diplomatie",
+    "biography": "Als junge Pflegerin verhandelte sie Wasserrechte zwischen zerstrittenen Becken. Sie betrachtet Temperierung und politische Macht als dieselbe Verteilungsfrage.",
+    "motivation": "Saars Mitsprache und faire zivile Durchfahrt sichern.",
+    "relationships": "Hat enge Handelskontakte nach Bront und verhandelt mit Selin Aro.",
+    "abilities": [
+      {
+        "name": "Wasservertrag",
+        "effect": "schaltet eine örtliche Tauschoption frei.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Beckenzeugnis",
+        "effect": "stärkt eine belegte zivile Forderung.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Schlichtung",
+        "effect": "pausiert bei beiderseitiger Zustimmung einen Grenzzwischenfall.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Gezeitenbuch",
+        "effect": "zivile Vertragsbrüche werden früher sichtbar.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Ressourcenverhandlungen.",
+    "limits": "Benötigt nachprüfbare Angebote, keine kostenlosen Beziehungen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "heliopathen-thuun-ek",
+    "faction": "heliopathen",
+    "name": "Thuun-Ek",
+    "title": "Keramikmeister",
+    "birthplace": "Kharos V",
+    "role": "Industrie",
+    "biography": "Er baute mobile Kühlwerke für verarmte Grenzclans. Der Sonnenrat will seine Verfahren nun als Staatsgeheimnis behandeln.",
+    "motivation": "Werkstattwissen ohne Verlust ziviler Sicherheit verbreiten.",
+    "relationships": "Freundschaft mit Brokka und fachlicher Streit mit Aural-Architekten.",
+    "abilities": [
+      {
+        "name": "Ofenabgleich",
+        "effect": "verringert einen konkreten Wärmeengpass.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Keramikpflege",
+        "effect": "verbessert eine laufende Reparaturcharge.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Feldkühler",
+        "effect": "errichtet mit Material einen temporären Kühlknoten.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Lehrkreis",
+        "effect": "zertifizierte Werkstätten verschleissen langsamer.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in industriellen Grenzkolonien.",
+    "limits": "Keine Wirkung ohne reale Kühlmittel und Material.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "schattenwesen-vael",
+    "faction": "schattenwesen",
+    "name": "Vael",
+    "title": "Archivarin der offenen Muster",
+    "birthplace": "Umbra Prime",
+    "role": "Diplomatie",
+    "biography": "Vael verweigerte einem Archivrat die Freigabe ganzer Personenmuster als militärische Ressource. Sie verliess den Rat, behielt aber dessen gefährliches Wissen.",
+    "motivation": "Nachweisen, was bei der frühen Fallen-Rückkehr geschah, ohne Personen zu opfern.",
+    "relationships": "Arbeitet mit Selin Aro und steht unter politischem Druck ihrer früheren Kollegen.",
+    "abilities": [
+      {
+        "name": "Zeugnisfreigabe",
+        "effect": "teilt ein zustimmungsfähiges Archivfragment.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Musterprüfung",
+        "effect": "erkennt eine manipulierte lokale Nachricht.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Schutzmandat",
+        "effect": "beantragt eine sichere Untersuchung.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Einwilligung",
+        "effect": "freiwilliger Austausch bringt mehr verlässliche Sprachdaten.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Aufklärung und Beweissicherung.",
+    "limits": "Nicht jedes Geheimnis ist zugänglich; Zustimmung ist Voraussetzung.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "schattenwesen-nyr",
+    "faction": "schattenwesen",
+    "name": "Nyr",
+    "title": "Grenzwächter",
+    "birthplace": "Vel Nox",
+    "role": "Bodenführung",
+    "biography": "Nyr verlor Erinnerungsabschnitte, als ein Aussenposten sein Resonanzgitter opferte, um Zivilisten zu retten. Die Lücken prägen ihn stärker als seine Auszeichnungen.",
+    "motivation": "Andere vor erzwungenem Musterverlust bewahren.",
+    "relationships": "Misstraut dem Hohen Chor, respektiert aber dessen abtrünnige Inspektoren.",
+    "abilities": [
+      {
+        "name": "Dämmerdeckung",
+        "effect": "senkt kurz die Sichtbarkeit eigener Bodentruppen.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Kernhalten",
+        "effect": "erhöht eigene Kohärenz bei Bewegungsverzicht.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Rissschritt",
+        "effect": "kurzer sichtbarer Versatz zu einem freien Ort.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Narbenwissen",
+        "effect": "warnt vor bekannten Resonanzfallen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Schutz und vorsichtiger Bewegung.",
+    "limits": "Beim Angriff sichtbar; wiederholter Versatz erschöpft ihn.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "schattenwesen-eshra",
+    "faction": "schattenwesen",
+    "name": "Eshra",
+    "title": "Navigatorin des Schweigens",
+    "birthplace": "Vesper",
+    "role": "Flottenführung",
+    "biography": "Eshra kartierte beschädigte Knoten durch jahrelange gefährliche Messfahrten. Einige ihrer Daten belegen Fehler beider Resonanzmächte.",
+    "motivation": "Das Netz öffnen, ohne alte Zwangsbindungen zu erneuern.",
+    "relationships": "Teilt Messdaten mit Caelis, verweigert aber vollständigen persönlichen Zugriff.",
+    "abilities": [
+      {
+        "name": "Echokarte",
+        "effect": "präzisiert Sensorinformationen in einem gemessenen Sektor.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Phasenfolge",
+        "effect": "ordnet kurz Rekohärenzintervalle naher Schiffe.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Transitwarnung",
+        "effect": "bricht einen eigenen bevorstehenden Transit rechtzeitig ab.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Fehlertoleranz",
+        "effect": "beschädigte Routen werden früher als riskant erkannt.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Navigation und Erhalt von Flotten.",
+    "limits": "Keine Reise zu unerkundeten Endpunkten und kein Gratisportal.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "schattenwesen-oth",
+    "faction": "schattenwesen",
+    "name": "Oth",
+    "title": "Ankerformer",
+    "birthplace": "Noctis",
+    "role": "Basisbau",
+    "biography": "Oth entwickelt tragbare Gitter für Flüchtlinge. Feste Archivräte betrachten diese Unabhängigkeit als Kontrollverlust.",
+    "motivation": "Kleine Gemeinden von zentralen Musterdepots unabhängiger machen.",
+    "relationships": "Kooperiert mit Durnakai-Kristallprüfern.",
+    "abilities": [
+      {
+        "name": "Ankerreserve",
+        "effect": "stabilisiert einen beschädigten Knoten.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Gitterbrücke",
+        "effect": "verbindet vorhandene nahe Netze zeitweise.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Sicherer Abbau",
+        "effect": "rettet Material aus aufgegebenen Ankern.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Wanderwerk",
+        "effect": "kleine Aussenposten benötigen weniger Wartungszeit.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim flexiblen Wiederaufbau.",
+    "limits": "Begrenzte Reichweite und geringere Kapazität als feste Grossnetze.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "lightbringer-sera-ith",
+    "faction": "lightbringer",
+    "name": "Sera-Ith",
+    "title": "Sprecherin des freien Chors",
+    "birthplace": "Lumen",
+    "role": "Diplomatie",
+    "biography": "Sie verliess einen jahrtausendealten Chor, nachdem ihre Stimme wiederholt als bereits abgegebene Zustimmung gewertet wurde.",
+    "motivation": "Ein Recht auf Veränderung in der eigenen Gesellschaft durchsetzen.",
+    "relationships": "Unterstützt Vaels Archivschutz, obwohl beide über gemeinsame Geschichte streiten.",
+    "abilities": [
+      {
+        "name": "Offene Stimme",
+        "effect": "ermöglicht einen freiwilligen Wissensaustausch.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Prüflicht",
+        "effect": "untersucht eine widersprüchliche Archivspur.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Gemeinsames Zeugnis",
+        "effect": "verbindet zwei belegte Aussagen zu einer Verhandlungsoption.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Freier Chor",
+        "effect": "Zustimmung in lokalen Bündnissen hält länger.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark beim Aufarbeiten alter Konflikte.",
+    "limits": "Kann keine Schuld durch einen Lichtzauber beweisen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "lightbringer-arun",
+    "faction": "lightbringer",
+    "name": "Arun",
+    "title": "Prismenwächter",
+    "birthplace": "Aural",
+    "role": "Bodenführung",
+    "biography": "Arun schützte eine fremde Flüchtlingsgruppe gegen einen Befehl des eigenen Rates. Seine Matrix ist seitdem sichtbar beschädigt.",
+    "motivation": "Schutz nicht an Zugehörigkeit knüpfen.",
+    "relationships": "Respektiert Nyrs Entscheidung am Aussenposten.",
+    "abilities": [
+      {
+        "name": "Schirmteilen",
+        "effect": "verteilt endliche Schildkapazität.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Fokusstand",
+        "effect": "verbessert Schutz bei geringer Bewegung.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Prismenruf",
+        "effect": "stabilisiert kurz nahe eigene Lichtkörper.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Standhaft",
+        "effect": "Rückzug beschädigter Verbündeter wird geordneter.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark als beschützender Bodenheld.",
+    "limits": "Kapazität ist endlich; Überlastung beschädigt seine eigene Matrix.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "lightbringer-elyon",
+    "faction": "lightbringer",
+    "name": "Elyon",
+    "title": "Navigator der Facetten",
+    "birthplace": "Caelis",
+    "role": "Flottenführung",
+    "biography": "Er leitete gemeinsame Messfahrten mit Velar und widerspricht offiziellen Berichten des Hohen Chors.",
+    "motivation": "Eine beidseitig überprüfbare Torkontrolle aufbauen.",
+    "relationships": "Vertraut Eshras Messungen mehr als zeremoniellen Zusagen.",
+    "abilities": [
+      {
+        "name": "Linsenblick",
+        "effect": "verbessert kurzfristig Ortung.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Schildtakt",
+        "effect": "verteilt Ladefenster eines Verbands.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Knotenprüfung",
+        "effect": "identifiziert einen beobachtbaren Transitfehler.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Doppelte Messung",
+        "effect": "gemeinsame Inspektionen gewinnen an Verlässlichkeit.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in Aufklärung und Flottenschutz.",
+    "limits": "Anhaltende Störungen begrenzen alle Boni.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "lightbringer-tal-aura",
+    "faction": "lightbringer",
+    "name": "Tal-Aura",
+    "title": "Lichtarchitektin",
+    "birthplace": "Lumen",
+    "role": "Kolonieausbau",
+    "biography": "Tal-Aura restauriert beschädigte Trägerkörper und fordert zugängliche Bauformen für fremde Besucher.",
+    "motivation": "Lichtstädte als offene Heimat statt abgeschlossene Schreine bauen.",
+    "relationships": "Arbeitet mit Kest und streitet über Lizenzrechte.",
+    "abilities": [
+      {
+        "name": "Prismenersatz",
+        "effect": "priorisiert Ersatz einer beschädigten Netzkomponente.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Ruhiges Feld",
+        "effect": "stabilisiert lokal die Resonanz.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Archivwerkstatt",
+        "effect": "verbessert eine laufende Matrixreparatur.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Zugänglichkeit",
+        "effect": "gemischte Kolonien integrieren Bewohner leichter.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei sicheren öffentlichen Netzen.",
+    "limits": "Kann Materialbedarf und politische Zustimmung nicht überspringen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-elfen-lethiel",
+    "faction": "space-elfen",
+    "name": "Lethiel",
+    "title": "Stimme der Gartenwege",
+    "birthplace": "Thaloria",
+    "role": "Diplomatie",
+    "biography": "Lethiel vermittelt zwischen wandernden Orb-Gemeinschaften und sesshaften Häusern. Für sie beweist Schönheit noch keine gute Politik.",
+    "motivation": "Lebende Heimaten und offene Begegnung miteinander vereinbaren.",
+    "relationships": "Arbeitet mit Selin und der Durnakai-Prüferin Dera.",
+    "abilities": [
+      {
+        "name": "Gartenvertrag",
+        "effect": "eröffnet nachhaltige Förderrechte.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Artenzeugnis",
+        "effect": "macht belegte ökologische Schäden verhandelbar.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Sicherer Pfad",
+        "effect": "vereinbart lokalen zivilen Zugang.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Lange Pflege",
+        "effect": "erfüllte Umweltabkommen schaffen beständiges Vertrauen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in ökologischer Diplomatie.",
+    "limits": "Benötigt überprüfte Daten und freiwillige Abkommen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-elfen-kael-sorn",
+    "faction": "space-elfen",
+    "name": "Kael Sorn",
+    "title": "Lichtklingen-Hüter",
+    "birthplace": "Sumereth",
+    "role": "Bodenkampf",
+    "biography": "Er bewacht Wege am Rand von Grey’orch und studiert die alten Berichte, ohne sich als Nachfolger Inujaars auszugeben.",
+    "motivation": "Zufluchten schützen, ohne ihre Bewohner in ein Militärlager zu verwandeln.",
+    "relationships": "Verteidigt Wolohoblee-Wege gegen eigene radikale Hüterhäuser.",
+    "abilities": [
+      {
+        "name": "Klingenfokus",
+        "effect": "stärkt kurz seine Nahkampfwirkung.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Waldtritt",
+        "effect": "verbessert Bewegung in geeignetem Bewuchs.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Schutzkreis",
+        "effect": "erleichtert nahen Zivilisten den Rückzug.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Geländekenntnis",
+        "effect": "bekannte Pfade bleiben besser erkundet.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in engem bewachsenem Gelände.",
+    "limits": "Keine Immunität gegen Luftangriffe oder schwere Geschütze.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-elfen-vaelis",
+    "faction": "space-elfen",
+    "name": "Vaelis",
+    "title": "Orb-Navigatorin",
+    "birthplace": "Elyndra",
+    "role": "Flottenführung",
+    "biography": "Vaelis wuchs in einer mobilen Waldheimat auf. Eine frühere Havarie lehrte sie, dass ein Orb nicht bloss eine grosse Einheit ist.",
+    "motivation": "Die Bevölkerung ihres Orbs sicher durch ein wieder geöffnetes Netz führen.",
+    "relationships": "Verhandelt mit Mara Vey über echte zivile Prioritäten.",
+    "abilities": [
+      {
+        "name": "Lebensroute",
+        "effect": "reserviert einen überprüften sicheren Transit.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Segelordnung",
+        "effect": "verbessert kurz Formation und Energiehaushalt.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Notgarten",
+        "effect": "priorisiert Versorgung beschädigter Biosphären.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Mobile Heimat",
+        "effect": "Kolonisten überstehen lange Transfers besser.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Expeditionen und Heimattransport.",
+    "limits": "Kann keine verlorene Biosphäre sofort nachwachsen lassen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-elfen-thalen",
+    "faction": "space-elfen",
+    "name": "Thalen",
+    "title": "Gärtner der zweiten Wurzeln",
+    "birthplace": "Elyndra",
+    "role": "Kolonieausbau",
+    "biography": "Thalen arbeitet an beschädigten Böden, die einst das eigene Haus übernutzte. Er widerspricht der Behauptung ökologischer Unschuld.",
+    "motivation": "Frühere Schäden reparieren und ihre Geschichte offenlegen.",
+    "relationships": "Lehrt mit Oth portable Infrastruktur und arbeitet mit lokalen Nurch-Gemeinschaften nur auf Einladung.",
+    "abilities": [
+      {
+        "name": "Bodenpflege",
+        "effect": "verbessert langsam eine geschädigte Fläche.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Wurzelbrücke",
+        "effect": "verbindet nahe gewachsene Infrastruktur.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Saatrettung",
+        "effect": "sichert einen Teil gefährdeter Artenbestände.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Vielfalt",
+        "effect": "artenreiche gepflegte Biome sind widerstandsfähiger.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in langfristiger Wiederherstellung.",
+    "limits": "Wirkung benötigt Zeit, Wasser und die richtigen Organismen.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-zwerge-brokka",
+    "faction": "space-zwerge",
+    "name": "Brokka Eisenbund",
+    "title": "Werftmeisterin",
+    "birthplace": "Bront",
+    "role": "Flottenführung",
+    "biography": "Brokka übernahm die Schulden einer Werft, nachdem deren Rat zivile Konvois geopfert hatte. Sie zahlt noch immer für Versprechen anderer.",
+    "motivation": "Beweisen, dass schwere Macht und verlässliche Verantwortung zusammengehören.",
+    "relationships": "Enge professionelle Verbindung zu Mara Vey und Thuun-Ek.",
+    "abilities": [
+      {
+        "name": "Schottenbefehl",
+        "effect": "begrenzt Folgeschäden eines Verbands.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Werkstattfenster",
+        "effect": "priorisiert materialgedeckte Reparaturen.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Konvoifest",
+        "effect": "ordnet eine defensivere Begleitformation.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Meisterpflicht",
+        "effect": "Wartungsaufträge werden zuverlässiger abgearbeitet.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in langen defensiven Flottenoperationen.",
+    "limits": "Langsame Schiffe bleiben langsam; Reparatur verbraucht Material.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-zwerge-grun-var",
+    "faction": "space-zwerge",
+    "name": "Grun Var",
+    "title": "Tiefenwächter",
+    "birthplace": "Durn",
+    "role": "Bodenkampf",
+    "biography": "Ein sehr kurzer, ausserordentlich breiter Veteran, der nach einem Stolleneinsturz Retter wurde. Seine Berühmtheit stört ihn bei der Arbeit.",
+    "motivation": "Niemanden in aufgegebenen Anlagen zurücklassen.",
+    "relationships": "Hat grossen Respekt vor Korr-Iths Bergungsarbeit.",
+    "abilities": [
+      {
+        "name": "Schildstand",
+        "effect": "erhöht eigenen Schutz.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Rettungshammer",
+        "effect": "schafft einen begrenzten freigegebenen Zugang durch Trümmer.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Stützruf",
+        "effect": "stabilisiert nahe Pioniere bei einer Bergung.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Tiefenruhe",
+        "effect": "behält in instabilen Anlagen bessere Übersicht.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei Sicherung und Rettung.",
+    "limits": "Schlecht bei Verfolgung und offener Distanzwirkung.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-zwerge-dera",
+    "faction": "space-zwerge",
+    "name": "Dera Siegelklar",
+    "title": "Vertragsprüferin",
+    "birthplace": "Keld",
+    "role": "Diplomatie",
+    "biography": "Dera machte gefälschte Fördermengen in der eigenen Gilde öffentlich. Sie verlor damit ihre angestammte Meisterhalle, nicht ihren Beruf.",
+    "motivation": "Verträge so präzise machen, dass auch schwache Partner Rechte behalten.",
+    "relationships": "Kooperiert mit Lethiel, obwohl beide über Abbaugrenzen streiten.",
+    "abilities": [
+      {
+        "name": "Siegelprüfung",
+        "effect": "erkennt eine konkrete widersprüchliche Vertragsangabe.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Schlichtungswerk",
+        "effect": "eröffnet eine regelgebundene Streitbeilegung.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Treuhandangebot",
+        "effect": "ermöglicht gesicherten Warentausch.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Saubere Bücher",
+        "effect": "Handelspartner erkennen verlässliche Lieferungen schneller.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark in Handel und Streitklärung.",
+    "limits": "Keine pauschale Verbesserung jedes Rufwerts.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "space-zwerge-torv",
+    "faction": "space-zwerge",
+    "name": "Torv Lastgrund",
+    "title": "Hohlraumarchitekt",
+    "birthplace": "Durn",
+    "role": "Kolonieausbau",
+    "biography": "Torv plant sichere Städte unter schweren Deckschichten und lehnt beschönigte Statikberichte ab.",
+    "motivation": "Lebensräume mit Bestand statt maximalem kurzfristigem Ertrag bauen.",
+    "relationships": "Teilt offene Versorgungsdaten mit Noah Kest.",
+    "abilities": [
+      {
+        "name": "Fundamentblick",
+        "effect": "warnt vor überlastetem Baugrund.",
+        "type": "active",
+        "cooldown_seconds": 45,
+        "resource_cost": 20
+      },
+      {
+        "name": "Lastumleitung",
+        "effect": "verlegt vorhandene Frachtaufträge.",
+        "type": "active",
+        "cooldown_seconds": 70,
+        "resource_cost": 30
+      },
+      {
+        "name": "Notstütze",
+        "effect": "errichtet mit Material eine temporäre Sicherung.",
+        "type": "active",
+        "cooldown_seconds": 120,
+        "resource_cost": 50
+      },
+      {
+        "name": "Passive — Dauerwerk",
+        "effect": "korrekt gegründete Gebäude verschleissen langsamer.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Stark bei schwerer Industrie und Höhlenstädten.",
+    "limits": "Bauregeln brauchen Platz, Material und Zeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "raiders-rhea-korr",
+    "faction": "raiders",
+    "name": "Rhea Korr",
+    "title": "Bruchhafen-Sprecherin",
+    "birthplace": "Mobiler Verband",
+    "role": "Bruchhafen-Sprecherin",
+    "biography": "Rhea Korr gehört zur gegenwärtigen Reise- und Hafengesellschaft der Raider-Bruchverbände. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Zivile Flüchtlinge aus einem Raubverband herauslösen.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Verhandlung",
+        "effect": "eröffnet einen konkreten Waffenstillstandsversuch.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Frachtnachweis",
+        "effect": "prüft eine Herkunftskette.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Hafenordnung",
+        "effect": "verbessert lokale zivile Versorgung.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Randwissen",
+        "effect": "erkennt bekannte Bergungszeichen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "raiders-varn",
+    "faction": "raiders",
+    "name": "Varn",
+    "title": "Schrottmeister",
+    "birthplace": "Mobiler Verband",
+    "role": "Schrottmeister",
+    "biography": "Varn gehört zur gegenwärtigen Reise- und Hafengesellschaft der Raider-Bruchverbände. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Seine Werkstätten unabhängig von gestohlenen Personenarchiven halten.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Feldflicken",
+        "effect": "repariert mit Material.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Teilprüfung",
+        "effect": "erkennt Inkompatibilität.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Bergungsplan",
+        "effect": "priorisiert eine vorhandene Wrackcharge.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Wiederverwendung",
+        "effect": "weniger Materialverlust bei geprüfter Zerlegung.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "raiders-siv-esh",
+    "faction": "raiders",
+    "name": "Siv-Esh",
+    "title": "Routenjägerin",
+    "birthplace": "Mobiler Verband",
+    "role": "Routenjägerin",
+    "biography": "Siv-Esh gehört zur gegenwärtigen Reise- und Hafengesellschaft der Raider-Bruchverbände. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Verlorene Besatzungen finden, bevor ein neuer Verband sie rekrutiert.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Passivblick",
+        "effect": "verbessert Aufklärung.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Rückkehrspur",
+        "effect": "markiert einen bekannten sicheren Rückweg.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Warnsignal",
+        "effect": "teilt einen beobachteten Hinterhalt.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Randkontakte",
+        "effect": "mehr lokale Gesprächsoptionen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "raiders-dargan",
+    "faction": "raiders",
+    "name": "Dargan",
+    "title": "Narbenkapitän",
+    "birthplace": "Mobiler Verband",
+    "role": "Narbenkapitän",
+    "biography": "Dargan gehört zur gegenwärtigen Reise- und Hafengesellschaft der Raider-Bruchverbände. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Einen eigenen Machtbereich sichern, ohne seine Mannschaft zu verlieren.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Drohangebot",
+        "effect": "eröffnet eine riskante Forderung.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Schottenbefehl",
+        "effect": "begrenzt eigene Folgeschäden.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Überlast",
+        "effect": "kurz mehr Leistung mit Verschleiss.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Harte Disziplin",
+        "effect": "weniger Panik, aber politische Spannungen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "gunevay-navea",
+    "faction": "gunevay",
+    "name": "Navea",
+    "title": "Sprecherin des Fünfhäfen-Zugs",
+    "birthplace": "Mobiler Verband",
+    "role": "Sprecherin des Fünfhäfen-Zugs",
+    "biography": "Navea gehört zur gegenwärtigen Reise- und Hafengesellschaft der Gunevay. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Handel offenhalten, ohne Walpartner zu überfordern.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Marktfenster",
+        "effect": "bündelt vorhandene kleine Angebote.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Treuhand",
+        "effect": "ermöglicht gesicherten Warentausch.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Dolmetschprüfung",
+        "effect": "markiert eine Vertragsmehrdeutigkeit.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Verlässlicher Fahrplan",
+        "effect": "Vertrauen wächst bei erfüllten Lieferungen.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "gunevay-oruun",
+    "faction": "gunevay",
+    "name": "Oruun",
+    "title": "Walrufer",
+    "birthplace": "Mobiler Verband",
+    "role": "Walrufer",
+    "biography": "Oruun gehört zur gegenwärtigen Reise- und Hafengesellschaft der Gunevay. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Eine verletzte Ältestenpartnerin sicher zur Rast bringen.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Ruhezeichen",
+        "effect": "verbessert langsame Pflege.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Routenruf",
+        "effect": "schlägt einen bestätigten Weg vor.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Lastentkopplung",
+        "effect": "priorisiert das Abnehmen gefährlicher Gondeln.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Zuhören",
+        "effect": "Erschöpfung wird früher erkennbar.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "gunevay-selya",
+    "faction": "gunevay",
+    "name": "Selya",
+    "title": "Gondelarchitektin",
+    "birthplace": "Mobiler Verband",
+    "role": "Gondelarchitektin",
+    "biography": "Selya gehört zur gegenwärtigen Reise- und Hafengesellschaft der Gunevay. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Mobile Wohnräume auch für neue Reisende zugänglich machen.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Gondelprüfung",
+        "effect": "erkennt Überlastung.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Docktausch",
+        "effect": "ordnet vorhandene Kapazität neu.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Feldpflege",
+        "effect": "unterstützt eine laufende Reparatur.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Leichtbau",
+        "effect": "geprüfte Habitate benötigen weniger Wartung.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  },
+  {
+    "id": "gunevay-aumu",
+    "faction": "gunevay",
+    "name": "Aumu",
+    "title": "Ältestenwal",
+    "birthplace": "Mobiler Verband",
+    "role": "Ältestenwal",
+    "biography": "Aumu gehört zur gegenwärtigen Reise- und Hafengesellschaft der Gunevay. Die Figur ist ein neuer PLANX-Entwurf mit eigener Verantwortung, nicht die Stimme aller Mitglieder.",
+    "motivation": "Ihre Gemeinschaft und ihre eigene Freiheit bewahren.",
+    "relationships": "Verhandelt mit örtlichen Häfen und handelt nicht automatisch im Namen einer ganzen Spezies.",
+    "abilities": [
+      {
+        "name": "Tiefer Ruf",
+        "effect": "verbessert Konvoiordnung.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Schutzflosse",
+        "effect": "schützt begrenzt einen nahen Begleiter.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Rastwahl",
+        "effect": "schlägt einen geeigneten bekannten Ruheort vor.",
+        "type": "active",
+        "cooldown_seconds": 60,
+        "resource_cost": 30
+      },
+      {
+        "name": "Passive — Lange Erinnerung",
+        "effect": "bestätigt historische Routenzeugnisse.",
+        "type": "passive",
+        "cooldown_seconds": 0,
+        "resource_cost": 0
+      }
+    ],
+    "strengths": "Lokales Wissen und konkrete Verantwortung.",
+    "limits": "Endliche Ressourcen, Zugang, Zustimmung und persönliche Belastbarkeit.",
+    "status": "planx-extension",
+    "era": "4276",
+    "balance_status": "prototype-not-balanced"
+  }
+]

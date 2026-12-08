@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "sol",
+    "name": "Sol",
+    "faction": "terraner",
+    "star_type": "G2 V",
+    "coordinates_ly": [
+      -175,
+      -105,
+      8
+    ],
+    "homeworld": "Terra",
+    "strategic_role": "Ursprung und politische Erinnerung des Konvents",
+    "history": "Eine alte, dicht besiedelte Heimat mit strengen Regeln für historische Schutzgebiete.",
+    "visual_brief": "Erde mit blauen Ozeanen und dichten Orbitalringen; rostiger Mars; helle äussere Eiswelten",
+    "artwork": "artwork/systeme/sol.png",
+    "planets": [
+      {
+        "id": "sol-1",
+        "name": "Terra",
+        "type": "Kontinentalwelt",
+        "gravity_g": 1.0,
+        "water_surface_fraction": 0.71,
+        "orbit_au": 1.0,
+        "habitat_suitability": 1.0,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.8,
+          "gase": 0.6,
+          "biomasse": 0.4,
+          "resonanzkristalle": 0.2
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "sol-2",
+        "name": "Mars",
+        "type": "Terraformingwelt",
+        "gravity_g": 0.38,
+        "water_surface_fraction": 0.12,
+        "orbit_au": 1.52,
+        "habitat_suitability": 0.22,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.4,
+          "gase": 0.2,
+          "biomasse": 0.9,
+          "resonanzkristalle": 0.7
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "sol-3",
+        "name": "Ceres",
+        "type": "Zwergplanet",
+        "gravity_g": 0.03,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 2.77,
+        "habitat_suitability": 0.05,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.9,
+          "gase": 0.7,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "concordia",
+    "name": "Concordia",
+    "faction": "terraner",
+    "star_type": "G8 V",
+    "coordinates_ly": [
+      -110,
+      -40,
+      5
+    ],
+    "homeworld": "Concordia",
+    "strategic_role": "Vertragshauptstadt und ziviles Werftzentrum",
+    "history": "Freie Städte bilden einen zweiten Heimatpol; die Erde besitzt hier kein Weisungsrecht.",
+    "visual_brief": "Blaugrüne Handelswelt, grosser Frachtorbitalring und grauer Industriewelt-Mondhintergrund",
+    "artwork": "artwork/systeme/concordia.png",
+    "planets": [
+      {
+        "id": "concordia-1",
+        "name": "Concordia",
+        "type": "Ozean-Kontinentalwelt",
+        "gravity_g": 0.96,
+        "water_surface_fraction": 0.62,
+        "orbit_au": 0.88,
+        "habitat_suitability": 0.92,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.2,
+          "gase": 0.9,
+          "biomasse": 0.7,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "concordia-2",
+        "name": "Portus",
+        "type": "Trockene Werftwelt",
+        "gravity_g": 0.72,
+        "water_surface_fraction": 0.08,
+        "orbit_au": 1.4,
+        "habitat_suitability": 0.48,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.7,
+          "gase": 0.5,
+          "biomasse": 0.3,
+          "resonanzkristalle": 0.1
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "concordia-3",
+        "name": "Pelagos",
+        "type": "Eisgasriese",
+        "gravity_g": 1.8,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 5.7,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.95,
+          "gase": 0.1,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "haven",
+    "name": "Haven",
+    "faction": "terraner",
+    "star_type": "K1 V",
+    "coordinates_ly": [
+      -75,
+      -130,
+      -12
+    ],
+    "homeworld": "Haven",
+    "strategic_role": "Äussere Siedlungsheimat und Mech-Produktion",
+    "history": "Ehemalige Notunterkunft wurde zur eigenständigen Wahlheimat vieler Verbände.",
+    "visual_brief": "Dunkelblaue Winterwelt mit beleuchteten Industriestädten, Eisringen und felsigem Nachbarn",
+    "artwork": "artwork/systeme/haven.png",
+    "planets": [
+      {
+        "id": "haven-1",
+        "name": "Haven",
+        "type": "Kühle Kontinentalwelt",
+        "gravity_g": 1.08,
+        "water_surface_fraction": 0.45,
+        "orbit_au": 0.72,
+        "habitat_suitability": 0.86,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "haven-2",
+        "name": "Boreas",
+        "type": "Eiswelt",
+        "gravity_g": 0.66,
+        "water_surface_fraction": 0.05,
+        "orbit_au": 1.3,
+        "habitat_suitability": 0.18,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.95,
+          "gase": 0.8,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "haven-3",
+        "name": "Dryfall",
+        "type": "Felswelt",
+        "gravity_g": 0.81,
+        "water_surface_fraction": 0.02,
+        "orbit_au": 0.4,
+        "habitat_suitability": 0.1,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.6,
+          "gase": 0.4,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "nhar",
+    "name": "Nhar",
+    "faction": "heliopathen",
+    "star_type": "K0 V + M4 V",
+    "coordinates_ly": [
+      130,
+      -150,
+      16
+    ],
+    "homeworld": "Nharuun",
+    "strategic_role": "Biologische Ursprungsheimat",
+    "history": "Flache warme Meere prägten Greifarme, Farbsprache und gemeinschaftliche Brutbecken.",
+    "visual_brief": "Bernsteinfarbener Doppelstern, kupferne Ozeanwelt und dunkle Keramik-Orbitalstrukturen",
+    "artwork": "artwork/systeme/nhar.png",
+    "planets": [
+      {
+        "id": "nhar-1",
+        "name": "Nharuun",
+        "type": "Warme Flachmeerwelt",
+        "gravity_g": 1.22,
+        "water_surface_fraction": 0.82,
+        "orbit_au": 0.9,
+        "habitat_suitability": 0.98,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.8,
+          "gase": 0.6,
+          "biomasse": 0.4,
+          "resonanzkristalle": 0.2
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "nhar-2",
+        "name": "Skorr",
+        "type": "Vulkanwelt",
+        "gravity_g": 1.4,
+        "water_surface_fraction": 0.01,
+        "orbit_au": 0.45,
+        "habitat_suitability": 0.12,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.4,
+          "gase": 0.2,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.7
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "nhar-3",
+        "name": "Thuum",
+        "type": "Gasriese",
+        "gravity_g": 2.1,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 4.9,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "saar",
+    "name": "Saar",
+    "faction": "heliopathen",
+    "star_type": "G6 V",
+    "coordinates_ly": [
+      165,
+      -65,
+      25
+    ],
+    "homeworld": "Saaret",
+    "strategic_role": "Zweite Heimat der Kühlmeister",
+    "history": "Saars Wasserverträge verhindern eine Alleinherrschaft der Sonnendynastien.",
+    "visual_brief": "Warmer Stern über türkisfarbenem Kühlmeerplaneten und ausgedehnten Radiatorwerften",
+    "artwork": "artwork/systeme/saar.png",
+    "planets": [
+      {
+        "id": "saar-1",
+        "name": "Saaret",
+        "type": "Kühlmeerwelt",
+        "gravity_g": 1.05,
+        "water_surface_fraction": 0.87,
+        "orbit_au": 1.05,
+        "habitat_suitability": 0.93,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.2,
+          "gase": 0.9,
+          "biomasse": 0.7,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "saar-2",
+        "name": "Ithra",
+        "type": "Salzwelt",
+        "gravity_g": 0.83,
+        "water_surface_fraction": 0.22,
+        "orbit_au": 1.8,
+        "habitat_suitability": 0.3,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.7,
+          "gase": 0.5,
+          "biomasse": 0.3,
+          "resonanzkristalle": 0.1
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "saar-3",
+        "name": "Turun",
+        "type": "Felswelt",
+        "gravity_g": 0.61,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 0.52,
+        "habitat_suitability": 0.05,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.3,
+          "gase": 0.1,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "kharos",
+    "name": "Kharos",
+    "faction": "heliopathen",
+    "star_type": "K3 V",
+    "coordinates_ly": [
+      80,
+      -70,
+      -7
+    ],
+    "homeworld": "Kharos V",
+    "strategic_role": "Grenzwerften und umstrittene Sternenrechte",
+    "history": "Die örtlichen Clans handeln mit Durnakai und lehnen pauschale Kriegsabgaben ab.",
+    "visual_brief": "Dunkelorange Sonne, obsidianschwarze Industrieatmosphäre, kupferne Eisringe",
+    "artwork": "artwork/systeme/kharos.png",
+    "planets": [
+      {
+        "id": "kharos-1",
+        "name": "Kharos V",
+        "type": "Industriewelt",
+        "gravity_g": 1.18,
+        "water_surface_fraction": 0.29,
+        "orbit_au": 0.68,
+        "habitat_suitability": 0.64,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "kharos-2",
+        "name": "Thesk",
+        "type": "Eiswelt",
+        "gravity_g": 0.56,
+        "water_surface_fraction": 0.02,
+        "orbit_au": 1.6,
+        "habitat_suitability": 0.2,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.95,
+          "gase": 0.8,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "kharos-3",
+        "name": "Uru",
+        "type": "Gasriese",
+        "gravity_g": 1.9,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 4.3,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "noctis",
+    "name": "Noctis",
+    "faction": "schattenwesen",
+    "star_type": "M3 V",
+    "coordinates_ly": [
+      160,
+      115,
+      -15
+    ],
+    "homeworld": "Vel Nox",
+    "strategic_role": "Erste anerkannte Velar-Heimat",
+    "history": "Eine lichtarme Welt bietet stabile Resonanzschichten, aber kein Versteck vor Verantwortung.",
+    "visual_brief": "Dunkler roter Zwergstern, violett schimmernder Dämmerplanet mit schwarzen Meeren",
+    "artwork": "artwork/systeme/noctis.png",
+    "planets": [
+      {
+        "id": "noctis-1",
+        "name": "Vel Nox",
+        "type": "Dämmerwelt",
+        "gravity_g": 0.89,
+        "water_surface_fraction": 0.54,
+        "orbit_au": 0.17,
+        "habitat_suitability": 0.86,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.8,
+          "gase": 0.6,
+          "biomasse": 0.4,
+          "resonanzkristalle": 0.2
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "noctis-2",
+        "name": "Aphan",
+        "type": "Kristallwelt",
+        "gravity_g": 0.74,
+        "water_surface_fraction": 0.05,
+        "orbit_au": 0.31,
+        "habitat_suitability": 0.22,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.4,
+          "gase": 0.2,
+          "biomasse": 0.9,
+          "resonanzkristalle": 0.95
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "noctis-3",
+        "name": "Senn",
+        "type": "Eiswelt",
+        "gravity_g": 0.45,
+        "water_surface_fraction": 0.01,
+        "orbit_au": 0.78,
+        "habitat_suitability": 0.1,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.95,
+          "gase": 0.7,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "umbra",
+    "name": "Umbra",
+    "faction": "schattenwesen",
+    "star_type": "Weisser Zwerg",
+    "coordinates_ly": [
+      85,
+      155,
+      -24
+    ],
+    "homeworld": "Umbra Prime",
+    "strategic_role": "Archivexil und zivile Wiederherstellung",
+    "history": "Hier werden beschädigte Persönlichkeiten geschützt; Archive sind keine Kriegsbeute.",
+    "visual_brief": "Weisser kleiner Stern, zerklüftete dunkle Kristallwelt, leise prismatische Archivstationen",
+    "artwork": "artwork/systeme/umbra.png",
+    "planets": [
+      {
+        "id": "umbra-1",
+        "name": "Umbra Prime",
+        "type": "Archivwelt",
+        "gravity_g": 0.78,
+        "water_surface_fraction": 0.18,
+        "orbit_au": 0.04,
+        "habitat_suitability": 0.76,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.2,
+          "gase": 0.9,
+          "biomasse": 0.7,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "umbra-2",
+        "name": "Tessel",
+        "type": "Felswelt",
+        "gravity_g": 0.62,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 0.09,
+        "habitat_suitability": 0.09,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.7,
+          "gase": 0.5,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.1
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "umbra-3",
+        "name": "Nadir",
+        "type": "Eiswelt",
+        "gravity_g": 0.58,
+        "water_surface_fraction": 0.04,
+        "orbit_au": 0.3,
+        "habitat_suitability": 0.12,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.95,
+          "gase": 0.1,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "faction": "schattenwesen",
+    "star_type": "K7 V",
+    "coordinates_ly": [
+      40,
+      80,
+      -10
+    ],
+    "homeworld": "Vesper",
+    "strategic_role": "Grenzknoten des beschädigten Meridian-Netzes",
+    "history": "Der ausserplanetare Meridian-Knoten liegt hier; seine Nutzung ist international umstritten.",
+    "visual_brief": "Violette Dämmerwelt, gebrochener alter Portalring und spiegelnde Eiswelt",
+    "artwork": "artwork/systeme/vesper.png",
+    "planets": [
+      {
+        "id": "vesper-1",
+        "name": "Vesper",
+        "type": "Resonanzwelt",
+        "gravity_g": 0.91,
+        "water_surface_fraction": 0.31,
+        "orbit_au": 0.39,
+        "habitat_suitability": 0.7,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "vesper-2",
+        "name": "Mirr",
+        "type": "Eiswelt",
+        "gravity_g": 0.65,
+        "water_surface_fraction": 0.06,
+        "orbit_au": 0.88,
+        "habitat_suitability": 0.25,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.95,
+          "gase": 0.8,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "vesper-3",
+        "name": "Hush",
+        "type": "Gesteinswelt",
+        "gravity_g": 0.48,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 0.2,
+        "habitat_suitability": 0.08,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.6,
+          "gase": 0.4,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "auralis",
+    "name": "Auralis",
+    "faction": "lightbringer",
+    "star_type": "F8 V",
+    "coordinates_ly": [
+      40,
+      205,
+      18
+    ],
+    "homeworld": "Aural",
+    "strategic_role": "Ursprungswelt der gebundenen Lichtkörper",
+    "history": "Mineralische Riffe wurden zum Trägermedium eines verteilten photonischen Lebens.",
+    "visual_brief": "Weissgoldener Stern, irisierende Kristallwelt mit leuchtenden Mineralriffen",
+    "artwork": "artwork/systeme/auralis.png",
+    "planets": [
+      {
+        "id": "auralis-1",
+        "name": "Aural",
+        "type": "Kristallwelt",
+        "gravity_g": 0.94,
+        "water_surface_fraction": 0.16,
+        "orbit_au": 1.7,
+        "habitat_suitability": 0.88,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.8,
+          "gase": 0.6,
+          "biomasse": 0.4,
+          "resonanzkristalle": 0.95
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "auralis-2",
+        "name": "Aurelion",
+        "type": "Felswelt",
+        "gravity_g": 1.08,
+        "water_surface_fraction": 0.02,
+        "orbit_au": 0.7,
+        "habitat_suitability": 0.15,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.4,
+          "gase": 0.2,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.7
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "auralis-3",
+        "name": "Leth",
+        "type": "Gasriese",
+        "gravity_g": 1.7,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 6.4,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen",
+    "faction": "lightbringer",
+    "star_type": "G0 V",
+    "coordinates_ly": [
+      -30,
+      160,
+      35
+    ],
+    "homeworld": "Lumen",
+    "strategic_role": "Zweite Heimat der freien Chöre",
+    "history": "Offene Archive stellen die Schuldfrage am Meridianbruch anders als der Hohe Chor.",
+    "visual_brief": "Blauweisse bewohnte Welt, goldene Orbitalbögen und violette Kristallmonde",
+    "artwork": "artwork/systeme/lumen.png",
+    "planets": [
+      {
+        "id": "lumen-1",
+        "name": "Lumen",
+        "type": "Gemässigte Kontinentalwelt",
+        "gravity_g": 1.02,
+        "water_surface_fraction": 0.58,
+        "orbit_au": 1.15,
+        "habitat_suitability": 0.91,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.2,
+          "gase": 0.9,
+          "biomasse": 0.7,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "lumen-2",
+        "name": "Prisma",
+        "type": "Kristallwelt",
+        "gravity_g": 0.76,
+        "water_surface_fraction": 0.03,
+        "orbit_au": 0.57,
+        "habitat_suitability": 0.3,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.7,
+          "gase": 0.5,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.95
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "lumen-3",
+        "name": "Litora",
+        "type": "Eiswelt",
+        "gravity_g": 0.61,
+        "water_surface_fraction": 0.07,
+        "orbit_au": 2.7,
+        "habitat_suitability": 0.24,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.95,
+          "gase": 0.1,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "caelis",
+    "name": "Caelis",
+    "faction": "lightbringer",
+    "star_type": "F9 V",
+    "coordinates_ly": [
+      -15,
+      75,
+      8
+    ],
+    "homeworld": "Caelis",
+    "strategic_role": "Resonanzforschung und Torüberwachung",
+    "history": "Lichtwächter arbeiten hier mit zivilen Velar-Inspektoren zusammen.",
+    "visual_brief": "Helle planetare Wolkenbänder, schlanke Lichtstationen und grosser prismenfarbener Ring",
+    "artwork": "artwork/systeme/caelis.png",
+    "planets": [
+      {
+        "id": "caelis-1",
+        "name": "Caelis",
+        "type": "Wolkenwelt",
+        "gravity_g": 1.1,
+        "water_surface_fraction": 0.67,
+        "orbit_au": 1.5,
+        "habitat_suitability": 0.77,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "caelis-2",
+        "name": "Amarant",
+        "type": "Wüstenwelt",
+        "gravity_g": 0.88,
+        "water_surface_fraction": 0.07,
+        "orbit_au": 0.9,
+        "habitat_suitability": 0.28,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.1,
+          "gase": 0.8,
+          "biomasse": 0.6,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "caelis-3",
+        "name": "Claris",
+        "type": "Gasriese",
+        "gravity_g": 2.3,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 5.1,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "sumereth",
+    "name": "Sumereth",
+    "faction": "space-elfen",
+    "star_type": "G5 V",
+    "coordinates_ly": [
+      -165,
+      115,
+      -3
+    ],
+    "homeworld": "Sumereth",
+    "strategic_role": "Gartenheimat und Schauplatz der alten Erzählung",
+    "history": "Sumereth Garden, Grey’orch, das Land der Nimereths und Eagleshorn liegen auf derselben Welt.",
+    "visual_brief": "Sattgrüne Gartenwelt mit tiefschwarzen Meeren, gewaltigen Gebirgsketten und lebenden Wald-Orbs im Orbit",
+    "artwork": "artwork/systeme/sumereth.png",
+    "planets": [
+      {
+        "id": "sumereth-1",
+        "name": "Sumereth",
+        "type": "Gartenwelt",
+        "gravity_g": 0.93,
+        "water_surface_fraction": 0.66,
+        "orbit_au": 0.97,
+        "habitat_suitability": 0.98,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.6,
+          "gase": 0.6,
+          "biomasse": 0.95,
+          "resonanzkristalle": 0.2
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": [
+          "Sumereth Garden",
+          "Grey’orch",
+          "Eagleshorn",
+          "Schwarze Meere",
+          "Gahaarad-Flutbecken"
+        ]
+      },
+      {
+        "id": "sumereth-2",
+        "name": "Orial",
+        "type": "Gasriese",
+        "gravity_g": 1.9,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 4.6,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.7
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "sumereth-3",
+        "name": "Lethis",
+        "type": "Eiswelt",
+        "gravity_g": 0.51,
+        "water_surface_fraction": 0.05,
+        "orbit_au": 1.9,
+        "habitat_suitability": 0.18,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.95,
+          "gase": 0.7,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": "Sumereth, Grey’orch und Eagleshorn entstammen der Erzählung; ihre planetare Zuordnung ist neue Adaption."
+  },
+  {
+    "id": "elyndra",
+    "name": "Elyndra",
+    "faction": "space-elfen",
+    "star_type": "K0 V",
+    "coordinates_ly": [
+      -210,
+      45,
+      -18
+    ],
+    "homeworld": "Elyndra",
+    "strategic_role": "Zweite Heimat der Orb-Gärtner",
+    "history": "Auf dieser Welt entstanden die ersten dauerhaft bewohnten Wald-Orbs der neuen Zeit.",
+    "visual_brief": "Moosgrüne Waldwelt mit gigantischem Weltenbaum und kugelförmigen fliegenden Gartenhabitaten",
+    "artwork": "artwork/systeme/elyndra.png",
+    "planets": [
+      {
+        "id": "elyndra-1",
+        "name": "Elyndra",
+        "type": "Waldwelt",
+        "gravity_g": 1.0,
+        "water_surface_fraction": 0.59,
+        "orbit_au": 0.8,
+        "habitat_suitability": 0.95,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.6,
+          "gase": 0.9,
+          "biomasse": 0.95,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "elyndra-2",
+        "name": "Fael",
+        "type": "Nebelwelt",
+        "gravity_g": 0.77,
+        "water_surface_fraction": 0.71,
+        "orbit_au": 1.24,
+        "habitat_suitability": 0.57,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.7,
+          "gase": 0.5,
+          "biomasse": 0.3,
+          "resonanzkristalle": 0.1
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "elyndra-3",
+        "name": "Vaela",
+        "type": "Felswelt",
+        "gravity_g": 0.68,
+        "water_surface_fraction": 0.02,
+        "orbit_au": 0.4,
+        "habitat_suitability": 0.11,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.3,
+          "gase": 0.1,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "thaloria",
+    "name": "Thaloria",
+    "faction": "space-elfen",
+    "star_type": "G9 V",
+    "coordinates_ly": [
+      -95,
+      65,
+      11
+    ],
+    "homeworld": "Thaloria",
+    "strategic_role": "Handelsgarten und Begegnungsraum",
+    "history": "Neutralere Gärtnerhäuser handeln Harz gegen Werkzeuge; der Wald ist kein offener Steinbruch.",
+    "visual_brief": "Türkisgrüner Ozeanplanet, schwebende Blattsegelwerften und kleine biologische Frachtschiffe",
+    "artwork": "artwork/systeme/thaloria.png",
+    "planets": [
+      {
+        "id": "thaloria-1",
+        "name": "Thaloria",
+        "type": "Inselwelt",
+        "gravity_g": 0.84,
+        "water_surface_fraction": 0.84,
+        "orbit_au": 0.92,
+        "habitat_suitability": 0.9,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "thaloria-2",
+        "name": "Myr",
+        "type": "Sumpfwelt",
+        "gravity_g": 0.88,
+        "water_surface_fraction": 0.74,
+        "orbit_au": 1.26,
+        "habitat_suitability": 0.62,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.6,
+          "gase": 0.8,
+          "biomasse": 0.95,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "thaloria-3",
+        "name": "Selan",
+        "type": "Eisgasriese",
+        "gravity_g": 1.6,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 5.7,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.95,
+          "gase": 0.4,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "durn",
+    "name": "Durn",
+    "faction": "space-zwerge",
+    "star_type": "K2 V",
+    "coordinates_ly": [
+      -55,
+      -205,
+      0
+    ],
+    "homeworld": "Durn",
+    "strategic_role": "Ursprung der Tiefengilden",
+    "history": "Hohe Schwerkraft und sichere Höhlen begünstigten breite Körper und solidarische Schichtarbeit.",
+    "visual_brief": "Schwere rostbraune Bergwelt, goldene unterirdische Städte, Asteroiden und blockige Erzfestungen",
+    "artwork": "artwork/systeme/durn.png",
+    "planets": [
+      {
+        "id": "durn-1",
+        "name": "Durn",
+        "type": "Schwere Felswelt",
+        "gravity_g": 1.62,
+        "water_surface_fraction": 0.24,
+        "orbit_au": 0.65,
+        "habitat_suitability": 0.91,
+        "resources": {
+          "erze": 0.1,
+          "eis": 0.8,
+          "gase": 0.6,
+          "biomasse": 0.4,
+          "resonanzkristalle": 0.2
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "durn-2",
+        "name": "Gravak",
+        "type": "Metallwelt",
+        "gravity_g": 1.38,
+        "water_surface_fraction": 0.01,
+        "orbit_au": 0.32,
+        "habitat_suitability": 0.25,
+        "resources": {
+          "erze": 0.6,
+          "eis": 0.4,
+          "gase": 0.2,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.7
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "durn-3",
+        "name": "Ferrum",
+        "type": "Gasriese",
+        "gravity_g": 2.2,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 3.8,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.2,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.3
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "keld",
+    "name": "Keld",
+    "faction": "space-zwerge",
+    "star_type": "M0 V",
+    "coordinates_ly": [
+      15,
+      -175,
+      -20
+    ],
+    "homeworld": "Keld",
+    "strategic_role": "Zweite Gildenheimat und Massenraffinerie",
+    "history": "Wassereis und Handelsverträge tragen die lokale Schwerindustrie.",
+    "visual_brief": "Dunkler roter Stern, glühende Raffineriewelt und weisser Eisplanet mit Erzkonvois",
+    "artwork": "artwork/systeme/keld.png",
+    "planets": [
+      {
+        "id": "keld-1",
+        "name": "Keld",
+        "type": "Raffineriewelt",
+        "gravity_g": 1.3,
+        "water_surface_fraction": 0.13,
+        "orbit_au": 0.28,
+        "habitat_suitability": 0.74,
+        "resources": {
+          "erze": 0.4,
+          "eis": 0.2,
+          "gase": 0.9,
+          "biomasse": 0.7,
+          "resonanzkristalle": 0.5
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "keld-2",
+        "name": "Rauk",
+        "type": "Eiswelt",
+        "gravity_g": 0.64,
+        "water_surface_fraction": 0.03,
+        "orbit_au": 0.7,
+        "habitat_suitability": 0.31,
+        "resources": {
+          "erze": 0.9,
+          "eis": 0.95,
+          "gase": 0.5,
+          "biomasse": 0.02,
+          "resonanzkristalle": 0.1
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "keld-3",
+        "name": "Brom",
+        "type": "Gesteinswelt",
+        "gravity_g": 0.98,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 0.16,
+        "habitat_suitability": 0.08,
+        "resources": {
+          "erze": 0.5,
+          "eis": 0.3,
+          "gase": 0.1,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.6
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  },
+  {
+    "id": "bront",
+    "name": "Bront",
+    "faction": "space-zwerge",
+    "star_type": "K5 V",
+    "coordinates_ly": [
+      -35,
+      -65,
+      14
+    ],
+    "homeworld": "Bront",
+    "strategic_role": "Vertragswerften und Transitindustrie",
+    "history": "Freie Meister konkurrieren mit Erzgilden um Erzrechte und eine neue Verkehrscharta.",
+    "visual_brief": "Ringreiche graue Industriewelt, riesige Bergbaudocks und dichte mineralreiche Asteroiden",
+    "artwork": "artwork/systeme/bront.png",
+    "planets": [
+      {
+        "id": "bront-1",
+        "name": "Bront",
+        "type": "Werftwelt",
+        "gravity_g": 1.17,
+        "water_surface_fraction": 0.2,
+        "orbit_au": 0.5,
+        "habitat_suitability": 0.8,
+        "resources": {
+          "erze": 0.7,
+          "eis": 0.5,
+          "gase": 0.3,
+          "biomasse": 0.1,
+          "resonanzkristalle": 0.8
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Heimatbevölkerung",
+        "protected_regions": []
+      },
+      {
+        "id": "bront-2",
+        "name": "Varka",
+        "type": "Felswelt",
+        "gravity_g": 1.01,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 0.24,
+        "habitat_suitability": 0.1,
+        "resources": {
+          "erze": 0.3,
+          "eis": 0.1,
+          "gase": 0.8,
+          "biomasse": 0.05,
+          "resonanzkristalle": 0.4
+        },
+        "settlement": "surface-and-orbit",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      },
+      {
+        "id": "bront-3",
+        "name": "Grom",
+        "type": "Gasriese",
+        "gravity_g": 2.0,
+        "water_surface_fraction": 0.0,
+        "orbit_au": 3.2,
+        "habitat_suitability": 0.0,
+        "resources": {
+          "erze": 0.8,
+          "eis": 0.3,
+          "gase": 0.95,
+          "biomasse": 0,
+          "resonanzkristalle": 0.9
+        },
+        "settlement": "orbit-only",
+        "population_status": "Aussenposten oder besiedelbarer Raum",
+        "protected_regions": []
+      }
+    ],
+    "canon_status": "planx-extension",
+    "source_exception": null
+  }
+]

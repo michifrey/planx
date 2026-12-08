@@ -1,0 +1,476 @@
+[
+  {
+    "id": "space-zwerge-schildwart",
+    "faction": "space-zwerge",
+    "name": "Schildwart",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Schwere Sicherung",
+    "description": "Kurzer extrem breiter Durnakai in massiver Arbeits- und Kampfrüstung.",
+    "abilities": [
+      {
+        "name": "Schildstand",
+        "effect": "Schildstand erhöht Schutz ohne Bewegung.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Drucktürsicherung",
+        "effect": "Drucktürsicherung hält einen Zugang.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Sehr standfest.",
+    "weaknesses": "Langsam und räumlich wenig flexibel.",
+    "peculiarities": "Körperbreite ist Teil der Anatomie, nicht nur der Rüstung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-erzbrecher",
+    "faction": "space-zwerge",
+    "name": "Erzbrecher",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Schweres Werkzeug",
+    "description": "Spezialist führt einen Energiehammer oder schweren Schneidapparat.",
+    "abilities": [
+      {
+        "name": "Brechschlag",
+        "effect": "Brechschlag wirkt gegen Maschinen.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Werkzeugmodus",
+        "effect": "Werkzeugmodus beschleunigt Bergung.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Stark gegen Materialstrukturen.",
+    "weaknesses": "Kurze Reichweite.",
+    "peculiarities": "Wirtschafts- und Kampfmodus schliessen sich aus.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 243,
+      "cost": {
+        "legierungen": 94,
+        "resonanzkristalle": 20
+      },
+      "supply": 1,
+      "production_seconds": 60
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-werkmeister",
+    "faction": "space-zwerge",
+    "name": "Werkmeister",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bau und Reparatur",
+    "description": "Gildeningenieur mit fahrbarer Werkbank und Materialprüfern.",
+    "abilities": [
+      {
+        "name": "Fundamentbau",
+        "effect": "Fundamentbau errichtet schwere Gebäude.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Plattenwechsel",
+        "effect": "Plattenwechsel repariert Panzerung.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Robuste Reparatur und Qualitätsprüfung.",
+    "weaknesses": "Hoher Metallverbrauch.",
+    "peculiarities": "Ein Werkvertrag begrenzt nicht die Selbstbestimmung anderer Völker.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-bohrdrohne",
+    "faction": "space-zwerge",
+    "name": "Bohrdrohne",
+    "category": "Luft",
+    "tier": 1,
+    "role": "Prospektion",
+    "description": "Kompaktes gepanzertes Arbeitsgerät mit Probenspeicher.",
+    "abilities": [
+      {
+        "name": "Kernprobe",
+        "effect": "Kernprobe verifiziert eine Lagerstätte.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Lagerflug",
+        "effect": "Lagerflug bringt Proben zurück.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Billige Erkundung von Asteroiden.",
+    "weaknesses": "Kaum bewaffnet.",
+    "peculiarities": "Erzgehalt bleibt bis zur Analyse unsicher.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 600,
+      "cost": {
+        "legierungen": 240,
+        "resonanzkristalle": 90
+      },
+      "supply": 4,
+      "production_seconds": 90
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-stollenpanzer",
+    "faction": "space-zwerge",
+    "name": "Stollenpanzer",
+    "category": "Fahrzeug",
+    "tier": 2,
+    "role": "Schwerer Bodenschutz",
+    "description": "Breiter Kettenrumpf mit dicker Schrägpanzerung und kurzem Turm.",
+    "abilities": [
+      {
+        "name": "Rammplatte",
+        "effect": "Rammplatte schützt die Front.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Stützmodus",
+        "effect": "Stützmodus erhöht Genauigkeit.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Hohe Robustheit.",
+    "weaknesses": "Langsam, schlechte Sicht.",
+    "peculiarities": "Breite schränkt Durchfahrten ein.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1485,
+      "cost": {
+        "legierungen": 351,
+        "resonanzkristalle": 108
+      },
+      "supply": 4,
+      "production_seconds": 128
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-bohrkoloss",
+    "faction": "space-zwerge",
+    "name": "Bohrkoloss",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Industrie und Belagerung",
+    "description": "Grosser vierbeiniger Arbeitskoloss mit austauschbaren schweren Werkzeugen.",
+    "abilities": [
+      {
+        "name": "Tunnelarbeit",
+        "effect": "Tunnelarbeit erschliesst freigegebene Stollen.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Festsetzen",
+        "effect": "Festsetzen stabilisiert schwere Module.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Schwere Arbeit und hohe Struktur.",
+    "weaknesses": "Teuer, langsam und abhängig von Energie.",
+    "peculiarities": "Unterhöhlungen sind angekündigte Terrainereignisse, kein kostenloser Sofortangriff.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 960,
+        "resonanzkristalle": 336,
+        "tiefenerz": 250
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-lander",
+    "faction": "space-zwerge",
+    "name": "Lastkralle",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Aussenlast und Fracht",
+    "description": "Klobiger Landungsträger mit massiven externen Haltern und Frachtboxen.",
+    "abilities": [
+      {
+        "name": "Greifrahmen",
+        "effect": "Greifrahmen koppelt schwere Lasten an.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Stützlandung",
+        "effect": "Stützlandung verteilt Bodendruck.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Robuster Schwertransport.",
+    "weaknesses": "Hoher Treibstoffbedarf.",
+    "peculiarities": "Tragfähigkeit des Bodens wird geprüft.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 1105,
+        "resonanzkristalle": 374,
+        "tiefenerz": 150
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-fregatte",
+    "faction": "space-zwerge",
+    "name": "Bollwerk-Fregatte",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Schwere Eskorte",
+    "description": "Kurzes breites Begleitschiff mit vielen Abwehrtürmen.",
+    "abilities": [
+      {
+        "name": "Wachtmodus",
+        "effect": "Wachtmodus stärkt Abfangen.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Panzerkern",
+        "effect": "Panzerkern priorisiert Strukturreparatur.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Zäh für seine Grösse.",
+    "weaknesses": "Geringe Geschwindigkeit.",
+    "peculiarities": "Mehr Türme bedeuten nicht unbegrenzte Schusssektoren.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 1870,
+        "resonanzkristalle": 595,
+        "tiefenerz": 150
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-kreuzer",
+    "faction": "space-zwerge",
+    "name": "Eisenfaust-Kreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schweres Kriegsschiff",
+    "description": "Tiefer breiter Rumpf mit mehreren geschützten Geschützebenen.",
+    "abilities": [
+      {
+        "name": "Breitseitenmodus",
+        "effect": "Breitseitenmodus verbessert Dauerfeuer.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Schottenverschluss",
+        "effect": "Schottenverschluss begrenzt Folgeschäden.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Hohe Standfestigkeit und Kampfkraft.",
+    "weaknesses": "Kann schnelle Gegner schlecht verfolgen.",
+    "peculiarities": "Benötigt Munition und externe Sichtdaten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 2255,
+        "resonanzkristalle": 717,
+        "tiefenerz": 200
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-erzfestung",
+    "faction": "space-zwerge",
+    "name": "Mobile Erzfestung",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Bergbau und Flottenbasis",
+    "description": "Gewaltige blockige Industrieplattform mit Bohrern, Greifarmen und schwerster Bewaffnung.",
+    "abilities": [
+      {
+        "name": "Asteroidenaufnahme",
+        "effect": "Asteroidenaufnahme verarbeitet Material.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Werftgilde",
+        "effect": "Werftgilde wartet schwere Schiffe.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Vereint Produktion, Reparatur und Schutz.",
+    "weaknesses": "Enormer Energiehunger und geringe Wendigkeit.",
+    "peculiarities": "Kein schneller Angreifer; seine Verlegung ist eine grosse Entscheidung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 6000,
+        "resonanzkristalle": 2040,
+        "tiefenerz": 250
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-erzfrachter",
+    "faction": "space-zwerge",
+    "name": "Erzfrachter",
+    "category": "Logistik",
+    "tier": 2,
+    "role": "Massenlogistik",
+    "description": "Sehr breiter modularer Frachter mit geschützten Frachtkassetten.",
+    "abilities": [
+      {
+        "name": "Konvoibindung",
+        "effect": "Konvoibindung organisiert Folgefahrten.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Erzsortierung",
+        "effect": "Erzsortierung spart Raffineriearbeit.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Hohe Ladekapazität.",
+    "weaknesses": "Langsam und wertvoll.",
+    "peculiarities": "Ein verlorener Konvoi fehlt tatsächlich in der Produktionskette.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4050,
+      "cost": {
+        "legierungen": 567,
+        "resonanzkristalle": 175
+      },
+      "supply": 6,
+      "production_seconds": 202
+    },
+    "requires": [
+      "tech-2",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-zwerge-portal",
+    "faction": "space-zwerge",
+    "name": "Schmiedetor",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Schwerlasttransit",
+    "description": "Massiver Ringanker mit gut zugänglichen Wartungssegmenten.",
+    "abilities": [
+      {
+        "name": "Schwerlastfenster",
+        "effect": "Schwerlastfenster priorisiert hohe Transitmasse.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Riegelprüfung",
+        "effect": "Riegelprüfung senkt Unfallrisiko.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Robuster Betrieb und grosse Frachten.",
+    "weaknesses": "Hohe Bau- und Energiekosten.",
+    "peculiarities": "Kann Engpässe nicht ohne beidseitige Infrastruktur aufheben.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 5520,
+        "resonanzkristalle": 2880,
+        "tiefenerz": 250
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  }
+]

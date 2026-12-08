@@ -1,0 +1,138 @@
+[
+  {
+    "id": "erze",
+    "name": "Erze",
+    "category": "Rohstoff",
+    "source": "Bergbau auf Planeten und Asteroiden",
+    "chain": "Hütte → Legierungen",
+    "limit": "Bergwerke verändern Gelände und erschöpfen Adern."
+  },
+  {
+    "id": "eis",
+    "name": "Wasser und Eis",
+    "category": "Rohstoff",
+    "source": "Eisfelder, Polarkappen, Kometen",
+    "chain": "Wasseraufbereitung → Versorgung und Treibstoff",
+    "limit": "Wasser ist Fracht; trockene Welten importieren es."
+  },
+  {
+    "id": "gase",
+    "name": "Leichtgase",
+    "category": "Rohstoff",
+    "source": "Gasriesen-Orbit und bestimmte Atmosphären",
+    "chain": "Gasseparation → Fusionsbrennstoff",
+    "limit": "Sammler brauchen sichere Betriebszonen und Logistik."
+  },
+  {
+    "id": "biomasse",
+    "name": "Biomasse",
+    "category": "Rohstoff",
+    "source": "Gewächshäuser, Algenfarmen, kontrollierte Biome",
+    "chain": "Nahrung, Medizin, Lebensharz",
+    "limit": "Überernte schädigt die langfristige Ausbeute."
+  },
+  {
+    "id": "resonanzkristalle",
+    "name": "Resonanzkristalle",
+    "category": "Rohstoff",
+    "source": "Seltene mineralische Adern",
+    "chain": "Sensoren, Forschung und Toranker",
+    "limit": "Ein fiktives Material; nicht jede Welt besitzt Vorkommen."
+  },
+  {
+    "id": "legierungen",
+    "name": "Legierungen",
+    "category": "Verarbeitung",
+    "source": "Erz + Hüttenenergie",
+    "chain": "Gebäude, Rümpfe und Reparaturen",
+    "limit": "Masseproduktion erzeugt Wärme und Bedarf an Transportraum."
+  },
+  {
+    "id": "brennstoff",
+    "name": "Fusionsbrennstoff",
+    "category": "Verarbeitung",
+    "source": "Leichtgase + Raffinerieenergie",
+    "chain": "Schiffe, schwere Reaktoren und Transit",
+    "limit": "Abstrakte Spielressource; keine reale Reaktorbauanleitung."
+  },
+  {
+    "id": "bauteile",
+    "name": "Präzisionsbauteile",
+    "category": "Verarbeitung",
+    "source": "Legierungen + Resonanzkristalle",
+    "chain": "Mechs, Sensoren, Heldenausrüstung",
+    "limit": "Nicht durch Energie allein ersetzbar."
+  },
+  {
+    "id": "versorgung",
+    "name": "Versorgungsgüter",
+    "category": "Verarbeitung",
+    "source": "Biomasse + Wasser + Verpackung",
+    "chain": "Bevölkerung und Expeditionsunterhalt",
+    "limit": "Völker benötigen unterschiedliche Rezepte; Handelsware bleibt umwandelbar."
+  },
+  {
+    "id": "energie",
+    "name": "Energie",
+    "category": "Lokaler Fluss",
+    "source": "Generatoren, Reaktoren, Solar- oder Resonanznetze",
+    "chain": "Betrieb von Gebäuden und Netzen",
+    "limit": "Nur vor Ort verfügbar; Batterien und Brennstoff sind transportierte Güter."
+  },
+  {
+    "id": "heliokeramik",
+    "name": "Heliokeramik",
+    "category": "Fraktionsgut",
+    "source": "Heliopathische Brennerei: Erze + Gas + Energie",
+    "chain": "Exoskelette, Kühlung und Koronarümpfe",
+    "limit": "Wärmezyklen begrenzen den Durchsatz."
+  },
+  {
+    "id": "phasenkristalle",
+    "name": "Phasenkristalle",
+    "category": "Fraktionsgut",
+    "source": "Velar-Resonator: Kristalle + Bauteile + Energie",
+    "chain": "Kohärenzgitter und Schattenrümpfe",
+    "limit": "Ein materieller Träger für Phasenleben."
+  },
+  {
+    "id": "photonenglas",
+    "name": "Photonenglas",
+    "category": "Fraktionsgut",
+    "source": "Aural-Lichtofen: Kristalle + Legierungen + Energie",
+    "chain": "Lichtkörper, Prismen und Schilde",
+    "limit": "Die Produktion benötigt ruhige Resonanzfenster."
+  },
+  {
+    "id": "lebensharz",
+    "name": "Lebensharz",
+    "category": "Fraktionsgut",
+    "source": "Aelyr-Gärtnerei: Biomasse + Wasser + Zeit",
+    "chain": "Lebende Schiffe und Siedlungen",
+    "limit": "Nur in stabilen, artenreichen Biomen nachhaltig."
+  },
+  {
+    "id": "tiefenerz",
+    "name": "Tiefenerz-Konzentrat",
+    "category": "Fraktionsgut",
+    "source": "Durnakai-Tiefenraffinerie: reiche Erze + Energie",
+    "chain": "Schwerpanzer und industrielle Grossmodule",
+    "limit": "Andere Völker können es kaufen, aber nicht ohne Verfahren veredeln."
+  },
+  {
+    "id": "forschung",
+    "name": "Wissen",
+    "category": "Institutioneller Fluss",
+    "source": "Labore, Expeditionen und freiwilliger Austausch",
+    "chain": "Technologien und Übersetzung",
+    "limit": "Kann nicht wie Erz geplündert werden; Archive können beschädigt werden."
+  },
+  {
+    "id": "einfluss",
+    "name": "Einfluss",
+    "category": "Politischer Wert",
+    "source": "Vertrauen, Mandate und erfüllte Verträge",
+    "chain": "Diplomatie und Grossprojekte",
+    "limit": "Keine universelle Zauberwährung; lokales Mandat bleibt nötig."
+  }
+]

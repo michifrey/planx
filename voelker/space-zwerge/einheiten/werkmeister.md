@@ -1,0 +1,48 @@
+# Werkmeister
+
+[Volk](../README.md) · [Einheitenübersicht](README.md)
+
+| Feld | Daten |
+| --- | --- |
+| ID | `space-zwerge-werkmeister` |
+| Volk | Space-Zwerge |
+| Kategorie / Technologiestufe | Unterstützung / 1 |
+| Rolle | Bau und Reparatur |
+| Verfügbarkeit | Forschbar und produzierbar |
+
+## Beschreibung
+
+Gildeningenieur mit fahrbarer Werkbank und Materialprüfern.
+
+## Fähigkeiten
+
+| Fähigkeit | Wirkung | Vorläufige Abklingzeit |
+| --- | --- | --- |
+| Fundamentbau | Fundamentbau errichtet schwere Gebäude. | 40 s |
+| Plattenwechsel | Plattenwechsel repariert Panzerung. | 40 s |
+
+Fähigkeiten setzen Sicht, gültige Ziele, Reichweite und Versorgung voraus. Abklingzeiten laufen in Simulationssekunden; der Prototyp ist noch nicht ausbalanciert. Passive Arbeitsmodi verwenden diesen Wert als Umschalt-/Auftragsintervall, nicht als kostenlose Ressourcenerzeugung.
+
+## Stärken
+
+Robuste Reparatur und Qualitätsprüfung.
+
+## Schwächen und Gegenmöglichkeiten
+
+Hoher Metallverbrauch. Gegenwirkungen gelten auch für KI-Fraktionen. Keine Fähigkeit umgeht grundsätzlich Landung, Produktion oder Diplomatie.
+
+## Besonderheiten
+
+Ein Werkvertrag begrenzt nicht die Selbstbestimmung anderer Völker.
+
+## Produktions- und Versorgungsdaten
+
+| Wert | Prototyp |
+| --- | --- |
+| Strukturpunkte | 120 |
+| Baukosten | 90 legierungen, 20 resonanzkristalle |
+| Versorgungsbedarf | 2 Einheiten |
+| Produktionszeit | 55 s |
+| Voraussetzung | Technologiestufe 1; Basiswerkstatt |
+
+Dies sind **abstrakte Spielwerte**, keine physikalischen Leistungsangaben. Einheiten benötigen zusätzlich den lokalen fraktionsspezifischen Energie- und Ersatzteilbedarf. Transporter prüfen Masse, Aufnahmen und freie Wege; Träger benötigen Dockkapazität. Ein Eintrag beschreibt einen Einheitentyp, nicht einen unbegrenzten Vorrat.

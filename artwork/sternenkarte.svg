@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1080" role="img" aria-labelledby="t d">
+<title id="t">PLANX — Sternenkarte des Meridian-Sektors</title><desc id="d">18 Systeme und 21 Wurmlochverbindungen, aus den JSON-Koordinaten berechnet.</desc>
+<rect width="1240" height="1080" fill="#09111f"/>
+<text x="36" y="48" fill="#e6edf7" font-family="sans-serif" font-size="29">PLANX · MERIDIAN-SEKTOR</text>
+<text x="36" y="78" fill="#a4b4ca" font-family="sans-serif" font-size="14">X/Y-Projektion · Koordinaten in Lichtjahren · Linien = Wurmlöcher</text>
+<circle cx="38" cy="970" r="7" fill="#52b8ff"/><text x="55" y="975" fill="#d9e4f3" font-family="sans-serif" font-size="15">Terranischer Konvent</text>
+<circle cx="438" cy="970" r="7" fill="#f6a341"/><text x="455" y="975" fill="#d9e4f3" font-family="sans-serif" font-size="15">Heliopathen</text>
+<circle cx="838" cy="970" r="7" fill="#ad8cff"/><text x="855" y="975" fill="#d9e4f3" font-family="sans-serif" font-size="15">Schattenwesen</text>
+<circle cx="38" cy="1005" r="7" fill="#ffe6a0"/><text x="55" y="1010" fill="#d9e4f3" font-family="sans-serif" font-size="15">Lightbringer</text>
+<circle cx="438" cy="1005" r="7" fill="#79d78a"/><text x="455" y="1010" fill="#d9e4f3" font-family="sans-serif" font-size="15">Space-Elfen</text>
+<circle cx="838" cy="1005" r="7" fill="#d7a078"/><text x="855" y="1010" fill="#d9e4f3" font-family="sans-serif" font-size="15">Space-Zwerge</text>
+<line x1="243.75" y1="744.75" x2="383.5" y2="618.0" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="383.5" y1="618.0" x2="458.75" y2="793.5" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="899.5" y1="832.5" x2="974.75" y2="666.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="974.75" y1="666.75" x2="792.0" y2="676.5" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="964.0" y1="315.75" x2="802.75" y2="237.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="802.75" y1="237.75" x2="706.0" y2="384.0" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="706.0" y1="140.25" x2="555.5" y2="228.0" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="555.5" y1="228.0" x2="587.75" y2="393.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="265.25" y1="315.75" x2="168.5" y2="452.25" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="168.5" y1="452.25" x2="415.75" y2="413.25" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="501.75" y1="939.75" x2="652.25" y2="881.25" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="652.25" y1="881.25" x2="544.75" y2="666.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Vertragsroute</title></line>
+<line x1="383.5" y1="618.0" x2="544.75" y2="666.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Werkzeug- und Legierungshandel</title></line>
+<line x1="544.75" y1="666.75" x2="792.0" y2="676.5" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Erz gegen Keramik und Kühltechnik</title></line>
+<line x1="974.75" y1="666.75" x2="964.0" y2="315.75" stroke="#d89e4c" stroke-width="2" stroke-dasharray="7" opacity="0.8"><title>Umstrittene Transitkontrolle</title></line>
+<line x1="706.0" y1="384.0" x2="587.75" y2="393.75" stroke="#df6c8d" stroke-width="2" stroke-dasharray="7" opacity="0.8"><title>Meridian-Knoten; gemeinsame Inspektion</title></line>
+<line x1="555.5" y1="228.0" x2="265.25" y2="315.75" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Archiv- und Schutzabkommen</title></line>
+<line x1="415.75" y1="413.25" x2="383.5" y2="618.0" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Biomversorgung und Technologiehandel</title></line>
+<line x1="652.25" y1="881.25" x2="458.75" y2="793.5" stroke="#506f86" stroke-width="2" stroke-dasharray="0" opacity="0.8"><title>Wasser- und Werftkonvois</title></line>
+<line x1="706.0" y1="384.0" x2="415.75" y2="413.25" stroke="#d89e4c" stroke-width="2" stroke-dasharray="7" opacity="0.8"><title>Quarantäneregeln nach Fallen-Funden</title></line>
+<line x1="792.0" y1="676.5" x2="706.0" y2="384.0" stroke="#df6c8d" stroke-width="2" stroke-dasharray="7" opacity="0.8"><title>Grenzroute mit Resonanzschäden</title></line>
+<a href="../docs/atlas/sol.md"><circle cx="243.75" cy="744.75" r="10" fill="#52b8ff" stroke="#fff" stroke-width="1.5"/><text x="258.75" y="749.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Sol</text></a>
+<a href="../docs/atlas/concordia.md"><circle cx="383.5" cy="618.0" r="10" fill="#52b8ff" stroke="#fff" stroke-width="1.5"/><text x="398.5" y="623.0" fill="#f0f5ff" font-family="sans-serif" font-size="17">Concordia</text></a>
+<a href="../docs/atlas/haven.md"><circle cx="458.75" cy="793.5" r="10" fill="#52b8ff" stroke="#fff" stroke-width="1.5"/><text x="473.75" y="798.5" fill="#f0f5ff" font-family="sans-serif" font-size="17">Haven</text></a>
+<a href="../docs/atlas/nhar.md"><circle cx="899.5" cy="832.5" r="10" fill="#f6a341" stroke="#fff" stroke-width="1.5"/><text x="914.5" y="837.5" fill="#f0f5ff" font-family="sans-serif" font-size="17">Nhar</text></a>
+<a href="../docs/atlas/saar.md"><circle cx="974.75" cy="666.75" r="10" fill="#f6a341" stroke="#fff" stroke-width="1.5"/><text x="989.75" y="671.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Saar</text></a>
+<a href="../docs/atlas/kharos.md"><circle cx="792.0" cy="676.5" r="10" fill="#f6a341" stroke="#fff" stroke-width="1.5"/><text x="807.0" y="681.5" fill="#f0f5ff" font-family="sans-serif" font-size="17">Kharos</text></a>
+<a href="../docs/atlas/noctis.md"><circle cx="964.0" cy="315.75" r="10" fill="#ad8cff" stroke="#fff" stroke-width="1.5"/><text x="979.0" y="320.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Noctis</text></a>
+<a href="../docs/atlas/umbra.md"><circle cx="802.75" cy="237.75" r="10" fill="#ad8cff" stroke="#fff" stroke-width="1.5"/><text x="817.75" y="242.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Umbra</text></a>
+<a href="../docs/atlas/vesper.md"><circle cx="706.0" cy="384.0" r="10" fill="#ad8cff" stroke="#fff" stroke-width="1.5"/><text x="721.0" y="389.0" fill="#f0f5ff" font-family="sans-serif" font-size="17">Vesper</text></a>
+<a href="../docs/atlas/auralis.md"><circle cx="706.0" cy="140.25" r="10" fill="#ffe6a0" stroke="#fff" stroke-width="1.5"/><text x="721.0" y="145.25" fill="#f0f5ff" font-family="sans-serif" font-size="17">Auralis</text></a>
+<a href="../docs/atlas/lumen.md"><circle cx="555.5" cy="228.0" r="10" fill="#ffe6a0" stroke="#fff" stroke-width="1.5"/><text x="570.5" y="233.0" fill="#f0f5ff" font-family="sans-serif" font-size="17">Lumen</text></a>
+<a href="../docs/atlas/caelis.md"><circle cx="587.75" cy="393.75" r="10" fill="#ffe6a0" stroke="#fff" stroke-width="1.5"/><text x="602.75" y="398.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Caelis</text></a>
+<a href="../docs/atlas/sumereth.md"><circle cx="265.25" cy="315.75" r="10" fill="#79d78a" stroke="#fff" stroke-width="1.5"/><text x="280.25" y="320.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Sumereth</text></a>
+<a href="../docs/atlas/elyndra.md"><circle cx="168.5" cy="452.25" r="10" fill="#79d78a" stroke="#fff" stroke-width="1.5"/><text x="183.5" y="457.25" fill="#f0f5ff" font-family="sans-serif" font-size="17">Elyndra</text></a>
+<a href="../docs/atlas/thaloria.md"><circle cx="415.75" cy="413.25" r="10" fill="#79d78a" stroke="#fff" stroke-width="1.5"/><text x="430.75" y="418.25" fill="#f0f5ff" font-family="sans-serif" font-size="17">Thaloria</text></a>
+<a href="../docs/atlas/durn.md"><circle cx="501.75" cy="939.75" r="10" fill="#d7a078" stroke="#fff" stroke-width="1.5"/><text x="516.75" y="944.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Durn</text></a>
+<a href="../docs/atlas/keld.md"><circle cx="652.25" cy="881.25" r="10" fill="#d7a078" stroke="#fff" stroke-width="1.5"/><text x="667.25" y="886.25" fill="#f0f5ff" font-family="sans-serif" font-size="17">Keld</text></a>
+<a href="../docs/atlas/bront.md"><circle cx="544.75" cy="666.75" r="10" fill="#d7a078" stroke="#fff" stroke-width="1.5"/><text x="559.75" y="671.75" fill="#f0f5ff" font-family="sans-serif" font-size="17">Bront</text></a>
+<text x="36" y="1050" fill="#99aec7" font-family="sans-serif" font-size="13">Durchgezogen: offen · Orange gestrichelt: reguliert · Rosa gestrichelt: instabil · Fiktiver Sektor, keine reale Sternkarte</text>
+</svg>

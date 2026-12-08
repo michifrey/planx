@@ -1,0 +1,19 @@
+{
+  "id": "fuenfhaefen-zug",
+  "faction": "gunevay",
+  "systems": [
+    "thaloria",
+    "concordia",
+    "bront",
+    "kharos",
+    "vesper",
+    "thaloria"
+  ],
+  "requires": [
+    "wal-consent",
+    "wal-rest",
+    "route-access",
+    "cargo-capacity"
+  ],
+  "market": "finite-local-stocks"
+}

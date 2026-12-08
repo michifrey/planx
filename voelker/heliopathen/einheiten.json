@@ -1,0 +1,477 @@
+[
+  {
+    "id": "heliopathen-krieger",
+    "faction": "heliopathen",
+    "name": "Tentakel-Exokrieger",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Schwere Linieninfanterie",
+    "description": "Ein Nhar’kai steuert mehrere gepanzerte Tentakel in einem körperangepassten Exoskelett.",
+    "abilities": [
+      {
+        "name": "Mehrfachgriff",
+        "effect": "Mehrfachgriff hält Geländeobjekte.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Wärmeumleitung",
+        "effect": "Wärmeumleitung stärkt kurz die Panzerung.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Kraftvoll und standfest.",
+    "weaknesses": "Kühlmittelmangel senkt Beweglichkeit.",
+    "peculiarities": "Kein humanoider Soldat mit dekorativen Tentakeln.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-sonnenspeer",
+    "faction": "heliopathen",
+    "name": "Sonnenspeer",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Energieträger",
+    "description": "Spezialist mit einer strahlenden Fokuslanze und eigenem Kühlrücken.",
+    "abilities": [
+      {
+        "name": "Sternenfokus",
+        "effect": "Sternenfokus bündelt Energie gegen ein schweres Ziel.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Entladen",
+        "effect": "Entladen senkt Wärme ohne Angriff.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Stark gegen kompakte schwere Gegner.",
+    "weaknesses": "Lange ungeschützte Abkühlung.",
+    "peculiarities": "Bezieht Energie nicht kostenlos aus jedem Stern.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 243,
+      "cost": {
+        "legierungen": 94,
+        "resonanzkristalle": 20
+      },
+      "supply": 1,
+      "production_seconds": 60
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-brutwart",
+    "faction": "heliopathen",
+    "name": "Gezeitenwart",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bau und Symbiosepflege",
+    "description": "Techniker schützt Nachwuchsbecken und errichtet druckdichte Stationen.",
+    "abilities": [
+      {
+        "name": "Beckenkeim",
+        "effect": "Beckenkeim gründet eine Basis.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Exopflege",
+        "effect": "Exopflege repariert biologische Schnittstellen.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Erhält Versorgung und neue Kolonien.",
+    "weaknesses": "Sehr geringe Kampfkraft.",
+    "peculiarities": "Verlust von Brutbecken ist ein ziviler Schaden mit diplomatischen Folgen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-sondenqualle",
+    "faction": "heliopathen",
+    "name": "Sonnenqualle",
+    "category": "Luft",
+    "tier": 1,
+    "role": "Erkundung",
+    "description": "Unbemannte radiale Sonde mit langen Sensorauslegern.",
+    "abilities": [
+      {
+        "name": "Spektralblick",
+        "effect": "Spektralblick entdeckt Wärmespuren.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Einrollen",
+        "effect": "Einrollen verringert Trefferfläche.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Gute thermische Aufklärung.",
+    "weaknesses": "Störanfällig in Strahlungsstürmen.",
+    "peculiarities": "Sensoren verraten nur Kontakte, keine Gedanken.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 600,
+      "cost": {
+        "legierungen": 240,
+        "resonanzkristalle": 90
+      },
+      "supply": 4,
+      "production_seconds": 90
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-exolaufer",
+    "faction": "heliopathen",
+    "name": "Khorr-Exoläufer",
+    "category": "Mech",
+    "tier": 3,
+    "role": "Schwere Bewegungseinheit",
+    "description": "Mehrbeiniger Exorahmen mit flexiblen tragenden Armen.",
+    "abilities": [
+      {
+        "name": "Verklammern",
+        "effect": "Verklammern stabilisiert Position.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Wärmeschub",
+        "effect": "Wärmeschub erhöht kurz Leistung.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Hervorragend auf Fels und Industrieflächen.",
+    "weaknesses": "Teure Keramikreparatur.",
+    "peculiarities": "Ein einzelner lebender Pilot ist fest mit dem Rahmen verbunden.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3230,
+      "cost": {
+        "legierungen": 680,
+        "resonanzkristalle": 238,
+        "heliokeramik": 150
+      },
+      "supply": 6,
+      "production_seconds": 238
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-koloss",
+    "faction": "heliopathen",
+    "name": "Sonnenkoloss",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Grosse Bodeneinheit",
+    "description": "Radialer schwerer Mech mit sechs Lastgliedern und innerer Thermokammer.",
+    "abilities": [
+      {
+        "name": "Koronafeld",
+        "effect": "Koronafeld schützt einen kleinen Bereich.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Kühlauswurf",
+        "effect": "Kühlauswurf beendet Überlastung.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Hohe Ausdauer bei guter Versorgung.",
+    "weaknesses": "Grosse Signatur und hoher Kühlbedarf.",
+    "peculiarities": "Keine Flugfähigkeit; benötigt Landungsträger.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 960,
+        "resonanzkristalle": 336,
+        "heliokeramik": 250
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-lander",
+    "faction": "heliopathen",
+    "name": "Gezeiten-Lander",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Schwertransport",
+    "description": "Schiff mit radialen Haltearmen für Exorahmen und Druckkapseln.",
+    "abilities": [
+      {
+        "name": "Aussenklammer",
+        "effect": "Aussenklammer koppelt Exorahmen an.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Druckkapsel",
+        "effect": "Druckkapsel schützt Zivilisten.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Flexible Mischung biologischer und mechanischer Fracht.",
+    "weaknesses": "Lastverteilung schränkt Manöver ein.",
+    "peculiarities": "Krieger aussen, empfindliche Brut in geschützten Kapseln.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 1105,
+        "resonanzkristalle": 374,
+        "heliokeramik": 150
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-fregatte",
+    "faction": "heliopathen",
+    "name": "Glutwächter",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Eskorte",
+    "description": "Kurzes Schiff mit geschwungenen Keramikrippen.",
+    "abilities": [
+      {
+        "name": "Hitzeschleier",
+        "effect": "Hitzeschleier erschwert Energieortung.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Abfangfächer",
+        "effect": "Abfangfächer schützt einen Verbündeten.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Starke lokale Eskorte.",
+    "weaknesses": "Schwach gegen lang anhaltende Überlastung.",
+    "peculiarities": "Keramikplatten lassen sich schlecht im Feld herstellen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 1870,
+        "resonanzkristalle": 595,
+        "heliokeramik": 150
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-kreuzer",
+    "faction": "heliopathen",
+    "name": "Koronakreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schwere Raumplattform",
+    "description": "Tentakelartige Antriebsausleger führen Wärme von einem gepanzerten Zentralrumpf ab.",
+    "abilities": [
+      {
+        "name": "Koronafokus",
+        "effect": "Koronafokus bündelt Feuerleistung.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Auslegerrotation",
+        "effect": "Auslegerrotation priorisiert Kühlung.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Wuchtige Wirkung und robuste Mitte.",
+    "weaknesses": "Ausleger sind empfindliche Versorgungsteile.",
+    "peculiarities": "Tentakelform ist Konstruktion, kein ungeschütztes Riesentier.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 2255,
+        "resonanzkristalle": 717,
+        "heliokeramik": 200
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-traeger",
+    "faction": "heliopathen",
+    "name": "Brutstern-Träger",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Flottenbasis",
+    "description": "Grosses Schiff mit Exokammern, Landern und geschützten Familienbereichen.",
+    "abilities": [
+      {
+        "name": "Exodock",
+        "effect": "Exodock wartet schwere Rahmen.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Klimabecken",
+        "effect": "Klimabecken unterstützt Langzeitreisen.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Grosse Expeditionsausdauer.",
+    "weaknesses": "Verlust gefährdet zivile Bevölkerung.",
+    "peculiarities": "Seine zivile Funktion begrenzt aggressive Einsätze politisch.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 6000,
+        "resonanzkristalle": 2040,
+        "heliokeramik": 250
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-bergbau",
+    "faction": "heliopathen",
+    "name": "Sternenschöpfer",
+    "category": "Logistik",
+    "tier": 2,
+    "role": "Ressourcengewinnung",
+    "description": "Sammlerschiff für Mineralien und nutzbare Gase.",
+    "abilities": [
+      {
+        "name": "Plasmaernte",
+        "effect": "Plasmaernte gewinnt Sternengut im sicheren Randbereich.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Raffination",
+        "effect": "Raffination erzeugt Heliokeramik-Vorstufen.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Starke Spezialwirtschaft.",
+    "weaknesses": "Braucht Eskorte und strenge Kühlgrenzen.",
+    "peculiarities": "Kann keine Sterne zerstören oder unendlich Energie lagern.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4050,
+      "cost": {
+        "legierungen": 567,
+        "resonanzkristalle": 175
+      },
+      "supply": 6,
+      "production_seconds": 202
+    },
+    "requires": [
+      "tech-2",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "heliopathen-portal",
+    "faction": "heliopathen",
+    "name": "Korona-Anker",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Transit",
+    "description": "Schwerer Ring mit thermisch geschützter Fokusmechanik.",
+    "abilities": [
+      {
+        "name": "Fensteröffnung",
+        "effect": "Fensteröffnung erschliesst bestätigte Knoten.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Wärmepuffer",
+        "effect": "Wärmepuffer nimmt einen Teil der Transitlast auf.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Hoher Durchsatz bei stabiler Kühlung.",
+    "weaknesses": "Kühlkettenabhängig.",
+    "peculiarities": "Ein geöffnetes Tor bleibt an beiden Endpunkten gefährdet.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 5520,
+        "resonanzkristalle": 2880,
+        "heliokeramik": 250
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  }
+]

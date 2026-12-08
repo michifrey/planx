@@ -1,0 +1,477 @@
+[
+  {
+    "id": "schattenwesen-splitter",
+    "faction": "schattenwesen",
+    "name": "Schattensplitter",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Aufklärung und Sicherung",
+    "description": "Kleine kohärente Schattenkörper binden sich an leichte Materiegerüste.",
+    "abilities": [
+      {
+        "name": "Dunkelgang",
+        "effect": "Dunkelgang senkt Sichtbarkeit.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Kontaktmarke",
+        "effect": "Kontaktmarke teilt Sichtdaten.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Schwer zu orten.",
+    "weaknesses": "Geringe Struktur und geringe Tragkraft.",
+    "peculiarities": "Nicht dauerhaft unsichtbar.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-hueter",
+    "faction": "schattenwesen",
+    "name": "Kohärenzhüter",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Stabile Linienverteidigung",
+    "description": "Dichter Phasenkörper mit schwarzen Rüstungsfragmenten.",
+    "abilities": [
+      {
+        "name": "Verdichten",
+        "effect": "Verdichten erhöht Struktur.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Kohärenzband",
+        "effect": "Kohärenzband stabilisiert einen Partner.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Verlässlich nahe eigener Infrastruktur.",
+    "weaknesses": "Verdichten unterbindet Tarnung.",
+    "peculiarities": "Erkennbar anders als die entfesselten Fallen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 243,
+      "cost": {
+        "legierungen": 94,
+        "resonanzkristalle": 20
+      },
+      "supply": 1,
+      "production_seconds": 60
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-weber",
+    "faction": "schattenwesen",
+    "name": "Phasenweber",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bau und Instandhaltung",
+    "description": "Spezialist bindet Materie an ein lokales Resonanzgitter.",
+    "abilities": [
+      {
+        "name": "Ankerweben",
+        "effect": "Ankerweben errichtet Gebäude.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Musterpflege",
+        "effect": "Musterpflege repariert Kohärenz.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Flexible provisorische Netze.",
+    "weaknesses": "Netzabhängig.",
+    "peculiarities": "Ein Netz kann keine Materie aus dem Nichts herstellen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-jaeger",
+    "faction": "schattenwesen",
+    "name": "Rissjäger",
+    "category": "Luft",
+    "tier": 2,
+    "role": "Schneller Überfall",
+    "description": "Kleines Luft- und Raumgerät mit unterbrochener Aussenhülle.",
+    "abilities": [
+      {
+        "name": "Flimmerwechsel",
+        "effect": "Flimmerwechsel erschwert Zielerfassung.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Materialisieren",
+        "effect": "Materialisieren ermöglicht Angriff.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Schnell und schwer zu verfolgen.",
+    "weaknesses": "Während des Angriffs sichtbar.",
+    "peculiarities": "Kann nicht gleichzeitig angreifen und vollständig phasen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 810,
+      "cost": {
+        "legierungen": 324,
+        "resonanzkristalle": 121
+      },
+      "supply": 4,
+      "production_seconds": 121
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-laeufer",
+    "faction": "schattenwesen",
+    "name": "Nachtläufer",
+    "category": "Mech",
+    "tier": 3,
+    "role": "Geländekampf",
+    "description": "Gelenkter Phasenkern in einem schweren mehrgliedrigen Rahmen.",
+    "abilities": [
+      {
+        "name": "Schattenritt",
+        "effect": "Schattenritt überwindet ein kurzes freies Hindernis.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Ankern",
+        "effect": "Ankern stärkt Bodenhalt.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Gut in verwinkeltem Gelände.",
+    "weaknesses": "Energieverlust ausserhalb des Gitters.",
+    "peculiarities": "Wände sind keine unbegrenzt durchquerbaren Abkürzungen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3230,
+      "cost": {
+        "legierungen": 680,
+        "resonanzkristalle": 238,
+        "phasenkristalle": 150
+      },
+      "supply": 6,
+      "production_seconds": 238
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-koloss",
+    "faction": "schattenwesen",
+    "name": "Dämmerkoloss",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Schwere Kontrolle",
+    "description": "Monumentale Anordnung schwebender Panzersegmente um einen dunklen Kern.",
+    "abilities": [
+      {
+        "name": "Dämmerfeld",
+        "effect": "Dämmerfeld verringert gegnerische Sensorleistung.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Kernschluss",
+        "effect": "Kernschluss reduziert eingehenden Schaden.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Starke Gebietskontrolle.",
+    "weaknesses": "Keine vollständige Tarnung; hohe Kohärenzkosten.",
+    "peculiarities": "Freundliche Sensorik wird ebenfalls beeinträchtigt.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 960,
+        "resonanzkristalle": 336,
+        "phasenkristalle": 250
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-lander",
+    "faction": "schattenwesen",
+    "name": "Schleierfähre",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Truppentransport",
+    "description": "Ein materieller Transportkern wird von einem Tarnmantel umgeben.",
+    "abilities": [
+      {
+        "name": "Schleierflug",
+        "effect": "Schleierflug senkt Sichtbarkeit während der Reise.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Entfaltung",
+        "effect": "Entfaltung materialisiert Fracht am Landepunkt.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Verdeckte Anreise möglich.",
+    "weaknesses": "Landung und Entladung sind deutlich sichtbar.",
+    "peculiarities": "Fracht muss vor Aufnahme real vorhanden sein.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 1105,
+        "resonanzkristalle": 374,
+        "phasenkristalle": 150
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-fregatte",
+    "faction": "schattenwesen",
+    "name": "Nachtsichel",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Eskorte und Aufklärung",
+    "description": "Schwarzer schmaler Rumpf mit versetzten Segmenten.",
+    "abilities": [
+      {
+        "name": "Phasenwechsel",
+        "effect": "Phasenwechsel löst kurz eine Zielbindung.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Echo",
+        "effect": "Echo prüft einen Raumsektor.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Gute Aufklärung und Rückzug.",
+    "weaknesses": "Geringe Panzerung.",
+    "peculiarities": "Phasensensoren können sie aufspüren.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 1870,
+        "resonanzkristalle": 595,
+        "phasenkristalle": 150
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-kreuzer",
+    "faction": "schattenwesen",
+    "name": "Hohlraumkreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schweres Raumgerät",
+    "description": "Durchbrochener Rumpf um einen stabilen Resonanzkern.",
+    "abilities": [
+      {
+        "name": "Rissversatz",
+        "effect": "Rissversatz weicht einem angekündigten Angriff aus.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Kernbündelung",
+        "effect": "Kernbündelung erhöht Angriff bei fehlender Tarnung.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Flexible Positionierung.",
+    "weaknesses": "Verletzlich während der Rekohärenz.",
+    "peculiarities": "Kann kein unbekanntes Wurmloch beliebig ersetzen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 2255,
+        "resonanzkristalle": 717,
+        "phasenkristalle": 200
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-traeger",
+    "faction": "schattenwesen",
+    "name": "Gedächtnis-Arche",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Bewahrung und Versorgung",
+    "description": "Geschützter Träger bewahrt Persönlichkeitsmuster und materielle Werkstätten.",
+    "abilities": [
+      {
+        "name": "Musterarchiv",
+        "effect": "Musterarchiv senkt Wiederaufbauverluste.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Schleierdock",
+        "effect": "Schleierdock wartet kleine Schiffe.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Lange strategische Ausdauer.",
+    "weaknesses": "Sehr hoher Kristallbedarf.",
+    "peculiarities": "Ein Archiv ist keine kostenlose Wiederbelebung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 6000,
+        "resonanzkristalle": 2040,
+        "phasenkristalle": 250
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-sammler",
+    "faction": "schattenwesen",
+    "name": "Resonanzsammler",
+    "category": "Logistik",
+    "tier": 2,
+    "role": "Bergung und Förderung",
+    "description": "Materielles Schiff für Kristalle, Eis und Wrackschichten.",
+    "abilities": [
+      {
+        "name": "Kernsonde",
+        "effect": "Kernsonde findet Phasenadern.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Bergungsgriff",
+        "effect": "Bergungsgriff sammelt Material.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Spezialisiert auf seltene Funde.",
+    "weaknesses": "Hohe Verletzlichkeit beim Sammeln.",
+    "peculiarities": "Beute bleibt endliches Material.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4050,
+      "cost": {
+        "legierungen": 567,
+        "resonanzkristalle": 175
+      },
+      "supply": 6,
+      "production_seconds": 202
+    },
+    "requires": [
+      "tech-2",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "schattenwesen-portal",
+    "faction": "schattenwesen",
+    "name": "Nadir-Rissanker",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Wurmlochsteuerung",
+    "description": "Schweres Resonanzgerüst an einem bekannten Transitpunkt.",
+    "abilities": [
+      {
+        "name": "Rissstimmen",
+        "effect": "Rissstimmen stabilisiert eine Route.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Schleierprüfung",
+        "effect": "Schleierprüfung erkennt instabile Endpunkte.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Frühe Warnung vor Transitstörungen.",
+    "weaknesses": "Geringer Durchsatz bei Störungen.",
+    "peculiarities": "Kein Tor direkt in gegnerische Gebäude.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 5520,
+        "resonanzkristalle": 2880,
+        "phasenkristalle": 250
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  }
+]

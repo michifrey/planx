@@ -1,0 +1,477 @@
+[
+  {
+    "id": "space-elfen-lichtklinge",
+    "faction": "space-elfen",
+    "name": "Lichtklingen-Hüter",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Sicherung und Nahkampf",
+    "description": "Aelyr-Krieger in lebender Rindenrüstung mit gebundener Energieklinge.",
+    "abilities": [
+      {
+        "name": "Wurzeltritt",
+        "effect": "Wurzeltritt nutzt natürliche Deckung.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Klingenfokus",
+        "effect": "Klingenfokus erhöht kurz Durchsetzung.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Stark in bewachsenen Siedlungen.",
+    "weaknesses": "Unterlegen im offenen Feuerraum.",
+    "peculiarities": "Eine Lichtklinge ersetzt keine Luftabwehr.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-sternenschuetze",
+    "faction": "space-elfen",
+    "name": "Sternenschütze",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Präziser Fernkampf",
+    "description": "Sensorisch geschulter Schütze mit lebendem Fokusgerät.",
+    "abilities": [
+      {
+        "name": "Samenmarke",
+        "effect": "Samenmarke teilt einen bestätigten Kontakt.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Ruhehaltung",
+        "effect": "Ruhehaltung verbessert Zielgenauigkeit.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Aufklärung und gezielte Wirkung.",
+    "weaknesses": "Empfindlich gegen Flächenwirkung.",
+    "peculiarities": "Kontaktmarken haben eine kurze Lebensdauer.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 243,
+      "cost": {
+        "legierungen": 94,
+        "resonanzkristalle": 20
+      },
+      "supply": 1,
+      "production_seconds": 60
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-gaertner",
+    "faction": "space-elfen",
+    "name": "Orb-Gärtner",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bau und Ökologie",
+    "description": "Spezialist pflegt Lebensharz, Infrastruktur und heimische Arten.",
+    "abilities": [
+      {
+        "name": "Wurzelkeim",
+        "effect": "Wurzelkeim beginnt einen Bau.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Biompflege",
+        "effect": "Biompflege heilt Ökosystemschäden langsam.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Ermöglicht nachhaltige Kolonien.",
+    "weaknesses": "Benötigt Zeit, Wasser und geeignete Böden.",
+    "peculiarities": "Darf keine Nurches gegen ihren Willen als Werkzeuge nutzen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-blattjaeger",
+    "faction": "space-elfen",
+    "name": "Blattjäger",
+    "category": "Luft",
+    "tier": 2,
+    "role": "Agile Aufklärung",
+    "description": "Leichtes lebendes Schiff mit geäderten Segeln und Energiekern.",
+    "abilities": [
+      {
+        "name": "Segelfalten",
+        "effect": "Segelfalten verbessert Manöver.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Pollenblick",
+        "effect": "Pollenblick erkennt Bewegungen.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Schnell und genügsam.",
+    "weaknesses": "Schwache Panzerung.",
+    "peculiarities": "Vakuumantrieb nutzt gespeicherte Energie, keinen Wind.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 810,
+      "cost": {
+        "legierungen": 324,
+        "resonanzkristalle": 121
+      },
+      "supply": 4,
+      "production_seconds": 121
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-wurzellaeufer",
+    "faction": "space-elfen",
+    "name": "Wurzelläufer",
+    "category": "Mech",
+    "tier": 3,
+    "role": "Lebende Unterstützung",
+    "description": "Mehrbeiniger symbiotischer Organismus in gewachsener Holzpanzerung.",
+    "abilities": [
+      {
+        "name": "Verwurzeln",
+        "effect": "Verwurzeln regeneriert bei Wasserbedarf.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Astgriff",
+        "effect": "Astgriff hält eine Position.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Zäh im eigenen Biom.",
+    "weaknesses": "Verletzlich bei Feuer und Austrocknung.",
+    "peculiarities": "Keine gefangene Orch- oder Nurch-Lebensform.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3230,
+      "cost": {
+        "legierungen": 680,
+        "resonanzkristalle": 238,
+        "lebensharz": 150
+      },
+      "supply": 6,
+      "production_seconds": 238
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-weltenhueter",
+    "faction": "space-elfen",
+    "name": "Weltenhüter",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Grosse Bodenplattform",
+    "description": "Gewachsener Koloss mit mineralisierten Wurzelbeinen und empfindungsfähigem Kern.",
+    "abilities": [
+      {
+        "name": "Lebensschirm",
+        "effect": "Lebensschirm unterstützt Organismen.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Wurzelwanderung",
+        "effect": "Wurzelwanderung verlegt ihn langsam innerhalb eigener Netze.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Ausdauer und ökologische Unterstützung.",
+    "weaknesses": "Schwach in sterilen Regionen.",
+    "peculiarities": "Sein Kern muss dem Einsatz zustimmen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 960,
+        "resonanzkristalle": 336,
+        "lebensharz": 250
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-lander",
+    "faction": "space-elfen",
+    "name": "Samenlander",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Siedlungsgründung",
+    "description": "Lebende Kapsel mit Wurzelsteg, Frachthalterung und schützender Membran.",
+    "abilities": [
+      {
+        "name": "Aussaat",
+        "effect": "Aussaat setzt einen Basiskern ab.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Rückaufnahme",
+        "effect": "Rückaufnahme evakuiert zugängliche Bewohner.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Guter Start auf wasserreichen Welten.",
+    "weaknesses": "Empfindliche Landung auf extremen Welten.",
+    "peculiarities": "Kein sofortiges Terraforming.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 1105,
+        "resonanzkristalle": 374,
+        "lebensharz": 150
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-fregatte",
+    "faction": "space-elfen",
+    "name": "Dornenfregatte",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Begleitschutz",
+    "description": "Schlanker Rumpf aus mineralisierten Fasern und lebenden Sensorranken.",
+    "abilities": [
+      {
+        "name": "Dornschirm",
+        "effect": "Dornschirm unterstützt Abfangschutz.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Bioblick",
+        "effect": "Bioblick erkennt Lebensspuren.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Gute Eskorte und Erkundung.",
+    "weaknesses": "Langsame Panzerreparatur.",
+    "peculiarities": "Lebensspuren zeigen keine gesicherten Absichten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 1870,
+        "resonanzkristalle": 595,
+        "lebensharz": 150
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-kreuzer",
+    "faction": "space-elfen",
+    "name": "Astkronen-Kreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schwere Raumplattform",
+    "description": "Gewachsener Schiffskörper mit breiten Blattflächen und Wurzelrippen.",
+    "abilities": [
+      {
+        "name": "Kronenfokus",
+        "effect": "Kronenfokus erhöht Energieabgabe.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Saftkreislauf",
+        "effect": "Saftkreislauf repariert langsam Struktur.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Ausdauer bei guter Biomversorgung.",
+    "weaknesses": "Benötigt Harz, Wasser und Zeit.",
+    "peculiarities": "Solarsegel sind Ergänzung, kein unbegrenzter Antrieb.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 2255,
+        "resonanzkristalle": 717,
+        "lebensharz": 200
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-waldorb",
+    "faction": "space-elfen",
+    "name": "Wald-Orb",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Mobile Heimat",
+    "description": "Sphärischer Lebensraum mit Wäldern, Wasser und gewachsenen Tragringen.",
+    "abilities": [
+      {
+        "name": "Ökosystemtransfer",
+        "effect": "Ökosystemtransfer bringt Kolonisten und Saatgut.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Lebensarchiv",
+        "effect": "Lebensarchiv bewahrt Arten.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Mobile Heimat und Versorgung.",
+    "weaknesses": "Katastrophale zivile Folgen bei Zerstörung.",
+    "peculiarities": "Seine Bevölkerung wird nicht als kostenlose Kampfkraft gewertet.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 6000,
+        "resonanzkristalle": 2040,
+        "lebensharz": 250
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-sammler",
+    "faction": "space-elfen",
+    "name": "Sternengärtner",
+    "category": "Logistik",
+    "tier": 2,
+    "role": "Sanfte Ressourcengewinnung",
+    "description": "Sammlerschiff für Eis, Mineralien und biologische Proben.",
+    "abilities": [
+      {
+        "name": "Schonernte",
+        "effect": "Schonernte begrenzt Abbauschäden.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Samenbank",
+        "effect": "Samenbank sichert Vielfalt.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Gute langfristige Kolonieversorgung.",
+    "weaknesses": "Langsamere rohe Ausbeute.",
+    "peculiarities": "Vollständige Zerstörung eines Bioms kann Produktion dauerhaft senken.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4050,
+      "cost": {
+        "legierungen": 567,
+        "resonanzkristalle": 175
+      },
+      "supply": 6,
+      "production_seconds": 202
+    },
+    "requires": [
+      "tech-2",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "space-elfen-portal",
+    "faction": "space-elfen",
+    "name": "Wurzelbogen",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Transit",
+    "description": "Gewachsener Ring aus stabilisierten Fasern und Resonanzmineralen.",
+    "abilities": [
+      {
+        "name": "Wurzelöffnung",
+        "effect": "Wurzelöffnung verbindet bekannte Knoten.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Biomprüfung",
+        "effect": "Biomprüfung sperrt kontaminierte Fracht.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Sichere biologische Transporte.",
+    "weaknesses": "Langsames Wachstum und Reparatur.",
+    "peculiarities": "Naturkräfte benötigen ebenfalls Anker und Energie.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 5520,
+        "resonanzkristalle": 2880,
+        "lebensharz": 250
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  }
+]

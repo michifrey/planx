@@ -1,0 +1,380 @@
+[
+  {
+    "faction": "terraner",
+    "name": "Konventstandard",
+    "base": 10,
+    "word_order": "SVO",
+    "script": "Links nach rechts; lateinische Buchstaben. Umlaute können als AE/OE/UE geschrieben werden.",
+    "phonology": "Vokale a e i o u; technische Eigennamen werden originalgetreu erhalten.",
+    "grammar": "Plural wird markiert, Zeit vor dem Verb angegeben; amtliche Verträge verwenden kontrollierte Hauptsätze.",
+    "lexicon": [
+      {
+        "roman": "wir",
+        "meaning": "wir"
+      },
+      {
+        "roman": "du",
+        "meaning": "du"
+      },
+      {
+        "roman": "handeln",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "bringen",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "schuetzen",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "tor",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "wasser",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "erz",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "heimat",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "vertrag",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "frieden",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "schiff",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "wir bringen wasser",
+    "translation": "Wir bringen Wasser.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  },
+  {
+    "faction": "heliopathen",
+    "name": "Nharic",
+    "base": 8,
+    "word_order": "SOV",
+    "script": "Radiale Achtzeichen-Gruppen; Lesebeginn am oberen Kerbzeichen, dann im Uhrzeigersinn.",
+    "phonology": "a e i o u, k g t d m n r s h; kh ist ein eigener behauchter Laut; rhythmische Armgesten sind Zusatzkanal.",
+    "grammar": "na markiert handelnde Gruppe, ta eine zugesicherte Handlung; Mehrzahl durch Endung -im.",
+    "lexicon": [
+      {
+        "roman": "nai",
+        "meaning": "wir"
+      },
+      {
+        "roman": "shi",
+        "meaning": "du"
+      },
+      {
+        "roman": "kor",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "var",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "hak",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "thur",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "sa",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "gran",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "nhar",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "ith",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "sel",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "oru",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "nai sa ta var",
+    "translation": "Wir bringen zugesichert Wasser.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  },
+  {
+    "faction": "schattenwesen",
+    "name": "Velith",
+    "base": 6,
+    "word_order": "Thema–Kommentar",
+    "script": "Getrennte Bogenzeichen in drei Tiefenlagen; Reihenfolge von links nach rechts mit markierten Pausen.",
+    "phonology": "Lange und kurze Vokale sowie v l r s n m t k; eine Pause trennt Identität von fremdem Zitat.",
+    "grammar": "ve markiert eine freiwillige Äusserung, lo verweist auf ein beobachtetes Thema; Zwang und Hörensagen haben eigene Marker.",
+    "lexicon": [
+      {
+        "roman": "nei",
+        "meaning": "wir"
+      },
+      {
+        "roman": "thi",
+        "meaning": "du"
+      },
+      {
+        "roman": "ves",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "nar",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "vel",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "nir",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "su",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "gor",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "noa",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "ith",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "sen",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "esh",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "lo su nei ve nar",
+    "translation": "Zum Wasser: Wir bringen es freiwillig.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  },
+  {
+    "faction": "lightbringer",
+    "name": "Auralith",
+    "base": 12,
+    "word_order": "VSO",
+    "script": "Facettenzeichen in waagerechten Zeilen; Helligkeit und Farbe sind separate grammatische Zusatzmerkmale.",
+    "phonology": "Klare Vokale a e i o u; l r n s t h; mehrere Töne können parallel erklingen, die Umschrift bleibt linear.",
+    "grammar": "ar markiert öffentlich bestätigte Aussage; private Erinnerung und Gruppenbeschluss dürfen nicht ohne Marker gleichgesetzt werden.",
+    "lexicon": [
+      {
+        "roman": "ela",
+        "meaning": "wir"
+      },
+      {
+        "roman": "thi",
+        "meaning": "du"
+      },
+      {
+        "roman": "lor",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "ara",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "ser",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "hel",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "liu",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "gar",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "aur",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "ith",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "sae",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "ely",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "ar ara ela liu",
+    "translation": "Öffentlich bestätigt: Wir bringen Wasser.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  },
+  {
+    "faction": "space-elfen",
+    "name": "Aelyrin",
+    "base": 12,
+    "word_order": "SOV",
+    "script": "Verbundene Blatt- und Wurzelzeichen; oben beginnt ein Satz, von links nach rechts verlaufen seine Wurzeln.",
+    "phonology": "a e i o u mit Längen; l th r n m v s k; th ist ein eigener leiser Reibelaut.",
+    "grammar": "li zeigt Pflegepflicht an; -en markiert eine belebte Mehrzahl; unbelebte Stoffe brauchen keine Zählmehrzahl.",
+    "lexicon": [
+      {
+        "roman": "aen",
+        "meaning": "wir"
+      },
+      {
+        "roman": "thel",
+        "meaning": "du"
+      },
+      {
+        "roman": "vaer",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "vera",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "thelir",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "lyr",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "sila",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "garn",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "sumer",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "itha",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "sael",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "vael",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "aen sila li vera",
+    "translation": "Wir bringen Wasser und übernehmen seine Pflegepflicht.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  },
+  {
+    "faction": "space-zwerge",
+    "name": "Durnic",
+    "base": 12,
+    "word_order": "SVO",
+    "script": "Eckige Kerbzeichen auf Grundlinie, von links nach rechts; Prüfsiegel stehen ausserhalb des Satzes.",
+    "phonology": "Kurze a e i o u; starke d t k g b r n m; Doppelkonsonanten zeigen klare Silbengrenzen.",
+    "grammar": "dur markiert einen bindenden Auftrag; -ar bezeichnet die verantwortliche Person; eine Mengenangabe ist für Lieferzusagen Pflicht.",
+    "lexicon": [
+      {
+        "roman": "dun",
+        "meaning": "wir"
+      },
+      {
+        "roman": "ti",
+        "meaning": "du"
+      },
+      {
+        "roman": "gorn",
+        "meaning": "handeln"
+      },
+      {
+        "roman": "bar",
+        "meaning": "bringen"
+      },
+      {
+        "roman": "darg",
+        "meaning": "schützen"
+      },
+      {
+        "roman": "tor",
+        "meaning": "Tor"
+      },
+      {
+        "roman": "ruk",
+        "meaning": "Wasser"
+      },
+      {
+        "roman": "grun",
+        "meaning": "Erz"
+      },
+      {
+        "roman": "durn",
+        "meaning": "Heimat"
+      },
+      {
+        "roman": "ith",
+        "meaning": "Vertrag"
+      },
+      {
+        "roman": "sa",
+        "meaning": "Frieden"
+      },
+      {
+        "roman": "keld",
+        "meaning": "Schiff"
+      }
+    ],
+    "example": "dun dur bar ruk 10",
+    "translation": "Wir bringen verbindlich zwölf Einheiten Wasser. 10 ist duodezimal.",
+    "notation": "romanization-v0.1",
+    "glyphs": "glyphs.svg"
+  }
+]

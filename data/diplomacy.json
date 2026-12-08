@@ -1,0 +1,122 @@
+[
+  {
+    "a": "terraner",
+    "b": "heliopathen",
+    "trust": -15,
+    "war": false,
+    "cause": "Konkurrierende Transitansprüche, aber starke zivile Handelsinteressen",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "terraner",
+    "b": "schattenwesen",
+    "trust": -10,
+    "war": false,
+    "cause": "Vorurteile nach Fallen-Funden; rechtsstaatliche Kontakte als Brücke",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "terraner",
+    "b": "lightbringer",
+    "trust": 15,
+    "war": false,
+    "cause": "Wissensaustausch gegen Streit um Aufsicht",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "terraner",
+    "b": "space-elfen",
+    "trust": 30,
+    "war": false,
+    "cause": "Versorgung und Schutz, Konflikt um industrielle Expansion",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "terraner",
+    "b": "space-zwerge",
+    "trust": 55,
+    "war": false,
+    "cause": "Enge Werftverträge, Risiko monopolistischer Abhängigkeit",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "heliopathen",
+    "b": "schattenwesen",
+    "trust": -30,
+    "war": false,
+    "cause": "Grenzmisstrauen und umstrittene Durchfahrt",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "heliopathen",
+    "b": "lightbringer",
+    "trust": 10,
+    "war": false,
+    "cause": "Respekt für Energietechnik, Streit über Archivansprüche",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "heliopathen",
+    "b": "space-elfen",
+    "trust": -10,
+    "war": false,
+    "cause": "Kühlung und Ökologie verbinden; thermische Industrie trennt",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "heliopathen",
+    "b": "space-zwerge",
+    "trust": 35,
+    "war": false,
+    "cause": "Erz gegen Keramik und Wartung",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "schattenwesen",
+    "b": "lightbringer",
+    "trust": -25,
+    "war": false,
+    "cause": "Gemeinsame Resonanzgeschichte und gegenseitige Schuldvorwürfe",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "schattenwesen",
+    "b": "space-elfen",
+    "trust": 5,
+    "war": false,
+    "cause": "Gemeinsame Fallen-Untersuchung unter Personen- und Biomsicherheit",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "schattenwesen",
+    "b": "space-zwerge",
+    "trust": 20,
+    "war": false,
+    "cause": "Kristall- und Trägermaterialhandel",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "lightbringer",
+    "b": "space-elfen",
+    "trust": 35,
+    "war": false,
+    "cause": "Schutz und Archivarbeit, Streit über alte Experimente",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "lightbringer",
+    "b": "space-zwerge",
+    "trust": 10,
+    "war": false,
+    "cause": "Präzise Materialprüfung statt ungeprüfter Tradition",
+    "status": "scenario-baseline"
+  },
+  {
+    "a": "space-elfen",
+    "b": "space-zwerge",
+    "trust": -20,
+    "war": false,
+    "cause": "Notwendiger Handel und harte Auseinandersetzungen über Abbaugrenzen",
+    "status": "scenario-baseline"
+  }
+]

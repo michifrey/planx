@@ -1,0 +1,477 @@
+[
+  {
+    "id": "lightbringer-waechter",
+    "faction": "lightbringer",
+    "name": "Prismenwächter",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Sicherung",
+    "description": "Photonisches Individuum mit kristalliner Körpermatrix.",
+    "abilities": [
+      {
+        "name": "Lichtbindung",
+        "effect": "Lichtbindung verbessert Zusammenhalt.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Prismenschild",
+        "effect": "Prismenschild fängt begrenzt Schaden ab.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Gute koordinierte Verteidigung.",
+    "weaknesses": "Kristallverlust ist teuer.",
+    "peculiarities": "Lichtkörper brauchen Energie und ein Trägermedium.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-lanze",
+    "faction": "lightbringer",
+    "name": "Strahlenlanze",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Schwerer Fernkampf",
+    "description": "Fokussierter Energieträger mit länglichem Resonanzstab.",
+    "abilities": [
+      {
+        "name": "Bündelstrahl",
+        "effect": "Bündelstrahl wirkt gegen ein Einzelziel.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Entfokussieren",
+        "effect": "Entfokussieren senkt Wärme.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Präzise gegen schwere Ziele.",
+    "weaknesses": "Störanfällig und ungeschützt gegen Nahdruck.",
+    "peculiarities": "Streuung in Staub reduziert Wirkung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 243,
+      "cost": {
+        "legierungen": 94,
+        "resonanzkristalle": 20
+      },
+      "supply": 1,
+      "production_seconds": 60
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-architekt",
+    "faction": "lightbringer",
+    "name": "Lichtarchitekt",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bau und Heilpflege",
+    "description": "Lebendes Geometriegedächtnis setzt Photonenglas in Baukörper ein.",
+    "abilities": [
+      {
+        "name": "Prismenbau",
+        "effect": "Prismenbau errichtet Netzgebäude.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Matrixpflege",
+        "effect": "Matrixpflege repariert vorhandene Träger.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Effiziente Netzausbreitung.",
+    "weaknesses": "Langsam ausserhalb versorgter Zonen.",
+    "peculiarities": "Benötigt reale mineralische Trägerstoffe.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-funke",
+    "faction": "lightbringer",
+    "name": "Sonnenfunke",
+    "category": "Luft",
+    "tier": 2,
+    "role": "Schnelle Aufklärung",
+    "description": "Kleines facettiertes Fluggerät mit transparenten Tragflächen.",
+    "abilities": [
+      {
+        "name": "Lichtpuls",
+        "effect": "Lichtpuls deckt kurzfristig Tarnung auf.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Prismenwende",
+        "effect": "Prismenwende erhöht Wendigkeit.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Starke Aufklärung.",
+    "weaknesses": "Geringe Struktur.",
+    "peculiarities": "Der Puls kann keinen gesamten Planeten sichtbar machen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 810,
+      "cost": {
+        "legierungen": 324,
+        "resonanzkristalle": 121
+      },
+      "supply": 4,
+      "production_seconds": 121
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-laeufer",
+    "faction": "lightbringer",
+    "name": "Aurora-Läufer",
+    "category": "Mech",
+    "tier": 3,
+    "role": "Schildunterstützung",
+    "description": "Eleganter schwerer Lichtkörper in kristallinem Rahmen.",
+    "abilities": [
+      {
+        "name": "Schirmteilung",
+        "effect": "Schirmteilung schützt Nachbarn.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Standresonanz",
+        "effect": "Standresonanz verbessert Regeneration ohne Bewegung.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Gute Unterstützung anderer Einheiten.",
+    "weaknesses": "Abhängig von Netz und störbarer Resonanz.",
+    "peculiarities": "Geteilter Schild verteilt eine endliche Kapazität.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3230,
+      "cost": {
+        "legierungen": 680,
+        "resonanzkristalle": 238,
+        "photonenglas": 150
+      },
+      "supply": 6,
+      "production_seconds": 238
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-koloss",
+    "faction": "lightbringer",
+    "name": "Seraph-Prisma",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Schwere Lichtplattform",
+    "description": "Monumentaler geometrischer Lichtkörper ohne menschliche Engelsgestalt.",
+    "abilities": [
+      {
+        "name": "Aurenkuppel",
+        "effect": "Aurenkuppel schützt einen begrenzten Bereich.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Fokuswechsel",
+        "effect": "Fokuswechsel priorisiert Verteidigung oder Angriff.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Stark beim Halten wichtiger Orte.",
+    "weaknesses": "Hohe Kosten; langsamer Neuaufbau des Schilds.",
+    "peculiarities": "Keine vollständige Unverwundbarkeit.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 960,
+        "resonanzkristalle": 336,
+        "photonenglas": 250
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-lander",
+    "faction": "lightbringer",
+    "name": "Lichtfähre",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Kolonisten und Truppen",
+    "description": "Gepanzertes Glasgerüst trägt körpergebundene Lichtwesen.",
+    "abilities": [
+      {
+        "name": "Kernaufnahme",
+        "effect": "Kernaufnahme lädt Trägerkristalle.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Prismenlandung",
+        "effect": "Prismenlandung stabilisiert einen Landeplatz.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Sichere Überführung wertvoller Kerne.",
+    "weaknesses": "Grosser Energieverbrauch.",
+    "peculiarities": "Lichtwesen reisen nicht ohne Transport kostenlos durch den Orbit.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 1105,
+        "resonanzkristalle": 374,
+        "photonenglas": 150
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-fregatte",
+    "faction": "lightbringer",
+    "name": "Facettenwächter",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Abschirmung",
+    "description": "Schlanke Kristallfregatte mit tragenden Metallrippen.",
+    "abilities": [
+      {
+        "name": "Schildkopplung",
+        "effect": "Schildkopplung unterstützt ein Schiff.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Spektralblick",
+        "effect": "Spektralblick entdeckt Störungen.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Ausgezeichnete Eskortenrolle.",
+    "weaknesses": "Geringer materieller Rumpfschutz.",
+    "peculiarities": "Schildkopplung hat begrenzte Distanz.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 1870,
+        "resonanzkristalle": 595,
+        "photonenglas": 150
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-kreuzer",
+    "faction": "lightbringer",
+    "name": "Lichtkreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schwere Raumplattform",
+    "description": "Langer facettierter Rumpf mit ineinander verschachtelten Lichtbögen.",
+    "abilities": [
+      {
+        "name": "Linsenfokus",
+        "effect": "Linsenfokus bündelt Wirkung.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Prismenpanzerung",
+        "effect": "Prismenpanzerung verteilt Energie.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Starke Schilde und kontrollierter Angriff.",
+    "weaknesses": "Empfindlich gegen Resonanzunterbrechungen.",
+    "peculiarities": "Transparent wirkende Teile sind tragende Technik.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 2255,
+        "resonanzkristalle": 717,
+        "photonenglas": 200
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-traeger",
+    "faction": "lightbringer",
+    "name": "Chor-Arche",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Expeditionsbasis",
+    "description": "Grossschiff mit kollektiven Archiven und Regenerationshallen.",
+    "abilities": [
+      {
+        "name": "Chorhalle",
+        "effect": "Chorhalle erhält Flottenmoral.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Glasdock",
+        "effect": "Glasdock repariert Matrixschäden.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Starke Rückendeckung langer Expeditionen.",
+    "weaknesses": "Ressourcen- und energieintensiv.",
+    "peculiarities": "Archive enthalten politische Stimmen, nicht nur Kampfdaten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 6000,
+        "resonanzkristalle": 2040,
+        "photonenglas": 250
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-sammler",
+    "faction": "lightbringer",
+    "name": "Lichtsammler",
+    "category": "Logistik",
+    "tier": 2,
+    "role": "Kristallförderung",
+    "description": "Raffinerieschiff für geeignete Minerale und gespeicherte Energie.",
+    "abilities": [
+      {
+        "name": "Spektralsortierung",
+        "effect": "Spektralsortierung verbessert Glasausbeute.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Energiespeicher",
+        "effect": "Energiespeicher gleicht kurze Schwankungen aus.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Hochwertige Spezialproduktion.",
+    "weaknesses": "Verletzlich ohne Eskorte.",
+    "peculiarities": "Speicherung ist verlustbehaftet.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4050,
+      "cost": {
+        "legierungen": 567,
+        "resonanzkristalle": 175
+      },
+      "supply": 6,
+      "production_seconds": 202
+    },
+    "requires": [
+      "tech-2",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "lightbringer-portal",
+    "faction": "lightbringer",
+    "name": "Heliograph-Tor",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Transit",
+    "description": "Mobiles Tor aus konzentrischen kristallinen Ankern.",
+    "abilities": [
+      {
+        "name": "Resonanzöffnung",
+        "effect": "Resonanzöffnung stabilisiert bestätigte Routen.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Linsenprüfung",
+        "effect": "Linsenprüfung warnt vor Belastung.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Gut kontrollierbare Transite.",
+    "weaknesses": "Verlangt ein störungsarmes Resonanzfeld.",
+    "peculiarities": "Der Torbau begründet kein Eigentum am Zielsystem.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 5520,
+        "resonanzkristalle": 2880,
+        "photonenglas": 250
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "terraner",
+    "name": "Terranischer Konvent",
+    "self_name": "Konvent der Freien Welten",
+    "home": "sol",
+    "color": "#52b8ff",
+    "ethos": "Freiheit durch gegenseitige Versorgung",
+    "resource": "legierungen",
+    "weakness": "Lange Lieferketten und hohe Wartung",
+    "systems": [
+      "sol",
+      "concordia",
+      "haven"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "heliopathen",
+    "name": "Heliopathen",
+    "self_name": "Nhar’kai",
+    "home": "nhar",
+    "color": "#f6a341",
+    "ethos": "Sternenlicht ist geteiltes Erbe",
+    "resource": "heliokeramik",
+    "weakness": "Wärmehaushalt und empfindliche Kühlversorgung",
+    "systems": [
+      "nhar",
+      "saar",
+      "kharos"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "schattenwesen",
+    "name": "Schattenwesen",
+    "self_name": "Velar",
+    "home": "noctis",
+    "color": "#ad8cff",
+    "ethos": "Bewusstsein darf nicht zur Waffe anderer werden",
+    "resource": "phasenkristalle",
+    "weakness": "Kohärenzverlust und geringe materielle Tragfähigkeit",
+    "systems": [
+      "noctis",
+      "umbra",
+      "vesper"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "lightbringer",
+    "name": "Lightbringer",
+    "self_name": "Aural",
+    "home": "auralis",
+    "color": "#ffe6a0",
+    "ethos": "Erinnerung verlangt Verantwortung",
+    "resource": "photonenglas",
+    "weakness": "Resonanzstörung und ortsgebundene Infrastruktur",
+    "systems": [
+      "auralis",
+      "lumen",
+      "caelis"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "space-elfen",
+    "name": "Space-Elfen",
+    "self_name": "Aelyr",
+    "home": "sumereth",
+    "color": "#79d78a",
+    "ethos": "Eine Welt ist ein Gegenüber, kein Rohstofflager",
+    "resource": "lebensharz",
+    "weakness": "Langsames Wachstum und verletzliche Ökosysteme",
+    "systems": [
+      "sumereth",
+      "elyndra",
+      "thaloria"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "space-zwerge",
+    "name": "Space-Zwerge",
+    "self_name": "Durnakai",
+    "home": "durn",
+    "color": "#d7a078",
+    "ethos": "Wer trägt, bestimmt; wer verspricht, liefert",
+    "resource": "tiefenerz",
+    "weakness": "Geringe Beweglichkeit und hoher Energiebedarf",
+    "systems": [
+      "durn",
+      "keld",
+      "bront"
+    ],
+    "playable": true,
+    "kind": "major-faction"
+  },
+  {
+    "id": "raiders",
+    "name": "Raider-Bruchverbände",
+    "self_name": "Verschiedene unabhängige Bünde",
+    "home": "bront",
+    "color": "#e27865",
+    "ethos": "Unabhängigkeit, Bergungsrechte und umkämpfter Besitz",
+    "resource": "bauteile",
+    "weakness": "Uneinheitliche Versorgung und politische Zersplitterung",
+    "systems": [
+      "bront"
+    ],
+    "playable": false,
+    "kind": "multi-species-independent"
+  },
+  {
+    "id": "gunevay",
+    "name": "Gunevay",
+    "self_name": "Gunevay der Walpfade",
+    "home": "thaloria",
+    "color": "#59d6c3",
+    "ethos": "Handel ist eine Beziehung zwischen Reisenden",
+    "resource": "versorgung",
+    "weakness": "Abhängigkeit von sicheren Routen und Walgesundheit",
+    "systems": [
+      "thaloria",
+      "concordia",
+      "bront",
+      "kharos",
+      "vesper"
+    ],
+    "playable": false,
+    "kind": "nomadic-trade-partnership"
+  }
+]

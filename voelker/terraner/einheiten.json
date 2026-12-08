@@ -1,0 +1,977 @@
+[
+  {
+    "id": "terraner-angriffspanzer",
+    "faction": "terraner",
+    "name": "Bastion-Zwillingspanzer",
+    "category": "Fahrzeug",
+    "tier": 2,
+    "role": "Schwerer Bodenkampf",
+    "description": "Unbemannter Kettenpanzer mit zwei parallel geführten Rohren und austauschbarer Panzerkassette.",
+    "abilities": [
+      {
+        "name": "Salvenmodus",
+        "effect": "Salvenmodus bündelt beide Rohre bei längerer Nachladezeit.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Feldverankerung",
+        "effect": "Feldverankerung erhöht Stabilität und stoppt die Bewegung.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Verlässliche Frontpanzerung; gute Wirkung gegen schwere Ziele.",
+    "weaknesses": "Langsam an Hängen; benötigt Sichtaufklärung.",
+    "peculiarities": "Besatzungslos, aber durch Leitverbindungen und eigenes Lagebild begrenzt.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1485,
+      "cost": {
+        "legierungen": 351,
+        "resonanzkristalle": 108
+      },
+      "supply": 4,
+      "production_seconds": 128
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-kommandofahrzeug",
+    "faction": "terraner",
+    "name": "Nexus-Kommandofahrzeug",
+    "category": "Fahrzeug",
+    "tier": 2,
+    "role": "Führung und Sensorik",
+    "description": "Geschütztes Radfahrzeug, das lokale Sensordaten und Versorgungsaufträge zusammenführt.",
+    "abilities": [
+      {
+        "name": "Sensorknoten",
+        "effect": "Sensorknoten erweitert gemeinsame Sicht.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Störschutz",
+        "effect": "Störschutz priorisiert einen nahen Leitkanal.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Verbessert Reaktionsfähigkeit eines gemischten Verbands.",
+    "weaknesses": "Geringe Eigenbewaffnung; hoch priorisiertes Ziel.",
+    "peculiarities": "Fällt es aus, bleiben Einheiten selbstständig; Boni und gemeinsames Lagebild entfallen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1485,
+      "cost": {
+        "legierungen": 351,
+        "resonanzkristalle": 108
+      },
+      "supply": 4,
+      "production_seconds": 128
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-truppentransporter",
+    "faction": "terraner",
+    "name": "Kurier-Truppentransporter",
+    "category": "Transport",
+    "tier": 1,
+    "role": "Geschützter Infanterietransport",
+    "description": "Acht-Rad-Transporter für einen zwölfköpfigen Trupp und dessen Ausrüstung.",
+    "abilities": [
+      {
+        "name": "Rampenentladung",
+        "effect": "Rampenentladung setzt den Trupp ab.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Rauchschirm",
+        "effect": "Rauchschirm unterbricht direkte Sicht für kurze Zeit.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Schneller Bodentransport; schützt gegen leichte Treffer.",
+    "weaknesses": "Keine Wirkung gegen schwere Panzer; blockierte Rampen verzögern Ausstieg.",
+    "peculiarities": "Fahrzeug und eingeschiffte Besatzung sind getrennte Entitäten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 700,
+      "cost": {
+        "legierungen": 180,
+        "resonanzkristalle": 50
+      },
+      "supply": 3,
+      "production_seconds": 70
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-flugabwehr",
+    "faction": "terraner",
+    "name": "Aegis-Flugabwehrfahrzeug",
+    "category": "Fahrzeug",
+    "tier": 2,
+    "role": "Luftschutz",
+    "description": "Mobiler Sensor- und Abfangkomplex zum Schutz von Fahrzeuggruppen.",
+    "abilities": [
+      {
+        "name": "Abfangbereitschaft",
+        "effect": "Abfangbereitschaft priorisiert Luftziele.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Radarpuls",
+        "effect": "Radarpuls erkennt kurz getarnte Luftkontakte.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Stark gegen leichte Flieger und anfliegende Projektile.",
+    "weaknesses": "Schwach gegen Bodenziele; Radar verrät die Position.",
+    "peculiarities": "Abfangmunition wird im lokalen Depot nachgefüllt.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1485,
+      "cost": {
+        "legierungen": 351,
+        "resonanzkristalle": 108
+      },
+      "supply": 4,
+      "production_seconds": 128
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-infanterie",
+    "faction": "terraner",
+    "name": "Konvent-Marines",
+    "category": "Infanterie",
+    "tier": 1,
+    "role": "Sicherung und Besetzung",
+    "description": "Zwölfköpfiger Trupp in geschlossenen Raumanzügen für Stationen und Oberflächen.",
+    "abilities": [
+      {
+        "name": "Verschanzen",
+        "effect": "Verschanzen nutzt vorhandene Deckung.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Sicherungsauftrag",
+        "effect": "Sicherungsauftrag besetzt einen unverteidigten Kontrollpunkt.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Kann Gebäude sichern und zivile Räume schützen.",
+    "weaknesses": "Unterlegen gegen schwere Fahrzeuge auf freiem Feld.",
+    "peculiarities": "Nur Personal kann politische Kontrolle vor Ort etablieren.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 180,
+      "cost": {
+        "legierungen": 70,
+        "resonanzkristalle": 15
+      },
+      "supply": 1,
+      "production_seconds": 45
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-pioniere",
+    "faction": "terraner",
+    "name": "Landungspioniere",
+    "category": "Unterstützung",
+    "tier": 1,
+    "role": "Bauen und Reparieren",
+    "description": "Sechsköpfiges Team mit Baumaschinen und mobilen Fabrikatoren.",
+    "abilities": [
+      {
+        "name": "Bauauftrag",
+        "effect": "Bauauftrag errichtet freigegebene Gebäude.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Notreparatur",
+        "effect": "Notreparatur stellt Struktur mit Materialverbrauch wieder her.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Unverzichtbar beim ersten Stützpunkt.",
+    "weaknesses": "Kaum Kampfkraft; verletzlich ausserhalb von Deckung.",
+    "peculiarities": "Reparatur kann fehlende Ersatzteile nicht ersetzen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 120,
+      "cost": {
+        "legierungen": 90,
+        "resonanzkristalle": 20
+      },
+      "supply": 2,
+      "production_seconds": 55
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-angriffsdrohne",
+    "faction": "terraner",
+    "name": "Lancer-Angriffsdrohne",
+    "category": "Luft",
+    "tier": 2,
+    "role": "Agiler Luftangriff",
+    "description": "Kompakte Drohne mit Doppelrohr, Schubvektorsteuerung und atmosphärischen Hubfans.",
+    "abilities": [
+      {
+        "name": "Vektorwechsel",
+        "effect": "Vektorwechsel verbessert kurz das Ausweichen.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Doppelsalve",
+        "effect": "Doppelsalve wirkt gegen ein sichtbares Einzelziel.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Schnell und manövrierbar; rascher Rollenwechsel.",
+    "weaknesses": "Kurze Einsatzdauer; empfindlich gegen Flugabwehr.",
+    "peculiarities": "Raumvariante nutzt Triebwerke; Rotoren funktionieren nicht im Vakuum.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 810,
+      "cost": {
+        "legierungen": 324,
+        "resonanzkristalle": 121
+      },
+      "supply": 4,
+      "production_seconds": 121
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-bomberdrohne",
+    "faction": "terraner",
+    "name": "Manta-Bomberdrohne",
+    "category": "Luft",
+    "tier": 3,
+    "role": "Schwerer Angriff",
+    "description": "Unbemannter Nurflügler mit geschütztem internem Nutzlastschacht.",
+    "abilities": [
+      {
+        "name": "Schwerlastanflug",
+        "effect": "Schwerlastanflug erhöht Wirkung bei verringerter Wendigkeit.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Abbruchmanöver",
+        "effect": "Abbruchmanöver gibt Nutzlast zugunsten der Rückkehr auf.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Hohe Wirkung gegen grosse stationäre Ziele.",
+    "weaknesses": "Benötigt Eskorte und Nachladen im Hangar.",
+    "peculiarities": "Verlorene Drohnen verursachen Ersatzbedarf, keine Pilotenverluste.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1020,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 153
+      },
+      "supply": 4,
+      "production_seconds": 153
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-truppenlander",
+    "faction": "terraner",
+    "name": "Storch-Truppenlander",
+    "category": "Landung",
+    "tier": 2,
+    "role": "Orbit-Boden-Transport",
+    "description": "Geschütztes Landungsschiff für Marines, Pioniere und Startausrüstung.",
+    "abilities": [
+      {
+        "name": "Landefenster",
+        "effect": "Landefenster bringt eine Ladung auf einen freigegebenen Landeplatz.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Evakuierung",
+        "effect": "Evakuierung lädt zugängliches Personal wieder ein.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Verbindet Orbit und Boden; kann Basiskern transportieren.",
+    "weaknesses": "Beim Entladen langsam und sichtbar.",
+    "peculiarities": "Keine sofortige Teleportation; Flug, Landung und Ausladen benötigen Zeit.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 5670,
+      "cost": {
+        "legierungen": 877,
+        "resonanzkristalle": 297
+      },
+      "supply": 8,
+      "production_seconds": 243
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-fahrzeuglander",
+    "faction": "terraner",
+    "name": "Arche-Fahrzeuglander",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Fahrzeuglandung",
+    "description": "Langes Durchfahrtschiff mit Platz für elf Fahrzeuge in einer Reihe.",
+    "abilities": [
+      {
+        "name": "Durchfahrtrampe",
+        "effect": "Durchfahrtrampe lädt von beiden Enden.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Frachtverriegelung",
+        "effect": "Frachtverriegelung schützt die Ladung während des Fluges.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Transportiert einen vollständigen gemischten Fahrzeugverband.",
+    "weaknesses": "Grosser Landeplatz und freie Rampen nötig.",
+    "peculiarities": "Referenzladung: 4 Panzer, 1 Kommando, 4 Transporter, 2 Flugabwehr.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 374
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-scout",
+    "faction": "terraner",
+    "name": "Scout-Walker",
+    "category": "Mech",
+    "tier": 1,
+    "role": "Bodenaufklärung",
+    "description": "Kleiner zweibeiniger Sensorläufer mit rückwärts gelenkten Beinen.",
+    "abilities": [
+      {
+        "name": "Leiser",
+        "effect": "Leiser Gang reduziert Entdeckungsweite.",
+        "cooldown_seconds": 40
+      },
+      {
+        "name": "Geländescan",
+        "effect": "Geländescan findet Passagen und Rohstoffhinweise.",
+        "cooldown_seconds": 40
+      }
+    ],
+    "strengths": "Schnell auf schwierigem Gelände.",
+    "weaknesses": "Sehr geringe Panzerung.",
+    "peculiarities": "Kann keine strategischen Rohstoffvorkommen ohne Prospektion garantieren.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 1900,
+      "cost": {
+        "legierungen": 400,
+        "resonanzkristalle": 140
+      },
+      "supply": 6,
+      "production_seconds": 140
+    },
+    "requires": [
+      "tech-1",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-assault",
+    "faction": "terraner",
+    "name": "Assault-Walker",
+    "category": "Mech",
+    "tier": 2,
+    "role": "Beweglicher Kampf",
+    "description": "Mittlerer Kampfmech mit Waffenarm und breiten Standfüssen.",
+    "abilities": [
+      {
+        "name": "Übertritt",
+        "effect": "Übertritt überwindet niedrige Hindernisse.",
+        "cooldown_seconds": 50
+      },
+      {
+        "name": "Konzentriertes",
+        "effect": "Konzentriertes Feuer bündelt Wirkung gegen ein Ziel.",
+        "cooldown_seconds": 50
+      }
+    ],
+    "strengths": "Geländegängig und vielseitig.",
+    "weaknesses": "Teurer und wartungsintensiver als ein Panzer.",
+    "peculiarities": "Hohe Silhouette erschwert Deckung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 2565,
+      "cost": {
+        "legierungen": 540,
+        "resonanzkristalle": 189
+      },
+      "supply": 6,
+      "production_seconds": 189
+    },
+    "requires": [
+      "tech-2",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-siege",
+    "faction": "terraner",
+    "name": "Siege-Walker",
+    "category": "Mech",
+    "tier": 3,
+    "role": "Schwere Feuerunterstützung",
+    "description": "Vierbeiniger Läufer mit schwerem Rückenturm und stützender Standgeometrie.",
+    "abilities": [
+      {
+        "name": "Belagerungsstellung",
+        "effect": "Belagerungsstellung erhöht Reichweite, verhindert Bewegung.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Stützschritt",
+        "effect": "Stützschritt stabilisiert auf rauem Boden.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Stark gegen Befestigungen.",
+    "weaknesses": "Verwundbar beim Stellungswechsel und aus der Luft.",
+    "peculiarities": "Vier Beine sind nicht vier unabhängige Einheiten.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3230,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 238
+      },
+      "supply": 6,
+      "production_seconds": 238
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-titan",
+    "faction": "terraner",
+    "name": "Titan",
+    "category": "Mech",
+    "tier": 4,
+    "role": "Schwerer Durchbruch",
+    "description": "Grosser bemannter oder ferngeführter Mech für den Schutz wichtiger Landungen.",
+    "abilities": [
+      {
+        "name": "Verteidigungsfeld",
+        "effect": "Verteidigungsfeld schützt kurz benachbarte Einheiten.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Kraftmarsch",
+        "effect": "Kraftmarsch erhöht Tempo bei zusätzlicher Wärme.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Hohe Standfestigkeit; trägt schwere Module.",
+    "weaknesses": "Hoher Unterhalt; braucht Werkstatt und Versorgung.",
+    "peculiarities": "Nicht jedes Transport- oder Brückensystem trägt seine Masse.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 3894,
+      "cost": {
+        "legierungen": 200,
+        "resonanzkristalle": 287
+      },
+      "supply": 6,
+      "production_seconds": 287
+    },
+    "requires": [
+      "tech-4",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-colossus",
+    "faction": "terraner",
+    "name": "Colossus Titan",
+    "category": "Mech",
+    "tier": 5,
+    "role": "Strategische Bodeneinheit",
+    "description": "Riesiger schlank gepanzerter Titan mit Fusionsflugaggregat und Schulterraketen.",
+    "abilities": [
+      {
+        "name": "Fusionssprung",
+        "effect": "Fusionssprung versetzt ihn über Gelände bei grossem Energieverbrauch.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Schulterraketen",
+        "effect": "Schulterraketen bearbeiten mehrere markierte Ziele.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Aussergewöhnliche Präsenz und Mobilität für seine Klasse.",
+    "weaknesses": "Lange Kühlphase; enorme Reparaturkosten; begrenzte Flugzeit.",
+    "peculiarities": "Die spätere flugfähige Form ist Kanon, nicht der frühe turmartige Entwurf.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 4560,
+      "cost": {
+        "legierungen": 250,
+        "resonanzkristalle": 336
+      },
+      "supply": 6,
+      "production_seconds": 336
+    },
+    "requires": [
+      "tech-5",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-colossus-lander",
+    "faction": "terraner",
+    "name": "Colossus-Schwerlastträger",
+    "category": "Landung",
+    "tier": 4,
+    "role": "Externer Grossmech-Transport",
+    "description": "Offener Hebeträger, der einen Colossus an Rücken- und Schulterklauen trägt.",
+    "abilities": [
+      {
+        "name": "Aussenlastaufnahme",
+        "effect": "Aussenlastaufnahme koppelt einen kompatiblen Mech an.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Absetzen",
+        "effect": "Absetzen senkt den Mech auf tragfähiges Gelände.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Benötigt keinen riesigen geschlossenen Frachtraum.",
+    "weaknesses": "Ungeschützte Fracht; träge mit Aussenlast.",
+    "peculiarities": "Ladung ist aussen sichtbar und kein zusätzlicher Schiffsrumpf.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 8610,
+      "cost": {
+        "legierungen": 200,
+        "resonanzkristalle": 450
+      },
+      "supply": 8,
+      "production_seconds": 368
+    },
+    "requires": [
+      "tech-4",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-walker-lander",
+    "faction": "terraner",
+    "name": "Walker-Transporter",
+    "category": "Landung",
+    "tier": 3,
+    "role": "Externer Walker-Transport",
+    "description": "Schlanker offener Träger mit vier externen Walker-Aufnahmen.",
+    "abilities": [
+      {
+        "name": "Sammelaufnahme",
+        "effect": "Sammelaufnahme lädt bis zu vier kompatible mittlere Walker.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Reihenweises",
+        "effect": "Reihenweises Absetzen hält einen Teil der Fracht an Bord.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Effizient für mehrere kleine Mechs.",
+    "weaknesses": "Keine Colossus-Aufnahme; Ladung beeinträchtigt Manöver.",
+    "peculiarities": "Siege-Transport nutzt einen anderen Adapter und weniger Stellplätze.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 7140,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 374
+      },
+      "supply": 8,
+      "production_seconds": 306
+    },
+    "requires": [
+      "tech-3",
+      "basiswerkstatt"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-orbitaltraeger",
+    "faction": "terraner",
+    "name": "Atmosphären-Orbitalträger",
+    "category": "Träger",
+    "tier": 4,
+    "role": "Luftgruppe und Atmosphäre",
+    "description": "Zwei Kilometer langes Katamaran-Schiff mit zwei Flugbahnen und seitlichen Hubturbinen.",
+    "abilities": [
+      {
+        "name": "Hangarbetrieb",
+        "effect": "Hangarbetrieb wartet kleine Fluggeräte.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Atmosphärenmodus",
+        "effect": "Atmosphärenmodus aktiviert Hubsysteme auf geeigneten Welten.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Vereint Luftgruppenführung und begrenzten Orbitaldienst.",
+    "weaknesses": "Atmosphäreneinsatz benötigt hohe Energie und geeignete Schwerkraft.",
+    "peculiarities": "2-km-Entwurf ersetzt den älteren 800-m-Studienstand.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 49199,
+      "cost": {
+        "legierungen": 200,
+        "resonanzkristalle": 1742
+      },
+      "supply": 24,
+      "production_seconds": 860
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-mechraumtraeger",
+    "faction": "terraner",
+    "name": "Mech-Raumträger",
+    "category": "Träger",
+    "tier": 5,
+    "role": "Flottenlogistik",
+    "description": "Vier Kilometer lange Doppelrumpf-Werft mit offenen Andockbuchten für Mech-Lander.",
+    "abilities": [
+      {
+        "name": "Aussendock",
+        "effect": "Aussendock wartet Transporter mit angekoppelten Mechs.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Flottenwerkstatt",
+        "effect": "Flottenwerkstatt repariert Module mit Materialverbrauch.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Operative Basis mehrerer Landungsgruppen.",
+    "weaknesses": "Langsam; nur begrenzte schwere Eigenverteidigung.",
+    "peculiarities": "Kein normaler Atmosphärenlander.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 57600,
+      "cost": {
+        "legierungen": 250,
+        "resonanzkristalle": 2040
+      },
+      "supply": 24,
+      "production_seconds": 1008
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-kreuzer",
+    "faction": "terraner",
+    "name": "Sternenkreuzer",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Schwere Raumkampfplattform",
+    "description": "Gepanzertes Grossschiff mit Türmen, Hangar und mehreren Antriebsblöcken.",
+    "abilities": [
+      {
+        "name": "Breitseitenbereitschaft",
+        "effect": "Breitseitenbereitschaft verbessert Schussdisziplin.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Notenergie",
+        "effect": "Notenergie priorisiert Schilde oder Antrieb.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Robuster Kern einer Flotte.",
+    "weaknesses": "Hoher Treibstoffbedarf; schwach ohne Aufklärung.",
+    "peculiarities": "Modulare Bewaffnung wird in Werften umgebaut, nicht im Kampf beliebig gewechselt.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 200,
+        "resonanzkristalle": 717
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-fregatte",
+    "faction": "terraner",
+    "name": "Eskortfregatte",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Begleitschutz",
+    "description": "Schlankes Begleitschiff mit Abwehrsystemen und eigenständiger Sensorik.",
+    "abilities": [
+      {
+        "name": "Schutzschirm",
+        "effect": "Schutzschirm unterstützt die Abfangabwehr.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Sensorvorposten",
+        "effect": "Sensorvorposten erweitert Sicht bei geringer Bewegung.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Preiswerter Schutz grosser Schiffe.",
+    "weaknesses": "Kann keinen Kreuzer im offenen Duell ersetzen.",
+    "peculiarities": "Eskortrollen beanspruchen ebenfalls Flottenversorgung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15300,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 595
+      },
+      "supply": 12,
+      "production_seconds": 408
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-raketenschiff",
+    "faction": "terraner",
+    "name": "Raketen-Unterstützungsschiff",
+    "category": "Raum",
+    "tier": 4,
+    "role": "Distanzunterstützung",
+    "description": "Breiter Rumpf mit geschützten Nutzlastzellen und grossen Vorratsräumen.",
+    "abilities": [
+      {
+        "name": "Gestaffelter",
+        "effect": "Gestaffelter Start verhindert Überlastung des eigenen Leitsystems.",
+        "cooldown_seconds": 70
+      },
+      {
+        "name": "Zielübergabe",
+        "effect": "Zielübergabe nutzt bestätigte alliierte Kontakte.",
+        "cooldown_seconds": 70
+      }
+    ],
+    "strengths": "Hohe Wirkung bei vorbereiteter Versorgung.",
+    "weaknesses": "Endliche Munition; anfällig ohne Eskorte.",
+    "peculiarities": "Abstrakte Spielwaffe; keine reale Konstruktions- oder Zielleitanleitung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 18450,
+      "cost": {
+        "legierungen": 200,
+        "resonanzkristalle": 717
+      },
+      "supply": 12,
+      "production_seconds": 491
+    },
+    "requires": [
+      "tech-4",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-versorgung",
+    "faction": "terraner",
+    "name": "Flottenversorger",
+    "category": "Logistik",
+    "tier": 3,
+    "role": "Nachschub und Feldwartung",
+    "description": "Modularer Frachter mit Ersatzteilen, Treibstoff und Reparaturarmen.",
+    "abilities": [
+      {
+        "name": "Versorgungsauftrag",
+        "effect": "Versorgungsauftrag füllt berechtigte Vorräte nach.",
+        "cooldown_seconds": 60
+      },
+      {
+        "name": "Bergungsauftrag",
+        "effect": "Bergungsauftrag sammelt Wrackmaterial.",
+        "cooldown_seconds": 60
+      }
+    ],
+    "strengths": "Verlängert Flottenausdauer.",
+    "weaknesses": "Schwach bewaffnet; Fracht kann verloren gehen.",
+    "peculiarities": "Versorgung benötigt tatsächlich gelagerte Güter.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 5100,
+      "cost": {
+        "legierungen": 150,
+        "resonanzkristalle": 221
+      },
+      "supply": 6,
+      "production_seconds": 255
+    },
+    "requires": [
+      "tech-3",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-portalschiff",
+    "faction": "terraner",
+    "name": "Mobiles Portalschiff",
+    "category": "Portal",
+    "tier": 5,
+    "role": "Wurmlochverbindung",
+    "description": "Beweglicher Ringanker mit eigenem Antrieb und schwerer Steuersektion.",
+    "abilities": [
+      {
+        "name": "Torverankerung",
+        "effect": "Torverankerung öffnet nach Vorbereitung eine vermessene Route.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Transitkontrolle",
+        "effect": "Transitkontrolle reserviert Massendurchsatz.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Verbindet weit entfernte Fronten und Handelsräume.",
+    "weaknesses": "Muss während der Öffnung stationär und versorgt bleiben.",
+    "peculiarities": "Kein freier Sofortsprung zu unbekannten Systemen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 43200,
+      "cost": {
+        "legierungen": 250,
+        "resonanzkristalle": 2880
+      },
+      "supply": 20,
+      "production_seconds": 1200
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "standard"
+  },
+  {
+    "id": "terraner-flaggschiff",
+    "faction": "terraner",
+    "name": "Eagleshorn-Flottenbastion",
+    "category": "Flaggschiff",
+    "tier": 5,
+    "role": "Kampagnenkommando",
+    "description": "Vierzig Kilometer grosse Doppelrumpf-Festung mit Trägerdocks und geschützter Kommandobastion.",
+    "abilities": [
+      {
+        "name": "Grosswerft",
+        "effect": "Grosswerft unterhält mehrere Verbände.",
+        "cooldown_seconds": 80
+      },
+      {
+        "name": "Konventkonferenz",
+        "effect": "Konventkonferenz schaltet politische Kampagnenentscheidungen frei.",
+        "cooldown_seconds": 80
+      }
+    ],
+    "strengths": "Enorme Kapazität und Widerstandskraft.",
+    "weaknesses": "Kann nicht wirtschaftlich überall gleichzeitig eingesetzt werden.",
+    "peculiarities": "Einzigartiges Kampagnenobjekt; 120 Träger und 200 Kreuzer sind sein Grossverband.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 480000,
+      "cost": {
+        "legierungen": 250,
+        "resonanzkristalle": 28800
+      },
+      "supply": 200,
+      "production_seconds": 8640
+    },
+    "requires": [
+      "tech-5",
+      "raumwerft"
+    ],
+    "mode": "campaign-unique"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "raiders-boarding",
+    "faction": "raiders",
+    "name": "Entertrupp",
+    "category": "Infanterie",
+    "tier": 2,
+    "role": "Infanterie",
+    "description": "Gemischter Trupp verschiedener Spezies in passender Druckausrüstung.",
+    "abilities": [
+      {
+        "name": "Enterauftrag",
+        "effect": "Enterauftrag sichert ein bereits zugängliches fremdes Schiff.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Bergungsmodus",
+        "effect": "Bergungsmodus sammelt freigegebenes Material.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Flexibel in beschädigten Stationen.",
+    "weaknesses": "Braucht Zugang und Unterstützung; keine Fernübernahme intakter Schiffe.",
+    "peculiarities": "Die Herkunftsspezies entscheidet nicht über politische Loyalität.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-schrottmeister",
+    "faction": "raiders",
+    "name": "Schrottmeister",
+    "category": "Unterstützung",
+    "tier": 2,
+    "role": "Unterstützung",
+    "description": "Mechaniker hält heterogene Module und Habitate zusammen.",
+    "abilities": [
+      {
+        "name": "Feldflicken",
+        "effect": "Feldflicken repariert vorhandene Struktur.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Module",
+        "effect": "Module prüfen erkennt inkompatible Teile.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Gute improvisierte Instandhaltung.",
+    "weaknesses": "Begrenzte Qualität und Ersatzteilverfügbarkeit.",
+    "peculiarities": "Improvisation hat Folgekosten und ist kein kostenloses Upgrade.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-spaeher",
+    "faction": "raiders",
+    "name": "Randschatten-Späher",
+    "category": "Raum",
+    "tier": 2,
+    "role": "Raum",
+    "description": "Kleines umgebautes Schiff mit zusätzlicher passiver Sensorik.",
+    "abilities": [
+      {
+        "name": "Leiser",
+        "effect": "Leiser Flug verringert Signatur.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Routenblick",
+        "effect": "Routenblick erkennt öffentliche Konvoifenster.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Gute lokale Aufklärung.",
+    "weaknesses": "Geringe Panzerung.",
+    "peculiarities": "Kann keine geheimen Routen ohne Beobachtung sehen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-abfang",
+    "faction": "raiders",
+    "name": "Bruchjäger",
+    "category": "Luft",
+    "tier": 2,
+    "role": "Luft",
+    "description": "Schneller Jäger aus gebrauchten, sorgfältig geprüften Modulen.",
+    "abilities": [
+      {
+        "name": "Schubstoss",
+        "effect": "Schubstoss erhöht kurz Tempo.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Rückkehrmodus",
+        "effect": "Rückkehrmodus priorisiert das Erreichen des Trägers.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Schnell und preiswert instandsetzbar.",
+    "weaknesses": "Geringe Einsatzdauer.",
+    "peculiarities": "Nicht jeder Jäger ist mit jeder Werft kompatibel.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-fregatte",
+    "faction": "raiders",
+    "name": "Schrottfregatte",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Raum",
+    "description": "Verschweisster Begleitrumpf mit äusseren Frachtkäfigen.",
+    "abilities": [
+      {
+        "name": "Greifarm",
+        "effect": "Greifarm sichert langsame freigegebene Fracht.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Störsender",
+        "effect": "Störsender beeinflusst kurz Zielerfassung.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Gut beim Bergen und Sichern.",
+    "weaknesses": "Grosse Signatur und geringer Rumpfstandard.",
+    "peculiarities": "Erbeutete zivile Fracht verändert Reputation.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-kreuzer",
+    "faction": "raiders",
+    "name": "Narbenkreuzer",
+    "category": "Raum",
+    "tier": 3,
+    "role": "Raum",
+    "description": "Schwer umgerüsteter Industriekreuzer mit asymmetrischen Zusatzantrieben.",
+    "abilities": [
+      {
+        "name": "Schottenplan",
+        "effect": "Schottenplan begrenzt Folgeschäden.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Überlastsalve",
+        "effect": "Überlastsalve erhöht kurz Leistung und Verschleiss.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Hohe kurzfristige Wirkung.",
+    "weaknesses": "Unzuverlässig bei schlechter Wartung.",
+    "peculiarities": "Überlastung kann eigene Module beschädigen.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-traeger",
+    "faction": "raiders",
+    "name": "Bruchhafen",
+    "category": "Träger",
+    "tier": 3,
+    "role": "Träger",
+    "description": "Mobiler Markt, Werkstatt und Zuflucht in einem alten Trägerrumpf.",
+    "abilities": [
+      {
+        "name": "Bergungsdock",
+        "effect": "Bergungsdock nimmt Wracks auf.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Marktfenster",
+        "effect": "Marktfenster bietet lokal vorhandene Waren an.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Vielseitige unabhängige Basis.",
+    "weaknesses": "Empfindliche Versorgung und politische Fraktionskämpfe.",
+    "peculiarities": "Zivile Bewohner sind nicht automatisch Kampfpersonal.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 15000,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  },
+  {
+    "id": "raiders-frachter",
+    "faction": "raiders",
+    "name": "Schattenfracht-Konvoi",
+    "category": "Logistik",
+    "tier": 3,
+    "role": "Logistik",
+    "description": "Mehrere kleine Frachtrümpfe mit austauschbaren Eigentumsnachweisen.",
+    "abilities": [
+      {
+        "name": "Frachtprüfung",
+        "effect": "Frachtprüfung vergleicht Papiere.",
+        "cooldown_seconds": 45
+      },
+      {
+        "name": "Grauer",
+        "effect": "Grauer Markt vermittelt risikobehaftete Geschäfte.",
+        "cooldown_seconds": 45
+      }
+    ],
+    "strengths": "Erreicht schlecht versorgte Randorte.",
+    "weaknesses": "Risiko beschlagnahmter oder strittiger Waren.",
+    "peculiarities": "Gefälschte Herkunft ist ein untersuchbares Ereignis, keine kostenlose Tarnung.",
+    "stats_status": "prototype-not-balanced",
+    "stats": {
+      "structure": 800,
+      "cost": {
+        "legierungen": 250,
+        "bauteile": 80
+      },
+      "supply": 4,
+      "production_seconds": 120
+    },
+    "requires": [
+      "lokales-mandat"
+    ],
+    "mode": "npc-or-contract"
+  }
+]
