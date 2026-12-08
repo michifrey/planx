@@ -55,7 +55,7 @@ Sie sind zunächst eigenständige Weltakteure, keine bereits implementierten spi
 - 38 Original-Konzeptbilder sowie exakte Sternenkarte als SVG und HTML
 - Wirtschaft, Basisbau, 13 Bautypen, 6 Wunderprojekte, Diplomatie und Sprache
 - UI-Plan und klickbarer Entwurf mit acht Ansichten
-- Spielbarer isometrischer RTS-Prototyp im Browser: Basisbau, Wirtschaft, Forschung und Gefecht gegen eine Heliopathen-KI
+- Spielbarer RTS-Prototyp im Browser, in 3D mit Babylon.js: Geländehöhen mit Rampen, Basisbau, Wirtschaft, Forschung und Gefecht gegen eine Heliopathen-KI
 
 ## Prüfen und öffnen
 

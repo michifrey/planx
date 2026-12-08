@@ -9,7 +9,7 @@
   function start() {
     var seed = Math.max(1, Math.min(99999, parseInt($('seed').value, 10) || 1));
     $('overlay').classList.remove('show');
-    var game = window.game = new PX.UI.Game({ seed: seed, difficulty: $('difficulty').value });
+    var game = window.game = new PX.UI.Game({ seed: seed, difficulty: $('difficulty').value, flat: params.get('renderer') === '2d' });
     $('btn-pause').onclick = function () { game.paused = !game.paused; };
     $('btn-slow').onclick = function () { game.speed = Math.max(0.5, game.speed - 0.5); };
     $('btn-fast').onclick = function () { game.speed = Math.min(3, game.speed + 0.5); };
