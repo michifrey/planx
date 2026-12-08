@@ -2,7 +2,7 @@
 var PX = window.PX = window.PX || {};
 
 PX.UI = (function () {
-  var R = PX.RULES, S = PX.Sim, TS = R.TILE;
+  var R = PX.RULES, S = PX.Sim;
   var RES_LABEL = { legierungen: 'Legierungen', bauteile: 'Bauteile', erze: 'Erze', resonanzkristalle: 'Kristalle', heliokeramik: 'Heliokeramik' };
   var CAT_LABEL = { Infanterie: 'Infanterie', 'Unterstützung': 'Unterstützung', Fahrzeug: 'Fahrzeug', Mech: 'Mech', Luft: 'Luft' };
 
@@ -30,9 +30,9 @@ PX.UI = (function () {
     this.speed = 1; this.paused = false; this.lastMsg = 0; this.lastAlert = null;
     this.acc = 0; this.last = performance.now(); this.cardKey = ''; this.infoKey = ''; this.fogTimer = 0;
     this.resize();
-    this.renderer.cam.zoom = 1.2;
+    this.renderer.cam.zoom = 1;
     var start = this.game.starts[this.pid];
-    this.renderer.centerOn(start.x + 3, start.y - 3);
+    this.renderer.centerOn(start.x + 3, start.y - 2);
     this.bind();
     this.updateTop();
     this.log('Landung auf Boreas (Haven-System) abgeschlossen. Basiskern steht, die Pioniere warten auf Bauaufträge.', 'good');
@@ -368,13 +368,13 @@ PX.UI = (function () {
       if (e.button === 2) {
         if (self.placing) { self.placing = null; self.cardKey = ''; return; }
         if (self.attackArmed) { self.attackArmed = false; return; }
-        self.command(w, e.shiftKey);
+        self.command(w, e.shiftKey, self.renderer.pick(sx, sy, self.pid));
         return;
       }
       if (e.button !== 0) return;
       if (self.placing) { self.place(e.shiftKey); return; }
       if (self.attackArmed) {
-        var units = self.myUnits(), tgt = self.entityAt(w.x, w.y);
+        var units = self.myUnits(), tgt = self.renderer.pick(sx, sy, self.pid);
         if (tgt && tgt.owner !== self.pid) S.orderAttack(g, units, tgt);
         else S.orderMove(g, units, w.x, w.y, true);
         self.pings.push({ x: w.x, y: w.y, life: 0.6, max: 0.6, color: '#ff6b6b' });
@@ -388,19 +388,19 @@ PX.UI = (function () {
       if (e.button !== 0 || !self.drag) return;
       var d = self.drag; self.drag = null;
       if (d.active) {
-        var a = self.renderer.screenToWorld(Math.min(d.x0, d.x1), Math.min(d.y0, d.y1)), b = self.renderer.screenToWorld(Math.max(d.x0, d.x1), Math.max(d.y0, d.y1));
-        var inBox = g.entities.filter(function (e) { return e.kind === 'unit' && e.owner === self.pid && e.x >= a.x && e.x <= b.x && e.y >= a.y && e.y <= b.y; });
-        if (!inBox.length) inBox = g.entities.filter(function (e) { return e.kind === 'building' && e.owner === self.pid && e.x >= a.x && e.x <= b.x && e.y >= a.y && e.y <= b.y; }).slice(0, 1);
+        var x0 = Math.min(d.x0, d.x1), x1 = Math.max(d.x0, d.x1), y0 = Math.min(d.y0, d.y1), y1 = Math.max(d.y0, d.y1);
+        var inside = function (e) { var p = self.renderer.screenPos(e); return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1; };
+        var inBox = g.entities.filter(function (e) { return e.kind === 'unit' && e.owner === self.pid && inside(e); });
+        if (!inBox.length) inBox = g.entities.filter(function (e) { return e.kind === 'building' && e.owner === self.pid && inside(e); }).slice(0, 1);
         // Kampfeinheiten bevorzugen, wenn gemischt
         var combat = inBox.filter(function (u) { return u.kind === 'unit' && !u.def.build; });
         if (combat.length && combat.length < inBox.length && !e.altKey) inBox = combat;
         self.select(inBox, d.shift);
       } else {
-        var w = self.renderer.screenToWorld(d.x0, d.y0), hit = self.entityAt(w.x, w.y);
+        var hit = self.renderer.pick(d.x0, d.y0, self.pid);
         var now = performance.now();
         if (hit && self.lastClick && self.lastClick.id === hit.id && now - self.lastClick.t < 350 && hit.owner === self.pid) {
-          var c = self.renderer.cam, vw = cv.width / c.zoom / TS, vh = cv.height / c.zoom / TS, cx = c.x / TS, cy = c.y / TS;
-          self.select(g.entities.filter(function (e) { return e.type === hit.type && e.owner === self.pid && e.x >= cx && e.x <= cx + vw && e.y >= cy && e.y <= cy + vh; }));
+          self.select(g.entities.filter(function (e) { if (e.type !== hit.type || e.owner !== self.pid) return false; var p = self.renderer.screenPos(e); return p.x >= 0 && p.x <= cv.width && p.y >= 0 && p.y <= cv.height; }));
         } else if (hit) {
           if (d.shift && hit.owner === self.pid) {
             var i = self.selection.indexOf(hit);
@@ -412,11 +412,8 @@ PX.UI = (function () {
     });
     cv.addEventListener('wheel', function (e) {
       e.preventDefault();
-      var c = self.renderer.cam, r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
-      var before = self.renderer.screenToWorld(sx, sy);
-      c.zoom = Math.max(0.5, Math.min(2, c.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
-      c.x = before.x * TS - sx / c.zoom; c.y = before.y * TS - sy / c.zoom;
-      self.renderer.clampCam();
+      var r = cv.getBoundingClientRect();
+      self.renderer.zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
     }, { passive: false });
 
     var mm = $('minimap');
@@ -435,10 +432,10 @@ PX.UI = (function () {
     window.addEventListener('blur', function () { self.keys = {}; });
   };
 
-  Game.prototype.command = function (w, shift) {
+  Game.prototype.command = function (w, shift, picked) {
     var g = this.game, pid = this.pid, sel = this.selection.filter(function (e) { return e.owner === pid; });
     if (!sel.length) return;
-    var target = this.entityAt(w.x, w.y);
+    var target = picked !== undefined ? picked : this.entityAt(w.x, w.y);
     var units = sel.filter(function (e) { return e.kind === 'unit'; });
     if (units.length) {
       if (target && target.owner !== pid) {

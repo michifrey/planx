@@ -1,13 +1,18 @@
-# Spielbarer Prototyp 0.1: Landung auf Boreas
+# Spielbarer Prototyp 0.2: Landung auf Boreas
 
 [Prototyp öffnen](index.html) · [Basisbau-Regeln](../docs/game-design/basisbau.md) · [Spielkonzept](../docs/game-design/spielkonzept.md)
 
-Ein erster spielbarer Ausschnitt der Ebene **RTS-Gebiet** aus dem [Spielkonzept](../docs/game-design/spielkonzept.md). Er läuft direkt im Browser: `prototyp/index.html` lokal öffnen, ohne Server, Build oder Installation.
+Ein erster spielbarer Ausschnitt der Ebene **RTS-Gebiet** aus dem [Spielkonzept](../docs/game-design/spielkonzept.md), in isometrischer 2.5D-Ansicht. Er läuft direkt im Browser: `prototyp/index.html` lokal öffnen, ohne Server, Build oder Installation.
 
 Der Terranische Konvent ist auf der Eiswelt Boreas im Haven-System gelandet. Gegner ist eine Heliopathen-Expedition, die von einer KI gesteuert wird. Man baut aus einem Basiskern eine funktionierende Bergbaukolonie auf und gewinnt, wenn die letzte gegnerische Einrichtung zerstört ist.
 
 ## Was spielbar ist
 
+- **Isometrische Ansicht:**
+  - Gebäude, Einheiten, Felsen und Kristalle sind Körper mit Höhe, Lichtseiten und Schatten. Sie werden nach Tiefe sortiert gezeichnet.
+  - Jede Fraktion hat eigene Formen: Terraner kantig und modular, Heliopathen mit Kuppeln und Glut.
+  - Animationen: Bohrtürme, Rauch aus der Hütte, Werkstatttore, Radarschüsseln, laufende Mechs, schwebende Drohnen und Quallen.
+  - Dazu Mündungsfeuer, Explosionen, weicher Nebel des Krieges und Schneefall.
 - **Basisbau nach der Kette in `data/buildings.json`:** Energieanlage, Förderstation, Depot, Habitatversorgung, Hütte, Basiswerkstatt und Labor. Voraussetzungen, Kosten und Energiefluss kommen aus den Daten.
 - **Bauzustände aus dem Regelwerk:** Geplant → Fundament → Montage → Anschluss → Betriebsbereit. Gebäude nennen eine konkrete Blockade, zum Beispiel *„5 Energie fehlen“*, *„Kein Eis in Reichweite“*, *„Lager voll: Depot bauen“* oder *„Versorgung erschöpft“*.
 - **Wirtschaftskreislauf:**
@@ -48,7 +53,7 @@ Der Terranische Konvent ist auf der Eiswelt Boreas im Haven-System gelandet. Geg
 | `Q W E R …` | Befehlskarte unten rechts (Tasten stehen auf den Knöpfen) |
 | `Strg` + `1–9` / `1–9` | Gruppe speichern / wählen; zweimal drücken zentriert die Kamera |
 | Pfeiltasten, Bildrand, mittlere Maustaste | Kamera |
-| Mausrad | Zoom |
+| Mausrad | Zoom zum Mauszeiger |
 | Leertaste / `Pos1` | Zur letzten Warnung / zum Basiskern |
 | `F2` / `F3` | Alle Kampfeinheiten / untätiger Bautrupp |
 | `P`, `+`, `−` | Pause, Tempo |
@@ -94,7 +99,8 @@ Das sieht nach einem Fehler beim Erzeugen der Werte aus. Der Prototyp übernimmt
 | `js/rules.js` | Prototypregeln und -annahmen |
 | `js/sim.js` | Simulation ohne DOM: Karte, Wegfindung mit Flussfeldern, Wirtschaft, Bau, Produktion, Kampf, Sicht |
 | `js/ai.js` | Gegner-KI; nutzt dieselben Befehle wie der Spieler |
-| `js/render.js`, `js/ui.js`, `js/main.js` | Darstellung, Eingabe, Oberfläche, Spielschleife |
+| `js/render-iso.js` | Isometrische Darstellung: Projektion, Prismen-Grundkörper, Tiefensortierung, Auswahl im Bildschirmraum |
+| `js/ui.js`, `js/main.js` | Eingabe, Oberfläche, Spielschleife |
 
 ```bash
 python3 scripts/build_prototype_data.py   # nach Änderungen an data/*.json
