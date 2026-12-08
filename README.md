@@ -2,12 +2,13 @@
 
 Ein Science-Fiction-Universum für ein Weltraum-Strategiespiel mit sechs Völkern, orbitaler Flottenführung, planetaren Landungen, Echtzeit-Basisbau, Kolonisation, Handel und Wurmlochreisen.
 
-**Status:** Weltbibel und Game-Design-Grundlage v0.1. Alle Welten, historischen Angaben, Sprachen und Spielwerte sind fiktiv. Zahlenwerte sind ein erster Designstand, kein getestetes Balancing. Dieses Repository enthält noch kein spielbares Spiel.
+**Status:** Weltbibel und Game-Design-Grundlage v0.1 mit einem ersten spielbaren RTS-Prototyp. Alle Welten, historischen Angaben, Sprachen und Spielwerte sind fiktiv. Zahlenwerte sind ein erster Designstand, kein getestetes Balancing.
 
 ![Sternenarmada](artwork/terraner/flagship-40km-command-rework.png)
 
 ## Einstieg
 
+- [**Spielbarer Prototyp: Landung auf Boreas**](prototyp/README.md) — `prototyp/index.html` im Browser öffnen
 - [UI-Plan und klickbarer Entwurf](docs/ui/README.md)
 - [Zoombare Sternenkarte](sternenkarte.html)
 - [Weltbibel und Kanon](docs/lore/weltbibel.md)
@@ -54,11 +55,12 @@ Sie sind zunächst eigenständige Weltakteure, keine bereits implementierten spi
 - 38 Original-Konzeptbilder sowie exakte Sternenkarte als SVG und HTML
 - Wirtschaft, Basisbau, 13 Bautypen, 6 Wunderprojekte, Diplomatie und Sprache
 - UI-Plan und klickbarer Entwurf mit acht Ansichten
+- Spielbarer isometrischer RTS-Prototyp im Browser: Basisbau, Wirtschaft, Forschung und Gefecht gegen eine Heliopathen-KI
 
 ## Prüfen und öffnen
 
-`python3 scripts/validate_world.py` prüft Daten, Beziehungen, Bild-Hashes und lokale Markdown-Verweise. `sternenkarte.html` und `ui-konzept.html` lassen sich nach einem Clone lokal im Browser öffnen. GitHub zeigt HTML-Dateien in der Repositoryansicht als Quelltext; es ist noch keine Website gehostet.
+`python3 scripts/validate_world.py` prüft Daten, Beziehungen, Bild-Hashes und lokale Markdown-Verweise. `node tests/prototype_sim_test.js` lässt den Prototyp KI gegen KI laufen und prüft seine Invarianten. `prototyp/index.html`, `sternenkarte.html` und `ui-konzept.html` lassen sich nach einem Clone lokal im Browser öffnen. GitHub zeigt HTML-Dateien in der Repositoryansicht als Quelltext; es ist noch keine Website gehostet.
 
 ## Entwicklungsstand
 
-Das ist eine umfassende Welt- und Designgrundlage mit Beispieloberflächen. Die Spielsimulation, ein getestetes Balancing, Mehrspielerbetrieb, professionelle Fonts und produktionsfertige 3D-Assets sind noch zu entwickeln. Die Datenstruktur trennt ursprüngliche Erzählung, neue Adaption und Prototypwerte.
+Das ist eine umfassende Welt- und Designgrundlage mit Beispieloberflächen und einem ersten spielbaren Ausschnitt der RTS-Ebene. Die übrigen Spielebenen (Sektor, System, Planet), ein getestetes Balancing, Mehrspielerbetrieb, professionelle Fonts und produktionsfertige 3D-Assets sind noch zu entwickeln. Die Datenstruktur trennt ursprüngliche Erzählung, neue Adaption und Prototypwerte.
