@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLANX · Prototyp: Landung auf Boreas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">PLANX <small>Prototyp 0.1</small></div>
+  <div id="resources"></div>
+  <div class="right">
+    <span id="clock">0:00</span>
+    <button id="btn-pause" title="Pause (P)">❚❚</button>
+    <button id="btn-slow" title="Langsamer (−)">−</button>
+    <button id="btn-fast" title="Schneller (+)">+</button>
+    <button id="btn-help" title="Steuerung (F1)">?</button>
+  </div>
+</header>
+<main id="stage">
+  <canvas id="view"></canvas>
+  <div id="log"></div>
+</main>
+<footer id="bottom">
+  <canvas id="minimap" width="224" height="160" title="Linksklick: Kamera · Rechtsklick: Befehl"></canvas>
+  <section id="info"></section>
+  <section id="commands"></section>
+</footer>
+<div id="tooltip"></div>
+
+<div id="overlay" class="show">
+  <div class="card start">
+    <h1>Landung auf Boreas</h1>
+    <p class="lead">Haven-System, Eiswelt Boreas. Eine Expedition des Terranischen Konvents ist mit Basiskern, vier Landungspionieren und einem Sicherungstrupp gelandet. Am anderen Ende des Eisfelds hat eine Heliopathen-Expedition einen Druckkern gesetzt. Die Verhandlungen über die Landerechte sind gescheitert.</p>
+    <ol class="steps-intro">
+      <li><b>Energie:</b> Pioniere wählen → <kbd>B</kbd> Bauen → <kbd>E</kbd> Energieanlage.</li>
+      <li><b>Förderung:</b> Förderstation <kbd>F</kbd> an die rostrote Erzader, Depot <kbd>D</kbd>, Habitatmodul <kbd>W</kbd> neben Eis.</li>
+      <li><b>Industrie:</b> Hütte <kbd>H</kbd> macht aus Erzen Legierungen, dann Basiswerkstatt <kbd>B</kbd> und Labor <kbd>L</kbd>.</li>
+      <li><b>Sieg:</b> Alle Einrichtungen der Heliopathen auf Boreas ausschalten.</li>
+    </ol>
+    <p class="muted">Gebäude zeigen genau, was sie blockiert, zum Beispiel <em>„5 Energie fehlen“</em> oder <em>„Kein Eis in Reichweite“</em>.</p>
+    <div class="row">
+      <label>Gegner
+        <select id="difficulty">
+          <option value="leicht">Leicht</option>
+          <option value="normal" selected>Normal</option>
+          <option value="schwer">Schwer</option>
+        </select>
+      </label>
+      <label>Karte
+        <input id="seed" type="number" min="1" max="99999" value="1" title="Kartennummer: gleiche Zahl, gleiche Karte">
+      </label>
+      <button id="start" class="primary">Landung bestätigen</button>
+    </div>
+    <p class="muted small">Spielbarer Prototyp. Namen, Struktur, Kosten, Versorgung, Bauketten und Energiefluss stammen aus <code>data/*.json</code>; Kampfwerte und Raten sind Prototypannahmen und nicht balanciert. Fähigkeiten, Orbit, Helden und Diplomatie fehlen noch.</p>
+  </div>
+</div>
+
+<template id="help-template">
+  <div class="card help">
+    <h1>Steuerung</h1>
+    <div class="cols">
+      <dl class="keys">
+        <dt>Linksklick / Ziehen</dt><dd>Auswählen (Umschalt: hinzufügen, Doppelklick: alle dieser Art im Bild)</dd>
+        <dt>Rechtsklick</dt><dd>Bewegen, angreifen, beim Bau helfen, reparieren; bei Gebäuden Sammelpunkt</dd>
+        <dt>A + Klick</dt><dd>Angriffsbewegung</dd>
+        <dt>S / H</dt><dd>Stopp / Position halten</dd>
+        <dt>B</dt><dd>Baumenü der Pioniere; Umschalt + Klick platziert mehrere</dd>
+        <dt>Q W E R …</dt><dd>Befehle der Befehlskarte unten rechts</dd>
+        <dt>Strg + 1–9 / 1–9</dt><dd>Gruppe speichern / wählen (zweimal: Kamera)</dd>
+      </dl>
+      <dl class="keys">
+        <dt>Pfeiltasten, Bildrand</dt><dd>Kamera bewegen (mittlere Maustaste: ziehen)</dd>
+        <dt>Mausrad</dt><dd>Zoom</dd>
+        <dt>Leertaste</dt><dd>Zur letzten Warnung springen</dd>
+        <dt>Pos1</dt><dd>Basiskern</dd>
+        <dt>F2 / F3</dt><dd>Alle Kampfeinheiten / untätiger Bautrupp</dd>
+        <dt>P / + / −</dt><dd>Pause / Tempo</dd>
+        <dt>Esc</dt><dd>Abbrechen, Auswahl leeren</dd>
+      </dl>
+    </div>
+    <h2>Wirtschaft</h2>
+    <p>Förderstation an der Erzader → Erze. Hütte: 2 Erze → 1 Legierung. Förderstation an Kristallen → Resonanzkristalle. Bauteile liefert der Orbit jede Minute; die Werkstatt fertigt im Leerlauf weitere. Energieanlagen versorgen alle Gebäude; fehlt Energie, wird ein neues Gebäude nicht angeschlossen und bestehende arbeiten langsamer. Habitatversorgung erhöht die Versorgung für Einheiten, Depots das Lager und den Baubezirk.</p>
+    <p><button data-close class="primary">Weiter</button></p>
+  </div>
+</template>
+
+<script src="js/data.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
