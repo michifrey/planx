@@ -90,6 +90,11 @@ PX.Render = (function () {
     var x = Math.max(2, Math.min(W - 2, m.x)), y = Math.max(2, Math.min(H - 2, m.y));
     if (x !== m.x || y !== m.y) this.centerOn(x, y);
   };
+  // Kamera um Bildschirmpixel verschieben
+  Renderer.prototype.panBy = function (dx, dy) {
+    this.cam.x += dx / this.cam.zoom; this.cam.y += dy / this.cam.zoom;
+    this.clampCam();
+  };
   Renderer.prototype.zoomAt = function (sx, sy, f) {
     var c = this.cam, w = this.screenToWorld(sx, sy);
     c.zoom = Math.max(0.45, Math.min(2.2, c.zoom * f));
@@ -175,13 +180,24 @@ PX.Render = (function () {
   Renderer.prototype.drawGroundTile = function (ctx, x, y) {
     var g = this.game, t = g.terrain[S.idx(x, y)], px = x * TEX, py = y * TEX;
     var n = smooth(x / 6, y / 6) * 0.6 + smooth(x / 2, y / 2) * 0.25 + hash(x, y) * 0.15;
-    var k = 0.82 + n * 0.3;
+    var lv = g.level ? g.level[S.idx(x, y)] : 0;
+    var k = 0.74 + n * 0.3 + lv * 0.14;   // höhere Stufen heller
     ctx.fillStyle = 'rgb(' + (GROUND_BASE[0] * k | 0) + ',' + (GROUND_BASE[1] * k | 0) + ',' + (GROUND_BASE[2] * k | 0) + ')';
     ctx.fillRect(px, py, TEX, TEX);
     // Schneeflecken
     if (smooth(x / 4 + 9, y / 4 + 3) > 0.62) { ctx.fillStyle = 'rgba(220,235,245,0.18)'; ctx.fillRect(px, py, TEX, TEX); }
     ctx.fillStyle = 'rgba(200,225,240,0.07)';
     for (var i = 0; i < 4; i++) ctx.fillRect(px + hash(x * 3 + i, y) * TEX, py + hash(y * 5 + i, x) * TEX, 2, 1);
+    if (g.ramp && g.ramp[S.idx(x, y)]) { ctx.fillStyle = 'rgba(20,28,38,0.35)'; for (var r = 2; r < TEX; r += 6) { if (g.rampDir[S.idx(x, y)] < 2) ctx.fillRect(px + r, py, 2, TEX); else ctx.fillRect(px, py + r, TEX, 2); } }
+    // Klippenkanten: dunkle Linie zum tieferen Nachbarn
+    if (g.level) [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(function (d, q) {
+      var nx = x + d[0], ny = y + d[1];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) return;
+      var ni = S.idx(nx, ny);
+      if (g.level[ni] >= lv || (g.ramp[ni] && g.level[ni] === lv - 1)) return;
+      ctx.fillStyle = 'rgba(5,8,12,0.75)';
+      if (q === 0) ctx.fillRect(px + TEX - 3, py, 3, TEX); else if (q === 1) ctx.fillRect(px, py + TEX - 3, TEX, 3); else if (q === 2) ctx.fillRect(px, py, 3, TEX); else ctx.fillRect(px, py, TEX, 3);
+    });
     if (t === T.ROCK) { ctx.fillStyle = '#2a2f36'; ctx.fillRect(px, py, TEX, TEX); }
     else if (t === T.ORE) {
       ctx.fillStyle = '#5c3a26'; ctx.fillRect(px, py, TEX, TEX);

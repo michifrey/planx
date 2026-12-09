@@ -1,0 +1,15 @@
+{
+  "name": "planx-prototyp",
+  "private": true,
+  "description": "Build des 3D-Renderers für den PLANX-Prototyp (Babylon.js, gebündelt mit esbuild)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "esbuild prototyp/src/render3d.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --banner:js=\"/* PLANX-Prototyp: 3D-Darstellung. Enthält Babylon.js 9.39.0 (Apache-2.0, siehe prototyp/vendor/babylonjs-LICENSE.md). Generiert aus prototyp/src/render3d.js mit npm run build. */\" --outfile=prototyp/js/render3d.js",
+    "watch": "esbuild prototyp/src/render3d.js --bundle --format=iife --target=es2019 --sourcemap --outfile=prototyp/js/render3d.js --watch",
+    "test": "node tests/prototype_sim_test.js"
+  },
+  "devDependencies": {
+    "@babylonjs/core": "9.39.0",
+    "esbuild": "0.28.2"
+  }
+}

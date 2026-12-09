@@ -18,6 +18,9 @@ PX.RULES = (function () {
   // Lagerstätten
   R.TERRAIN = { GROUND: 0, ROCK: 1, ORE: 2, CRYSTAL: 3, ICE: 4 };
   R.DEPOSIT = { ore: 1400, crystal: 900, ice: 99999 };
+  // Geländehöhen: Schwellen für das Höhenrauschen, Radius der Startplateaus, zusätzliche Rampen.
+  // Höhenvorteil: +rangeBonus Reichweite gegen tiefer stehende Ziele; Sicht reicht nicht auf höhere Stufen.
+  R.HEIGHT = { mid: 0.5, high: 0.62, plateau: 12, extraRamps: 6, rangeBonus: 1, revealOnFire: 2 };
 
   // Ressourcen, die im Prototyp geführt werden (IDs aus data/resources.json)
   R.STOCK = ['erze', 'legierungen', 'bauteile', 'resonanzkristalle', 'heliokeramik'];

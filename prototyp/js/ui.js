@@ -23,7 +23,18 @@ PX.UI = (function () {
     this.game = S.createGame({ seed: opts.seed, difficulty: opts.difficulty, aiIncome: true });
     this.game.players[1].ai = PX.AI.create(this.game, 1);
     this.canvas = $('view');
-    this.renderer = new PX.Render.Renderer(this.canvas, $('minimap'), this.game);
+    this.renderer = null;
+    // 3D-Darstellung (Babylon.js), sonst die isometrische 2D-Darstellung als Rückfall
+    if (!opts.flat && PX.Render3D && PX.Render3D.supported()) {
+      try { this.renderer = new PX.Render3D.Renderer(this.canvas, $('minimap'), this.game); } catch (err) { console.warn('3D nicht verfügbar, nutze 2D', err); this.renderer = null; }
+    }
+    if (!this.renderer) {
+      // ein Canvas mit WebGL-Kontext kann keinen 2D-Kontext mehr liefern: frisch ersetzen
+      var fresh = this.canvas.cloneNode(false);
+      this.canvas.parentNode.replaceChild(fresh, this.canvas);
+      this.canvas = fresh;
+      this.renderer = new PX.Render.Renderer(this.canvas, $('minimap'), this.game);
+    }
     this.selection = []; this.groups = {};
     this.placing = null; this.buildMenu = false; this.attackArmed = false;
     this.drag = null; this.mouse = null; this.hover = null; this.pings = []; this.keys = {};
@@ -73,13 +84,13 @@ PX.UI = (function () {
   };
 
   Game.prototype.scroll = function (dt) {
-    var c = this.renderer.cam, sp = 900 * dt / c.zoom, k = this.keys, m = this.mouse, moved = false;
+    var sp = 900 * dt, k = this.keys, m = this.mouse, dx = 0, dy = 0;
     var edge = 14;
-    if (k.ArrowLeft || (m && m.inside && m.x < edge)) { c.x -= sp; moved = true; }
-    if (k.ArrowRight || (m && m.inside && m.x > this.canvas.width - edge)) { c.x += sp; moved = true; }
-    if (k.ArrowUp || (m && m.inside && m.y < edge)) { c.y -= sp; moved = true; }
-    if (k.ArrowDown || (m && m.inside && m.y > this.canvas.height - edge)) { c.y += sp; moved = true; }
-    if (moved) this.renderer.clampCam();
+    if (k.ArrowLeft || (m && m.inside && m.x < edge)) dx -= sp;
+    if (k.ArrowRight || (m && m.inside && m.x > this.canvas.width - edge)) dx += sp;
+    if (k.ArrowUp || (m && m.inside && m.y < edge)) dy -= sp;
+    if (k.ArrowDown || (m && m.inside && m.y > this.canvas.height - edge)) dy += sp;
+    if (dx || dy) this.renderer.panBy(dx, dy);
   };
 
   Game.prototype.readMessages = function () {
@@ -355,16 +366,15 @@ PX.UI = (function () {
         if (Math.abs(self.drag.x1 - self.drag.x0) + Math.abs(self.drag.y1 - self.drag.y0) > 6) self.drag.active = true;
       }
       if (self.pan) {
-        var c = self.renderer.cam;
-        c.x = self.pan.cx - (e.clientX - self.pan.x) / c.zoom; c.y = self.pan.cy - (e.clientY - self.pan.y) / c.zoom;
-        self.renderer.clampCam();
+        self.renderer.panBy(self.pan.x - e.clientX, self.pan.y - e.clientY);
+        self.pan.x = e.clientX; self.pan.y = e.clientY;
       }
     });
     cv.addEventListener('mouseleave', function () { if (self.mouse) self.mouse.inside = false; });
     cv.addEventListener('mousedown', function (e) {
       var r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
       var w = self.renderer.screenToWorld(sx, sy);
-      if (e.button === 1) { e.preventDefault(); var c = self.renderer.cam; self.pan = { x: e.clientX, y: e.clientY, cx: c.x, cy: c.y }; return; }
+      if (e.button === 1) { e.preventDefault(); self.pan = { x: e.clientX, y: e.clientY }; return; }
       if (e.button === 2) {
         if (self.placing) { self.placing = null; self.cardKey = ''; return; }
         if (self.attackArmed) { self.attackArmed = false; return; }
