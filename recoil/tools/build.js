@@ -4,20 +4,23 @@
 //   recoil/games/PlanX.sdd/units/*.lua        Einheiten- und Waffendefinitionen
 //   recoil/games/PlanX.sdd/objects3d/*.s3o     Platzhaltermodelle
 //   recoil/games/PlanX.sdd/unittextures/*.png  Texturatlanten je Volk
+//   recoil/games/PlanX.sdd/unitpics/*.png      Bauvorschaubilder (Software-Renderer)
 //   recoil/maps/PlanX-Landezone.sdd/           Karte aus dem Kartengenerator des Prototyps (mit --map)
-// Aufruf: node recoil/tools/build.js [--map] [--seed N]
+// Aufruf: node recoil/tools/build.js [--map] [--seed N] [--sheet datei.png]
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { toLua } = require('./lib/lua');
 const { BUILDERS, atlas } = require('./lib/models');
+const { renderModel, sheet } = require('./lib/render');
 const { encodePNG } = require('./lib/png');
 
 const ROOT = path.resolve(__dirname, '../..');
 const GAME = path.join(ROOT, 'recoil/games/PlanX.sdd');
 const args = process.argv.slice(2);
 const SEED = args.includes('--seed') ? +args[args.indexOf('--seed') + 1] : 7;
+const SHEET = args.includes('--sheet') ? path.resolve(args[args.indexOf('--sheet') + 1]) : null;
 
 // Prototyp laden (ohne Browser)
 const ctx = { console, Math, Map, Set, Float32Array, Uint8Array, Int32Array };
@@ -215,21 +218,35 @@ function writeUnits(defs) {
   return Object.keys(defs).length;
 }
 
+// Teamfarben wie in den Startskripten (für Vorschaubilder)
+const TEAM_RGB = { terraner: [82, 184, 255], heliopathen: [245, 163, 64] };
+const PIC_BG = { terraner: [[14, 22, 32], [40, 64, 88]], heliopathen: [[30, 18, 12], [88, 56, 34]] };
+
 function writeModels() {
-  const odir = path.join(GAME, 'objects3d'), tdir = path.join(GAME, 'unittextures');
-  fs.rmSync(odir, { recursive: true, force: true }); fs.rmSync(tdir, { recursive: true, force: true });
-  fs.mkdirSync(odir, { recursive: true }); fs.mkdirSync(tdir, { recursive: true });
+  const odir = path.join(GAME, 'objects3d'), tdir = path.join(GAME, 'unittextures'), pdir = path.join(GAME, 'unitpics');
+  for (const d of [odir, tdir, pdir]) { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); }
+  const tex = {};
   for (const faction of Object.keys(ROSTER)) {
     const a = atlas(faction, faction.length * 97);
+    tex[faction] = a;
     fs.writeFileSync(path.join(tdir, 'planx_' + faction + '_1.png'), encodePNG(a.w, a.h, a.t1));
     fs.writeFileSync(path.join(tdir, 'planx_' + faction + '_2.png'), encodePNG(a.w, a.h, a.t2));
   }
   let tris = 0;
+  const big = [];
   for (const [name, make] of Object.entries(BUILDERS)) {
     const faction = name.split('_')[0];
     const m = make();
     tris += m.stats().t;
     fs.writeFileSync(path.join(odir, name + '.s3o'), m.toS3O('planx_' + faction + '_1.png', 'planx_' + faction + '_2.png'));
+    const opt = { team: TEAM_RGB[faction], bgA: PIC_BG[faction][0], bgB: PIC_BG[faction][1] };
+    fs.writeFileSync(path.join(pdir, name + '.png'), encodePNG(128, 128, renderModel(m, tex[faction], Object.assign({ size: 128 }, opt))));
+    if (SHEET) big.push(renderModel(m, tex[faction], Object.assign({ size: 256, ss: 3 }, opt)));
+  }
+  if (SHEET) {
+    const sh = sheet(big, 256, 6);
+    fs.writeFileSync(SHEET, encodePNG(sh.w, sh.h, sh.data));
+    console.log('Kontaktbogen:', SHEET);
   }
   return { models: Object.keys(BUILDERS).length, tris };
 }

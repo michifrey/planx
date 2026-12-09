@@ -355,8 +355,12 @@ end
 
 -- ---------- Engine-Aufrufe ----------
 function gadget:Initialize()
+  -- Spieloption planx_autopilot: Liste von Teams (z. B. "0"), die die KI zusätzlich steuert,
+  -- etwa für Vorführungen mit einem menschlichen Spieler im Team
+  local auto = {}
+  for id in tostring((Spring.GetModOptions() or {}).planx_autopilot or ""):gmatch("%d+") do auto[tonumber(id)] = true end
   for _, t in ipairs(Spring.GetTeamList()) do
-    if Spring.GetTeamLuaAI(t) == AI_NAME then
+    if Spring.GetTeamLuaAI(t) == AI_NAME or auto[t] then
       teams[t] = { frame = 0, mixIdx = 0, reserved = {}, attacking = {}, waves = 0, waveSize = 8, defendUntil = -1 }
     end
   end

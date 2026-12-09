@@ -56,7 +56,7 @@ Sie sind zunächst eigenständige Weltakteure, keine bereits implementierten spi
 - Wirtschaft, Basisbau, 13 Bautypen, 6 Wunderprojekte, Diplomatie und Sprache
 - UI-Plan und klickbarer Entwurf mit acht Ansichten
 - Spielbarer RTS-Prototyp im Browser, in 3D mit Babylon.js: Geländehöhen mit Rampen, Basisbau, Wirtschaft, Forschung und Gefecht gegen eine Heliopathen-KI
-- Versuch auf der Recoil-Engine (`recoil/`): Terraner gegen Heliopathen mit eigenen Platzhaltermodellen, einer aus dem Prototyp erzeugten Karte und Lua-KI
+- Versuch auf der Recoil-Engine (`recoil/`): Terraner gegen Heliopathen mit eigenen Modellen, eigener Oberfläche, einer aus dem Prototyp erzeugten Karte und Lua-KI
 
 ## Prüfen und öffnen
 
