@@ -1,0 +1,33 @@
+-- Generiert von recoil/tools/build.js — nicht von Hand ändern.
+return lowerkeys({
+  heliopathen_generator = {
+    name = "Koronasammler",
+    description = "Erzeugt lokalen Energiefluss mit fraktionsspezifischem Betriebsmittel — Heliopathen",
+    objectName = "heliopathen_generator.s3o",
+    script = "planx_unit.lua",
+    buildPic = "heliopathen_generator.png",
+    health = 900,
+    metalCost = 150,
+    energyCost = 120,
+    buildTime = 1470,
+    footprintX = 8,
+    footprintZ = 8,
+    maxSlope = 14,
+    levelGround = true,
+    yardMap = "oooooooo oooooooo oooooooo oooooooo oooooooo oooooooo oooooooo oooooooo",
+    sightDistance = 304,
+    category = "BUILDING NOTVTOL",
+    idleAutoHeal = 0,
+    upright = true,
+    explodeAs = "planx_building_death",
+    selfDestructAs = "planx_building_death",
+    customParams = {
+      faction = "heliopathen",
+      armor = "struktur",
+      canon_id = "generator",
+    },
+    energyMake = 22,
+    energyStorage = 200,
+    activateWhenBuilt = true,
+  },
+})
