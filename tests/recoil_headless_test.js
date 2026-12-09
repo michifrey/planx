@@ -58,6 +58,9 @@ const luaErrors = log.split('\n').filter((l) => /Lua(Rules|AI|UI)?.*(error|Error
   && !/groundFX/.test(l));
 check(luaErrors.length === 0, `keine Lua-Fehler${luaErrors.length ? ':\n    ' + luaErrors.slice(0, 5).join('\n    ') : ''}`);
 check(/\[PlanX KI\] \d+ Erzfelder gefunden/.test(log), 'KI findet Erzfelder');
+check(/\[PlanX UI\] Oberfläche geladen \(\d+ Bausteine/.test(log), 'eigene Oberfläche (LuaUI) geladen');
+const uiErrors = log.split('\n').filter((l) => l.includes('[PlanX UI] Fehler') || l.includes('[PlanX UI] Widget nicht geladen'));
+check(uiErrors.length === 0, `keine Fehler in Oberflächen-Bausteinen${uiErrors.length ? ':\n    ' + uiErrors.slice(0, 5).join('\n    ') : ''}`);
 
 const stand = log.split('\n').filter((l) => l.includes('PLANX_TEST STAND'));
 check(stand.length > 0, `Zwischenstände protokolliert (${stand.length})`);
