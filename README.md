@@ -56,10 +56,11 @@ Sie sind zunächst eigenständige Weltakteure, keine bereits implementierten spi
 - Wirtschaft, Basisbau, 13 Bautypen, 6 Wunderprojekte, Diplomatie und Sprache
 - UI-Plan und klickbarer Entwurf mit acht Ansichten
 - Spielbarer RTS-Prototyp im Browser, in 3D mit Babylon.js: Geländehöhen mit Rampen, Basisbau, Wirtschaft, Forschung und Gefecht gegen eine Heliopathen-KI
+- Versuch auf der Recoil-Engine (`recoil/`): Terraner gegen Heliopathen mit eigenen Platzhaltermodellen, einer aus dem Prototyp erzeugten Karte und Lua-KI
 
 ## Prüfen und öffnen
 
-`python3 scripts/validate_world.py` prüft Daten, Beziehungen, Bild-Hashes und lokale Markdown-Verweise. `node tests/prototype_sim_test.js` lässt den Prototyp KI gegen KI laufen und prüft seine Invarianten. `prototyp/index.html`, `sternenkarte.html` und `ui-konzept.html` lassen sich nach einem Clone lokal im Browser öffnen. GitHub zeigt HTML-Dateien in der Repositoryansicht als Quelltext; es ist noch keine Website gehostet.
+`python3 scripts/validate_world.py` prüft Daten, Beziehungen, Bild-Hashes und lokale Markdown-Verweise. `node tests/prototype_sim_test.js` lässt den Prototyp KI gegen KI laufen und prüft seine Invarianten. `npm run recoil:test` lässt den Recoil-Versuch mit einer lokal gebauten Engine headless KI gegen KI spielen (siehe `recoil/README.md`). `prototyp/index.html`, `sternenkarte.html` und `ui-konzept.html` lassen sich nach einem Clone lokal im Browser öffnen. GitHub zeigt HTML-Dateien in der Repositoryansicht als Quelltext; es ist noch keine Website gehostet.
 
 ## Entwicklungsstand
 

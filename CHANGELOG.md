@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.5 — Versuch auf der Recoil-Engine
+
+Neuer Ordner `recoil/` mit einem kleinen eigenen Spiel für die Recoil-Engine. Recoil ist die Engine von Beyond All Reason. Inhalte von BAR werden keine übernommen. Terraner und Heliopathen haben je fünf Einheiten und vier Gebäude. Ihre Werte stammen aus den Prototypdaten. Die prozeduralen S3O-Platzhaltermodelle haben Teamfarben und bewegliche Teile, und ein gemeinsames Lua-Animationsskript steuert sie. Die Karte „PlanX-Landezone“ (SMF/SMT) wird aus dem Gelände des Prototyps erzeugt: drei Höhenstufen, steile Klippen, befahrbare Rampen, Erz als Metallkarte. Eine Lua-KI sucht Erzfelder, baut eine Wirtschaft auf und greift in Wellen an. `node recoil/tools/build.js --map` erzeugt alles ohne zusätzliche Abhängigkeiten. `tests/recoil_headless_test.js` lässt KI gegen KI mit `spring-headless` laufen. Dazu braucht der Test eine lokal gebaute Engine; ohne sie wird er übersprungen.
+
 ## 0.4 — 3D mit Babylon.js, Geländehöhen und Rampen
 
 Der Prototyp rendert jetzt in 3D mit Babylon.js (`prototyp/src/render3d.js`, mit esbuild zu `prototyp/js/render3d.js` gebündelt, öffnet weiterhin ohne Server). Isometrische Orthokamera, Echtzeitschatten, Bloom, Tonemapping, prozedurale 3D-Modelle je Fraktion als Thin Instances, Höhengelände mit Klippen und Rampen, Nebel als Lichtkarte. Die Simulation kennt drei Höhenstufen: Klippen sind nur über Rampen passierbar, Sicht reicht nicht auf höhere Stufen, erhöhte Bodeneinheiten schiessen weiter, Mündungsfeuer deckt kurz auf. Die 2D-Darstellung bleibt als Rückfall (`?renderer=2d`). Der Test prüft zusätzlich Rampenverbindung und Klippensprünge.
