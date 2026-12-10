@@ -36,11 +36,13 @@ Von Beyond All Reason werden **keine** Inhalte übernommen: keine Modelle, Textu
   - Energie: Kristalle × 10 + Bauteile × 4.
   - Schaden je Panzerklasse (leicht, Fahrzeug, Mech, Luft, Struktur).
 - **Eigene Modelle.**
-  - Prozedurale S3O-Modelle aus gefasten Quadern, glatten Zylindern, Kugeln und Ringen, mit beweglichen Teilen: Türme, Läufe, Beine, Kranarme, Baudüsen, Radar und Bohrer.
-  - Terraner kantig und industriell (Ketten mit Laufrollen, Kabinen, Kühltürme, Hallen), Heliopathen organisch-solar (Kuppeln, Rippen, leuchtende Adern, Kristalle).
-  - Je Volk ein Texturatlas mit 16 Materialien à 128 px: Paneele mit Fugen und Nieten, Kantenabrieb und Schmutz, gebürstetes Metall, Lüftungsgitter, Glas mit Reflexen, Beton, Warnstreifen, Ketten, Gewebe mit Adern, Chitinschuppen, Kristall. Teamfarbe, Glanz und Selbstleuchten stecken in den Alphakanälen und der zweiten Textur.
+  - Prozedurale S3O-Modelle aus gefasten Quadern, glatten Zylindern, Kugeln, Ringen und gebogenen Schläuchen, mit beweglichen Teilen: Türme, Läufe, Beine, Kranarme, Baudüsen, Radar und Bohrer. Teile lassen sich in gedrehten Rahmen bauen, so entstehen schräge Glieder, Tentakel und Klauen.
+  - Aussehen nach den Konzeptbildern in `artwork/`:
+    - Terraner in dunklem Geschützmetall mit gelben Kennzeichen und blauen Lichtleisten: Marines mit menschlichen Proportionen, Scout-Walker mit rückwärts geknickten Beinen und Lichtaugen, vierbeiniger Belagerungswalker mit schweren Beinen und Zwillingsgeschütz, Kettenpanzer mit Schürzen und Laufrollen.
+    - Heliopathen als Tentakelwesen in geschwärzten Bronze-Exoskeletten mit Goldkanten und Glut: Tintenfischkopf mit Stachelkamm und Gesichtstentakeln, Tentakelarme mit Panzerbändern und Klauen, Klauenfüsse. Der Khorr-Exoläufer läuft auf vier Panzerbeinen und trägt eine Sonnenkanone.
+  - Je Volk ein Texturatlas mit 16 Materialien à 128 px: Paneele mit Fugen, Nieten, Kennzeichen und Lichtpunkten, Kantenabrieb und Schmutz, gebürstetes Metall, Lüftungsgitter, Glas mit Reflexen, Beton, Warnstreifen, Ketten, Tentakelgewebe mit Saugnäpfen, Panzerschuppen mit Goldkanten, Kristall. Teamfarbe, Glanz und Selbstleuchten stecken in den Alphakanälen und der zweiten Textur.
   - Texturen werden mit gleicher Texeldichte aufgebracht; Gebäude passen genau in ihre Grundfläche, die Durchfahrt der Werkstätten bleibt frei.
-  - Etwa 29 500 Dreiecke für alle 17 Modelle.
+  - Etwa 42 000 Dreiecke für alle 17 Modelle.
   - Ein kleiner Software-Renderer (`tools/lib/render.js`) erzeugt daraus die Bauvorschaubilder (`unitpics/`). Mit `--sheet datei.png` schreibt der Generator zusätzlich einen Kontaktbogen aller Modelle.
 - **Eigene Oberfläche** (LuaUI, `games/PlanX.sdd/LuaUI/planx/`). Sie ersetzt Ressourcenleiste, Befehlsleiste, Tooltip, Konsole und Auswahlinfo der Engine. Das Farbthema richtet sich nach dem Volk (Terraner Stahlblau, Heliopathen Bernstein).
   - Obere Leiste: Legierung und Energie mit Lagerbalken, Ertrag und Verbrauch; Einheitenzahl, Spielzeit, Tempo.
@@ -60,7 +62,7 @@ Von Beyond All Reason werden **keine** Inhalte übernommen: keine Modelle, Textu
   - Mit der Spieloption `planx_selftest=<Minuten>` protokolliert das Spiel jede Minute eine Zeile `PLANX_TEST STAND …` und beendet sich am Ende von selbst.
   - `planx_speed` beschleunigt den Lauf.
   - `planx_autopilot=0` lässt die KI zusätzlich Team 0 steuern (Recoil startet nicht, wenn ein Spieler und eine KI im selben Team stehen).
-  - `planx_shots="Minute:x:z:Abstand:Neigung[:Auswahl]|…"` macht Bildschirmfotos; die Auswahl (`hq`, `bau`, `werk`, `armee`) zeigt die Oberfläche mit gewählten Einheiten.
+  - `planx_shots="Minute:x:z:Abstand:Neigung[:Auswahl]|…"` macht Bildschirmfotos; die Auswahl (`hq`, `bau`, `werk`, `armee`) zeigt die Oberfläche mit gewählten Einheiten. Mit `x` = `z` = 0 folgt die Kamera der dichtesten Gruppe der Auswahl.
 
 ## Engine besorgen
 

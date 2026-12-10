@@ -58,8 +58,10 @@ function css(c, a) { return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(
 
 // Paletten der Völker
 var PAL = {
-  terraner: { hull: [0.80, 0.82, 0.85], panel: [0.52, 0.56, 0.61], dark: [0.15, 0.17, 0.2], trim: [0.95, 0.76, 0.22], glow: [0.55, 0.88, 1.0], base: [0.36, 0.39, 0.43] },
-  heliopathen: { hull: [0.70, 0.53, 0.35], panel: [0.47, 0.35, 0.24], dark: [0.2, 0.14, 0.1], trim: [0.93, 0.82, 0.62], glow: [1.0, 0.72, 0.32], base: [0.38, 0.31, 0.24] }
+  // nach den Konzeptbildern: dunkles Geschützmetall mit gelben Kennzeichen und blauen Lichtern
+  terraner: { hull: [0.38, 0.4, 0.43], panel: [0.26, 0.28, 0.31], dark: [0.11, 0.12, 0.14], trim: [0.88, 0.66, 0.14], glow: [0.35, 0.75, 1.0], base: [0.3, 0.32, 0.35], metal: [0.55, 0.57, 0.6], flesh: [0.3, 0.32, 0.36] },
+  // geschwärzte Bronze mit Goldkanten, Glut und mauvefarbenem Tentakelgewebe
+  heliopathen: { hull: [0.38, 0.26, 0.16], panel: [0.22, 0.16, 0.12], dark: [0.12, 0.08, 0.06], trim: [0.82, 0.62, 0.3], glow: [1.0, 0.6, 0.18], base: [0.3, 0.24, 0.18], metal: [0.76, 0.58, 0.31], flesh: [0.56, 0.39, 0.44] }
 };
 var BUILD_H = { basiskern: 2.5, generator: 1.6, aufbereitung: 1.3, bergwerk: 2.1, depot: 1.0, huette: 2.7, werkstatt: 1.5, labor: 2.0 };
 
@@ -581,151 +583,266 @@ Renderer.prototype.viewRange = function () {
 // ---------- Einheiten ----------
 Renderer.prototype.drawUnit = function (u, team, t) {
   var d = u.def, helio = d.faction === 'heliopathen', P = PAL[d.faction] || PAL.terraner, self = this;
-  var flash = u.hitFlash > 0, body = flash ? [1, 1, 1] : team, light = tint(team, 1.4), dark = P.dark;
+  var flash = u.hitFlash > 0, hull = flash ? [1, 1, 1] : P.hull, panel = flash ? [1, 1, 1] : P.panel, dark = P.dark;
   var moving = u.order && (u.order.type === 'move' || u.order.type === 'amove' || u.order.type === 'build') && !u.working;
+  var step = moving ? Math.sin(t * 8 + u.id) : 0;
   var y = this.groundY(u.x, u.y);
   if (d.air) y += AIR_Y + Math.sin(t * 2.5 + u.id) * 0.08;
   this.frame(u.x, u.y, y, u.facing);
+  // Tentakel als Kette kurzer Balken entlang einer quadratischen Kurve (Heliopathen)
+  function tentacle(a, b, c, w0, w1, n) {
+    n = n || 4;
+    var prev = a;
+    for (var i = 1; i <= n; i++) {
+      var s = i / n, r = 1 - s;
+      var p = [r * r * a[0] + 2 * r * s * b[0] + s * s * c[0], r * r * a[1] + 2 * r * s * b[1] + s * s * c[1], r * r * a[2] + 2 * r * s * b[2] + s * s * c[2]];
+      self.beam('lit', i % 2 ? P.flesh : panel, 1, prev, p, w0 + (w1 - w0) * s);
+      prev = p;
+    }
+  }
+  // Rückwärts geknicktes Bein: Hüfte → Knie (vorn) → Fuss
+  function legDigi(hip, k, sw, col, w) {
+    var knee = [hip[0] + 0.1 * k + sw, hip[1] * 0.5, hip[2]], foot = [hip[0] - 0.02 * k + sw * 1.6, 0.02, hip[2]];
+    self.beam('lit', col, 1, hip, knee, w);
+    self.beam('lit', dark, 1, knee, foot, w * 0.8);
+    self.part('box', dark, foot[0] + 0.02 * k, 0.015, foot[2], 0.12 * k, 0.03, w * 1.3);
+  }
   switch (d.category) {
     case 'Infanterie': {
       var spots = [[0.14, 0], [-0.1, -0.17], [-0.1, 0.17]];
       spots.forEach(function (s, i) {
-        var bob = moving ? Math.abs(Math.sin(t * 9 + i * 2 + u.id)) * 0.04 : 0;
+        var sw = moving ? Math.sin(t * 9 + i * 2 + u.id) * 0.035 : 0, bob = Math.abs(sw) * 0.4;
+        var x = s[0], z = s[1];
         if (helio) {
-          // Chitin-Krieger: gebeugter Körper, drei Beine, leuchtende Augen
-          for (var k = 0; k < 3; k++) {
-            var la = Math.PI + (k - 1) * 0.8;
-            self.part('box', dark, s[0] + Math.cos(la) * 0.07, 0.06, s[1] + Math.sin(la) * 0.07, 0.03, 0.14, 0.03, -la, 0, 0.5);
-          }
-          self.part('ico', P.hull, s[0], 0.2 + bob, s[1], 0.17, 0.2, 0.15);
-          self.part('cone6', body, s[0] + 0.03, 0.31 + bob, s[1], 0.1, 0.12, 0.1, 0, 0, -0.5);
-          self.glowPart('sphere', P.glow, s[0] + 0.08, 0.27 + bob, s[1], 0.04, 0.04, 0.04);
+          // Tentakel-Exokrieger: gepanzerte Klauenbeine, Brustpanzer mit Glutspalt, Tintenfischkopf mit Kamm
+          [-0.035, 0.035].forEach(function (o, j) {
+            var w = j ? sw : -sw;
+            self.beam('lit', hull, 1, [x, 0.17 + bob, z + o], [x + 0.045 + w, 0.09, z + o * 1.2], 0.035);
+            self.beam('lit', dark, 1, [x + 0.045 + w, 0.09, z + o * 1.2], [x - 0.005 + w * 1.6, 0.01, z + o * 1.2], 0.028);
+            self.part('cone4', P.trim, x + 0.03 + w * 1.6, 0.01, z + o * 1.2, 0.035, 0.05, 0.03, 0, 0, -Math.PI / 2);
+          });
+          self.part('box', panel, x, 0.19 + bob, z, 0.06, 0.05, 0.08);
+          self.part('frust4', hull, x, 0.245 + bob, z, 0.085, 0.075, 0.11, Math.PI / 4, Math.PI, 0);
+          self.glowPart('box', P.glow, x + 0.043, 0.245 + bob, z, 0.01, 0.05, 0.014);
+          self.part('box', P.trim, x, 0.285 + bob, z, 0.06, 0.012, 0.11);
+          self.part('sphere', P.flesh, x - 0.01, 0.33 + bob, z, 0.06, 0.09, 0.06, 0, 0, 0.35);
+          self.glowPart('sphere', P.glow, x + 0.026, 0.32 + bob, z - 0.015, 0.012, 0.012, 0.012);
+          self.glowPart('sphere', P.glow, x + 0.026, 0.32 + bob, z + 0.015, 0.012, 0.012, 0.012);
+          for (var c = -2; c <= 2; c++) self.part('cone4', P.trim, x - 0.04, 0.39 + bob, z + c * 0.014, 0.012, 0.07, 0.012, 0, 0, 0.9 + Math.abs(c) * 0.1);
+          [-0.02, 0, 0.02].forEach(function (o) { self.beam('lit', P.flesh, 1, [x + 0.03, 0.3 + bob, z + o], [x + 0.04, 0.25 + bob, z + o * 1.4], 0.01); });
+          // Tentakelarme mit Klauen
+          [-1, 1].forEach(function (sd) {
+            tentacle([x, 0.27 + bob, z + sd * 0.06], [x + 0.02, 0.24 + bob, z + sd * 0.11], [x + 0.08, 0.2 + bob, z + sd * 0.08], 0.024, 0.016, 3);
+            self.part('cone4', P.trim, x + 0.1, 0.2 + bob, z + sd * 0.08, 0.02, 0.05, 0.02, 0, 0, -1.3);
+          });
           if (d.id === 'heliopathen-sonnenspeer') {
-            self.part('box', P.trim, s[0] + 0.1, 0.32 + bob, s[1] + 0.04, 0.34, 0.025, 0.025, 0, 0, 0.35);
-            self.glowPart('sphere', [1, 0.86, 0.45], s[0] + 0.25, 0.39 + bob, s[1] + 0.04, 0.07, 0.07, 0.07);
-          }
+            self.beam('lit', P.trim, 1, [x - 0.06, 0.16 + bob, z + 0.08], [x + 0.28, 0.25 + bob, z + 0.08], 0.014);
+            self.glowPart('cone4', [1, 0.82, 0.4], x + 0.3, 0.255 + bob, z + 0.08, 0.035, 0.08, 0.035, 0, 0, -1.3);
+          } else self.glowPart('sphere', P.glow, x + 0.11, 0.2 + bob, z + 0.08, 0.03, 0.03, 0.03);
         } else {
-          self.part('box', dark, s[0], 0.07, s[1], 0.07, 0.14, 0.09);
-          self.part('box', body, s[0], 0.2 + bob, s[1], 0.09, 0.13, 0.12);
-          self.part('box', P.hull, s[0] - 0.05, 0.21 + bob, s[1], 0.05, 0.1, 0.1);      // Tornister
-          self.part('sphere', P.hull, s[0], 0.31 + bob, s[1], 0.08, 0.08, 0.08);
-          self.glowPart('box', P.glow, s[0] + 0.035, 0.315 + bob, s[1], 0.02, 0.025, 0.06);
-          self.part('box', dark, s[0] + 0.09, 0.22 + bob, s[1] + 0.05, 0.18, 0.03, 0.03);
+          // Konvent-Marine: Panzerung in Geschützmetall, blaues Visier, Gewehr im Anschlag
+          [-0.025, 0.025].forEach(function (o, j) {
+            var w = j ? sw : -sw;
+            self.beam('lit', panel, 1, [x, 0.14, z + o], [x + w + 0.01, 0.075, z + o], 0.028);
+            self.beam('lit', dark, 1, [x + w + 0.01, 0.075, z + o], [x + w * 1.4, 0.012, z + o], 0.025);
+            self.part('box', dark, x + w * 1.4 + 0.01, 0.01, z + o, 0.045, 0.02, 0.028);
+          });
+          self.part('box', dark, x, 0.15 + bob, z, 0.045, 0.03, 0.065);
+          self.part('frust4', hull, x, 0.2 + bob, z, 0.08, 0.075, 0.09, Math.PI / 4, Math.PI, 0);
+          self.part('box', team, x + 0.032, 0.205 + bob, z, 0.01, 0.025, 0.045);
+          self.part('box', panel, x - 0.038, 0.2 + bob, z, 0.03, 0.065, 0.06);
+          [-0.05, 0.05].forEach(function (o) { self.part('box', hull, x, 0.232 + bob, z + o, 0.05, 0.022, 0.03); });
+          self.part('sphere', panel, x + 0.003, 0.262 + bob, z, 0.042, 0.046, 0.04);
+          self.glowPart('box', P.glow, x + 0.022, 0.264 + bob, z, 0.006, 0.01, 0.028);
+          self.beam('lit', panel, 1, [x, 0.225 + bob, z + 0.05], [x + 0.04, 0.19 + bob, z + 0.04], 0.018);
+          self.beam('lit', panel, 1, [x, 0.225 + bob, z - 0.05], [x + 0.06, 0.2 + bob, z + 0.0], 0.018);
+          self.part('box', dark, x + 0.07, 0.2 + bob, z + 0.025, 0.15, 0.022, 0.016);
+          self.part('cyl6', P.trim, x - 0.045, 0.27 + bob, z - 0.02, 0.004, 0.08, 0.004);
         }
       });
       break;
     }
     case 'Unterstützung': {
       if (helio) {
-        var spin = t * (u.working ? 3 : 0.6);
-        for (var k2 = 0; k2 < 4; k2++) {
-          var a2 = k2 * Math.PI / 2 + spin;
-          self.part('box', dark, Math.cos(a2) * 0.17, 0.08, Math.sin(a2) * 0.17, 0.2, 0.03, 0.04, -a2, 0, -0.5);
+        // Gezeitenwart: sechs gepanzerte Tentakel, Bronzeschale, Kopf mit Kamm
+        for (var k2 = 0; k2 < 6; k2++) {
+          var a2 = k2 * Math.PI / 3 + 0.4 + (u.working ? Math.sin(t * 4 + k2) * 0.1 : 0), ca = Math.cos(a2), sa = Math.sin(a2);
+          tentacle([ca * 0.08, 0.2, sa * 0.08], [ca * 0.22, 0.2, sa * 0.22], [ca * 0.3, 0.01, sa * 0.3], 0.05, 0.02, 4);
         }
-        this.part('sphere', P.hull, 0, 0.17, 0, 0.36, 0.24, 0.36);
-        this.part('sphere', body, 0, 0.27, 0, 0.22, 0.16, 0.22);
-        this.glowPart('sphere', P.glow, 0.1, 0.27, 0, 0.07, 0.07, 0.07);
+        this.part('sphere', P.flesh, 0, 0.24, 0, 0.32, 0.22, 0.32);
+        this.part('sphere', hull, -0.02, 0.3, 0, 0.33, 0.2, 0.33);
+        this.part('cyl20', P.trim, -0.02, 0.29, 0, 0.34, 0.015, 0.34);
+        for (var k3 = 0; k3 < 6; k3++) { var a3 = k3 * Math.PI / 3; this.part('box', panel, Math.cos(a3) * 0.1 - 0.02, 0.37, Math.sin(a3) * 0.1, 0.1, 0.03, 0.08, -a3); }
+        this.part('box', team, -0.14, 0.38, 0, 0.04, 0.02, 0.08);
+        this.part('sphere', P.flesh, 0.1, 0.42, 0, 0.12, 0.16, 0.12, 0, 0, 0.4);
+        this.glowPart('sphere', P.glow, 0.15, 0.41, -0.025, 0.02, 0.02, 0.02);
+        this.glowPart('sphere', P.glow, 0.15, 0.41, 0.025, 0.02, 0.02, 0.02);
+        for (var c2 = -3; c2 <= 3; c2++) this.part('cone4', P.trim, 0.03, 0.5, c2 * 0.022, 0.016, 0.12, 0.016, 0, 0, 0.9 + Math.abs(c2) * 0.08);
+        this.glowPart('sphere', [1, 0.8, 0.45], 0.24, 0.28, 0.08, 0.05, 0.05, 0.05);
       } else {
-        this.part('box', dark, 0, 0.06, -0.15, 0.48, 0.12, 0.09);
-        this.part('box', dark, 0, 0.06, 0.15, 0.48, 0.12, 0.09);
-        this.part('box', P.hull, 0, 0.17, 0, 0.44, 0.12, 0.26);
-        this.part('box', body, 0.02, 0.17, 0, 0.46, 0.04, 0.27);
-        this.part('box', P.trim, -0.08, 0.28, 0, 0.18, 0.12, 0.2);
-        this.glowPart('box', P.glow, -0.0, 0.3, 0, 0.02, 0.06, 0.16);
+        // Landungspioniere: Kettenfahrzeug mit Kran, dunkle Panzerung, gelbe Markierung
+        [-0.15, 0.15].forEach(function (o) {
+          self.part('box', dark, 0, 0.06, o, 0.48, 0.12, 0.09);
+          for (var w = 0; w < 4; w++) self.part('cyl8', P.metal, -0.18 + w * 0.12, 0.045, o + (o > 0 ? 0.046 : -0.046), 0.07, 0.01, 0.07, 0, Math.PI / 2, 0);
+          self.part('box', hull, 0, 0.11, o + (o > 0 ? 0.01 : -0.01), 0.44, 0.04, 0.09);
+        });
+        this.part('box', panel, 0, 0.17, 0, 0.44, 0.1, 0.24);
+        this.part('box', hull, 0.15, 0.25, 0, 0.14, 0.1, 0.2);
+        this.glowPart('box', P.glow, 0.222, 0.26, 0, 0.004, 0.025, 0.14);
+        this.part('box', team, -0.02, 0.225, 0.121, 0.16, 0.02, 0.004);
+        this.part('box', P.trim, -0.13, 0.25, -0.05, 0.08, 0.06, 0.08);
+        this.part('box', dark, -0.13, 0.24, 0.06, 0.08, 0.05, 0.07);
         var armUp = u.working ? 0.3 + Math.sin(t * 10) * 0.25 : 0.6;
-        this.beam('lit', P.trim, 1, [-0.05, 0.33, 0.08], [0.3, 0.33 + Math.sin(armUp) * 0.15, 0.08], 0.04);
+        this.part('cyl8', dark, -0.03, 0.24, 0, 0.08, 0.04, 0.08);
+        this.beam('lit', P.trim, 1, [-0.03, 0.28, 0], [0.3, 0.28 + Math.sin(armUp) * 0.15, 0], 0.035);
       }
-      if (u.working && Math.sin(t * 23 + u.id) > 0.1) this.glowPart('sphere', [1, 0.95, 0.7], 0.36, 0.2, 0.08, 0.09, 0.09, 0.09);
+      if (u.working && Math.sin(t * 23 + u.id) > 0.1) this.glowPart('sphere', helio ? [1, 0.8, 0.45] : [0.7, 0.9, 1], helio ? 0.3 : 0.32, helio ? 0.26 : 0.36, helio ? 0.08 : 0, 0.08, 0.08, 0.08);
       break;
     }
     case 'Fahrzeug': {
       var cmd = d.id === 'terraner-kommandofahrzeug', aa = d.id === 'terraner-flugabwehr';
       if (cmd) {
         for (var w = 0; w < 6; w++) this.part('cyl12', dark, (w % 3 - 1) * 0.24, 0.08, w < 3 ? -0.21 : 0.21, 0.16, 0.06, 0.16, 0, Math.PI / 2, 0);
-        this.part('box', P.hull, 0, 0.2, 0, 0.74, 0.16, 0.38);
-        this.part('box', body, 0, 0.29, 0, 0.5, 0.04, 0.39);
-        this.part('box', P.panel, -0.1, 0.34, 0, 0.32, 0.12, 0.3);
-        this.glowPart('box', P.glow, 0.065, 0.36, 0, 0.02, 0.06, 0.26);
-        this.part('box', P.hull, -0.12, 0.6, 0, 0.025, 0.42, 0.025);
+        this.part('box', panel, 0, 0.19, 0, 0.74, 0.14, 0.38);
+        this.part('frust4', hull, 0.0, 0.3, 0, 0.62, 0.1, 0.44, Math.PI / 4, 0, 0);
+        this.part('box', team, -0.2, 0.355, 0, 0.18, 0.012, 0.2);
+        this.part('box', hull, 0.12, 0.36, 0, 0.22, 0.1, 0.24);
+        this.glowPart('box', P.glow, 0.231, 0.37, 0, 0.004, 0.03, 0.18);
+        this.part('box', panel, -0.12, 0.6, 0, 0.025, 0.42, 0.025);
         this.part('cyl12', P.trim, -0.12, 0.8, 0, 0.3, 0.03, 0.3, t * 1.5, 0, 0.5);
-        this.glowPart('sphere', [0.6, 0.9, 1], -0.12, 0.86, 0, 0.07 + 0.03 * Math.sin(t * 6), 0.07, 0.07);
+        this.glowPart('sphere', [0.5, 0.8, 1], -0.12, 0.86, 0, 0.07 + 0.03 * Math.sin(t * 6), 0.07, 0.07);
       } else {
-        this.part('box', dark, 0, 0.08, -0.22, 0.76, 0.16, 0.13);
-        this.part('box', dark, 0, 0.08, 0.22, 0.76, 0.16, 0.13);
-        this.part('box', P.hull, 0, 0.2, 0, 0.7, 0.14, 0.34);
-        this.part('box', P.hull, 0.28, 0.17, 0, 0.18, 0.08, 0.32, 0, 0, -0.5);
-        this.part('box', body, -0.05, 0.28, 0, 0.36, 0.035, 0.35);
-        this.part('cyl6', P.panel, -0.04, 0.33, 0, 0.32, 0.12, 0.32);
-        this.part('box', body, -0.04, 0.4, 0, 0.18, 0.03, 0.18);
+        // Kettenpanzer im Stil der Konzeptbilder: Laufrollen unten, gepanzerte Schürzen, kantiger Turm
+        [-0.22, 0.22].forEach(function (o) {
+          self.part('box', dark, 0, 0.07, o, 0.76, 0.14, 0.13);
+          for (var w2 = 0; w2 < 6; w2++) self.part('cyl8', P.metal, -0.3 + w2 * 0.12, 0.05, o + (o > 0 ? 0.066 : -0.066), 0.085, 0.012, 0.085, 0, Math.PI / 2, 0);
+          self.part('box', hull, 0.01, 0.14, o + (o > 0 ? 0.012 : -0.012), 0.72, 0.07, 0.14);
+          self.part('box', P.trim, -0.22, 0.14, o + (o > 0 ? 0.083 : -0.083), 0.06, 0.03, 0.004);
+        });
+        this.part('box', panel, 0, 0.21, 0, 0.66, 0.12, 0.32);
+        this.part('box', hull, 0.3, 0.19, 0, 0.14, 0.08, 0.3, 0, 0, -0.55);
+        this.glowPart('box', P.glow, 0.365, 0.2, 0, 0.004, 0.02, 0.18);
+        this.part('cyl8', dark, -0.04, 0.28, 0, 0.3, 0.03, 0.3);
+        this.part('frust4', hull, -0.05, 0.33, 0, 0.4, 0.09, 0.34, Math.PI / 4, 0, 0);
+        this.part('box', team, -0.14, 0.38, 0, 0.12, 0.008, 0.14);
+        this.glowPart('box', P.glow, 0.09, 0.34, -0.07, 0.004, 0.02, 0.04);
+        this.glowPart('box', P.glow, 0.09, 0.34, 0.07, 0.004, 0.02, 0.04);
+        this.part('cyl6', P.trim, -0.2, 0.47, 0.1, 0.006, 0.2, 0.006);
         if (aa) {
-          [-0.06, 0.06].forEach(function (o) { self.part('box', P.hull, 0.08, 0.5, o, 0.34, 0.035, 0.035, 0, 0, 0.9); });
+          [-0.06, 0.06].forEach(function (o) { self.part('box', panel, 0.08, 0.5, o, 0.34, 0.035, 0.035, 0, 0, 0.9); });
           this.glowPart('box', [1, 0.5, 0.4], -0.12, 0.4, 0, 0.04, 0.04, 0.2);
         } else {
-          [-0.045, 0.045].forEach(function (o) { self.part('box', P.hull, 0.33, 0.35, o, 0.46, 0.04, 0.04); });
-        }
-      }
-      break;
-    }
-    case 'Mech': {
-      var k = d.radius / 0.62, step = moving ? Math.sin(t * 7 + u.id) : 0;
-      if (helio) {
-        // Exoläufer: vier Spinnenbeine, Panzerkugel, Glutauge
-        for (var l = 0; l < 4; l++) {
-          var la2 = (l - 1.5) * 0.9 + (l < 2 ? 0 : Math.PI) - (l < 2 ? 0 : 0), sw = (l % 2 ? 1 : -1) * step * 0.2;
-          var lx = Math.cos(la2 + sw) * 0.42 * k, lz = Math.sin(la2 + sw) * 0.42 * k;
-          this.beam('lit', dark, 1, [0, 0.42 * k, 0], [lx * 0.7, 0.55 * k, lz * 0.7], 0.06 * k);
-          this.beam('lit', dark, 1, [lx * 0.7, 0.55 * k, lz * 0.7], [lx, 0, lz], 0.05 * k);
-        }
-        this.part('ico', P.hull, 0, 0.5 * k, 0, 0.55 * k, 0.4 * k, 0.5 * k);
-        this.part('ico', body, -0.05 * k, 0.66 * k, 0, 0.36 * k, 0.2 * k, 0.32 * k);
-        this.glowPart('sphere', P.glow, 0.24 * k, 0.52 * k, 0, 0.14 * k, 0.14 * k, 0.14 * k);
-        [-0.2, 0.2].forEach(function (o) { self.part('cone6', P.trim, 0.25 * k, 0.45 * k, o * k, 0.08 * k, 0.32 * k, 0.08 * k, 0, 0, -1.4); });
-      } else {
-        var lift1 = Math.max(0, step) * 0.06, lift2 = Math.max(0, -step) * 0.06;
-        this.part('box', dark, step * 0.08 * k, 0.17 * k + lift1, -0.16 * k, 0.14 * k, 0.34 * k, 0.11 * k);
-        this.part('box', dark, -step * 0.08 * k, 0.17 * k + lift2, 0.16 * k, 0.14 * k, 0.34 * k, 0.11 * k);
-        this.part('box', P.panel, step * 0.08 * k, 0.03, -0.16 * k, 0.24 * k, 0.06, 0.15 * k);
-        this.part('box', P.panel, -step * 0.08 * k, 0.03, 0.16 * k, 0.24 * k, 0.06, 0.15 * k);
-        this.part('box', P.hull, 0, 0.5 * k, 0, 0.4 * k, 0.32 * k, 0.46 * k);
-        this.part('box', body, 0.02 * k, 0.6 * k, 0, 0.3 * k, 0.08 * k, 0.48 * k);
-        this.part('box', P.panel, 0.12 * k, 0.7 * k, 0, 0.16 * k, 0.14 * k, 0.22 * k);
-        this.glowPart('box', P.glow, 0.205 * k, 0.72 * k, 0, 0.02, 0.05 * k, 0.16 * k);
-        if (d.id === 'terraner-siege') {
-          this.part('box', dark, -0.1, 0.86, 0, 0.36, 0.2, 0.3);
-          this.part('cyl8', P.hull, 0.35, 0.92, 0, 0.12, 0.85, 0.12, 0, 0, -Math.PI / 2 + 0.25);
-          this.part('cyl8', dark, 0.74, 1.02, 0, 0.16, 0.12, 0.16, 0, 0, -Math.PI / 2 + 0.25);
-        } else {
-          [-0.3, 0.3].forEach(function (o) {
-            self.part('box', P.panel, 0.05 * k, 0.5 * k, o * k, 0.2 * k, 0.16 * k, 0.12 * k);
-            self.part('box', dark, 0.25 * k, 0.48 * k, o * k, 0.34 * k, 0.05 * k, 0.05 * k);
+          [-0.045, 0.045].forEach(function (o) {
+            self.part('box', dark, 0.4, 0.33, o, 0.5, 0.03, 0.03);
+            self.part('box', dark, 0.64, 0.33, o, 0.06, 0.045, 0.045);
           });
         }
       }
       break;
     }
+    case 'Mech': {
+      var k = d.radius / 0.62;
+      if (helio) {
+        // Khorr-Exoläufer: vier gepanzerte Klauenbeine, segmentierter Bronzerumpf, Tentakelarme, Kopf mit Kamm
+        [[0.2, -0.18], [0.2, 0.18], [-0.22, -0.18], [-0.22, 0.18]].forEach(function (q, i) {
+          var sw = (i % 2 ? 1 : -1) * step * 0.06 * (i < 2 ? 1 : -1);
+          var hip = [q[0] * k, 0.42 * k, q[1] * k], knee = [q[0] * 1.6 * k + sw, 0.58 * k, q[1] * 2.3 * k], foot = [q[0] * 1.9 * k + sw * 1.5, 0.02, q[1] * 2.9 * k];
+          self.beam('lit', P.flesh, 1, hip, knee, 0.08 * k);
+          self.beam('lit', hull, 1, [hip[0], hip[1] + 0.035, hip[2]], [knee[0], knee[1] + 0.035, knee[2]], 0.065 * k);
+          self.beam('lit', panel, 1, knee, foot, 0.06 * k);
+          self.part('box', P.trim, knee[0], knee[1], knee[2], 0.07 * k, 0.07 * k, 0.07 * k);
+          self.part('cone4', P.trim, knee[0], knee[1] + 0.09 * k, knee[2], 0.03 * k, 0.12 * k, 0.03 * k);
+          self.part('cone4', P.trim, foot[0] + 0.05 * k, 0.02, foot[2], 0.04 * k, 0.1 * k, 0.03 * k, 0, 0, -Math.PI / 2);
+        });
+        this.part('sphere', P.flesh, 0, 0.44 * k, 0, 0.62 * k, 0.22 * k, 0.42 * k);
+        this.part('sphere', hull, -0.03 * k, 0.56 * k, 0, 0.66 * k, 0.3 * k, 0.5 * k);
+        for (var sgi = 0; sgi < 4; sgi++) this.part('box', sgi % 2 ? P.trim : panel, (-0.24 + sgi * 0.15) * k, 0.7 * k - Math.abs(sgi - 1.5) * 0.02 * k, 0, 0.035 * k, 0.03 * k, 0.4 * k * (1 - Math.abs(sgi - 1.5) * 0.18));
+        this.glowPart('box', P.glow, -0.02 * k, 0.52 * k, -0.25 * k, 0.46 * k, 0.02, 0.01);
+        this.glowPart('box', P.glow, -0.02 * k, 0.52 * k, 0.25 * k, 0.46 * k, 0.02, 0.01);
+        this.part('box', team, -0.3 * k, 0.73 * k, 0, 0.08 * k, 0.015, 0.14 * k);
+        [-1, 1].forEach(function (sd) {
+          var sw3 = step * 0.04 * sd;
+          tentacle([0.3 * k, 0.55 * k, sd * 0.12 * k], [0.5 * k, 0.6 * k, sd * 0.25 * k], [0.55 * k + sw3, 0.15 * k, sd * 0.16 * k], 0.07 * k, 0.04 * k, 4);
+          self.part('cone4', P.trim, 0.6 * k + sw3, 0.1 * k, sd * 0.16 * k, 0.04 * k, 0.12 * k, 0.04 * k, 0, 0, -2.2);
+        });
+        this.part('sphere', P.flesh, 0.42 * k, 0.72 * k, 0, 0.17 * k, 0.24 * k, 0.17 * k, 0, 0, 0.5);
+        this.glowPart('sphere', P.glow, 0.5 * k, 0.72 * k, -0.04 * k, 0.025 * k, 0.025 * k, 0.025 * k);
+        this.glowPart('sphere', P.glow, 0.5 * k, 0.72 * k, 0.04 * k, 0.025 * k, 0.025 * k, 0.025 * k);
+        for (var c3 = -3; c3 <= 3; c3++) this.part('cone4', P.trim, 0.33 * k, 0.86 * k, c3 * 0.03 * k, 0.02 * k, 0.16 * k, 0.02 * k, 0, 0, 0.9 + Math.abs(c3) * 0.08);
+        this.part('sphere', hull, -0.08 * k, 0.78 * k, 0, 0.2 * k, 0.14 * k, 0.2 * k);
+        this.part('cyl8', hull, 0.1 * k, 0.8 * k, 0, 0.09 * k, 0.32 * k, 0.09 * k, 0, 0, -Math.PI / 2);
+        this.glowPart('cyl8', P.glow, 0.27 * k, 0.8 * k, 0, 0.11 * k, 0.04 * k, 0.11 * k, 0, 0, -Math.PI / 2);
+      } else if (d.id === 'terraner-siege') {
+        // Belagerungswalker: vier schwere Beine, flacher Rumpf, Zwillingsgeschütz
+        [[0.2, -0.2], [0.2, 0.2], [-0.2, -0.2], [-0.2, 0.2]].forEach(function (q, i) {
+          var sw = (i % 2 ? 1 : -1) * step * 0.05 * (i < 2 ? 1 : -1);
+          var hip = [q[0] * k, 0.46 * k, q[1] * k], knee = [q[0] * 1.35 * k + sw, 0.38 * k, q[1] * 1.8 * k], foot = [q[0] * 1.45 * k + sw * 1.4, 0.03, q[1] * 1.95 * k];
+          self.part('box', hull, hip[0], hip[1], hip[2], 0.16 * k, 0.16 * k, 0.16 * k);
+          self.beam('lit', hull, 1, hip, knee, 0.13 * k);
+          self.part('box', panel, knee[0], knee[1], knee[2], 0.15 * k, 0.15 * k, 0.15 * k);
+          self.glowPart('box', P.glow, knee[0] + 0.076 * k, knee[1], knee[2], 0.004, 0.03, 0.06 * k);
+          self.beam('lit', panel, 1, knee, foot, 0.12 * k);
+          self.part('box', dark, foot[0], 0.03, foot[2], 0.18 * k, 0.06, 0.18 * k);
+        });
+        this.part('box', panel, 0, 0.5 * k, 0, 0.6 * k, 0.18 * k, 0.5 * k);
+        this.glowPart('box', P.glow, 0.301 * k, 0.5 * k, 0, 0.004, 0.03, 0.26 * k);
+        this.part('cyl8', dark, -0.02, 0.62 * k, 0, 0.36 * k, 0.05, 0.36 * k);
+        this.part('frust4', hull, -0.04 * k, 0.7 * k, 0, 0.46 * k, 0.16 * k, 0.42 * k, Math.PI / 4, 0, 0);
+        this.part('box', team, -0.18 * k, 0.785 * k, 0, 0.14 * k, 0.01, 0.16 * k);
+        this.glowPart('box', P.glow, 0.17 * k, 0.72 * k, 0, 0.004, 0.03, 0.18 * k);
+        [-0.07, 0.07].forEach(function (o) {
+          self.part('cyl8', dark, 0.42 * k, 0.72 * k, o * k, 0.06 * k, 0.5 * k, 0.06 * k, 0, 0, -Math.PI / 2);
+          self.part('cyl8', P.metal, 0.68 * k, 0.72 * k, o * k, 0.08 * k, 0.08 * k, 0.08 * k, 0, 0, -Math.PI / 2);
+        });
+        this.part('cyl6', P.trim, -0.2 * k, 0.9 * k, 0.12 * k, 0.008, 0.25 * k, 0.008);
+      } else {
+        // Scout und Assault: zweibeinig mit rückwärts geknickten Beinen, kantiger Kopfrumpf, Lichtaugen
+        var assault = d.id !== 'terraner-scout', kb = assault ? 1.15 : 0.9;
+        legDigi([0, 0.5 * k * kb, -0.13 * k * kb], k * kb, step * 0.06, hull, 0.08 * k * kb);
+        legDigi([0, 0.5 * k * kb, 0.13 * k * kb], k * kb, -step * 0.06, hull, 0.08 * k * kb);
+        var by = 0.62 * k * kb;
+        this.part('box', dark, 0, by - 0.1 * k, 0, 0.18 * k, 0.08 * k, 0.3 * k * kb);
+        this.part('frust4', hull, 0, by, 0, 0.38 * k * kb, 0.22 * k * kb, 0.36 * k * kb, Math.PI / 4, 0, 0);
+        this.part('box', panel, 0.1 * k, by, 0, 0.2 * k * kb, 0.16 * k * kb, 0.3 * k * kb);
+        this.glowPart('box', P.glow, 0.21 * k * kb, by + 0.02, -0.05 * k, 0.004, 0.03 * k, 0.05 * k);
+        this.glowPart('box', P.glow, 0.21 * k * kb, by + 0.02, 0.05 * k, 0.004, 0.03 * k, 0.05 * k);
+        this.part('box', team, -0.08 * k, by + 0.112 * k * kb, 0, 0.12 * k, 0.008, 0.14 * k);
+        this.part('cyl6', P.trim, -0.1 * k, by + 0.24 * k, 0.08 * k, 0.008, 0.28 * k, 0.008);
+        [-0.22, 0.22].forEach(function (o) {
+          self.part('box', panel, 0.05 * k, by - 0.03, o * k * kb, 0.2 * k, 0.1 * k, 0.08 * k);
+          self.part('box', dark, 0.25 * k, by - 0.03, o * k * kb, 0.3 * k, 0.03 * k, 0.03 * k);
+          if (assault) self.part('box', dark, 0.25 * k, by - 0.06, o * k * kb, 0.28 * k, 0.03 * k, 0.03 * k);
+        });
+      }
+      break;
+    }
     case 'Luft': {
       if (helio) {
-        this.part('sphere', P.hull, 0, 0.1, 0, 0.46, 0.3, 0.46);
-        this.glowPart('sphere', P.glow, 0, 0.06, 0, 0.3, 0.18, 0.3);
+        this.part('sphere', hull, 0, 0.12, 0, 0.46, 0.28, 0.46);
+        this.part('cyl20', P.trim, 0, 0.06, 0, 0.47, 0.02, 0.47);
+        this.glowPart('sphere', P.glow, 0, 0.04, 0, 0.3, 0.16, 0.3);
         for (var j = 0; j < 6; j++) {
           var ja = j / 6 * Math.PI * 2, sway = Math.sin(t * 3 + j) * 0.05;
-          this.beam('fx', [1, 0.72, 0.4], 0.7, [Math.cos(ja) * 0.15, 0, Math.sin(ja) * 0.15], [Math.cos(ja) * 0.18 + sway, -0.5, Math.sin(ja) * 0.18 - sway], 0.025);
+          this.beam('lit', P.flesh, 1, [Math.cos(ja) * 0.15, 0, Math.sin(ja) * 0.15], [Math.cos(ja) * 0.18 + sway, -0.5, Math.sin(ja) * 0.18 - sway], 0.03);
         }
       } else {
+        // Drohnen mit Mantelpropellern wie in den Konzeptbildern
         var big = d.id === 'terraner-bomberdrohne' ? 1.35 : 1;
-        this.part('cyl3', P.hull, -0.02 * big, 0, 0, 0.75 * big, 0.04, 0.6 * big, 0, Math.PI, 0);
-        this.part('box', body, 0.02, 0.04, 0, 0.42 * big, 0.08, 0.12);
-        this.part('box', P.panel, 0.18 * big, 0.06, 0, 0.12, 0.06, 0.09);
+        this.part('cyl3', hull, -0.02 * big, 0, 0, 0.75 * big, 0.04, 0.6 * big, 0, Math.PI, 0);
+        this.part('box', panel, 0.02, 0.04, 0, 0.46 * big, 0.08, 0.13);
+        this.part('box', team, -0.05, 0.085, 0, 0.16 * big, 0.006, 0.05);
+        this.glowPart('box', P.glow, 0.25 * big, 0.05, 0, 0.004, 0.02, 0.08);
         [-0.22, 0.22].forEach(function (o) {
-          self.part('cyl8', dark, -0.12 * big, 0.02, o * big, 0.14, 0.05, 0.14);
-          self.glowPart('cyl8', P.glow, -0.12 * big, 0.0, o * big, 0.1, 0.03, 0.1);
+          self.part('cyl12', dark, 0.02 * big, 0.02, o * big, 0.18, 0.05, 0.18);
+          self.part('box', P.metal, 0.02 * big, 0.03, o * big, 0.16, 0.006, 0.02, t * 30);
+          self.glowPart('cyl8', P.glow, -0.26 * big, 0.04, o * 0.5 * big, 0.06, 0.03, 0.06, 0, 0, Math.PI / 2);
         });
-        this.glowPart('sphere', P.glow, -0.24 * big, 0.04, 0, 0.08, 0.06, 0.08);
+        if (big === 1) [-0.04, 0.04].forEach(function (o) { self.part('box', dark, 0.3, 0.0, o, 0.3, 0.02, 0.02); });
       }
       break;
     }
     default:
-      this.part('cyl8', body, 0, 0.2, 0, d.radius, 0.4, d.radius);
+      this.part('cyl8', hull, 0, 0.2, 0, d.radius, 0.4, d.radius);
   }
 };
 

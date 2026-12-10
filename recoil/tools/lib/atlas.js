@@ -9,12 +9,14 @@ const M = { HULL: 0, HULL2: 1, DARK: 2, TEAM: 3, TEAMPANEL: 4, GLOW: 5, GLASS: 6
   PAD: 9, HAZARD: 10, ORGANIC: 11, GLOWW: 12, ORGANIC2: 13, CRYSTAL: 14, TRACK: 15 };
 
 const PALETTES = {
-  terraner: { HULL: '#8d98a3', HULL2: '#55606d', DARK: '#272c33', LIGHT: '#c9d1d8', METAL: '#a2abb3', GLOW: '#74d4ff',
-    GLASS: '#14212e', PAD: '#53575c', ORGANIC: '#3b4048', ORGANIC2: '#6f7882', CRYSTAL: '#9fe3ff', TRACK: '#212428',
-    VEIN: '#5bc8ff', TEAMBASE: '#5d6876' },
-  heliopathen: { HULL: '#b48a5c', HULL2: '#7a5034', DARK: '#33241d', LIGHT: '#e6cfa6', METAL: '#c9a46f', GLOW: '#ffb347',
-    GLASS: '#3b1e14', PAD: '#5e4a3a', ORGANIC: '#8d4f5f', ORGANIC2: '#c4888c', CRYSTAL: '#ffd47a', TRACK: '#2d211b',
-    VEIN: '#ffae3d', TEAMBASE: '#7a5034' }
+  // Nach den Konzeptbildern: dunkles Geschützmetall, gelbe Kennzeichnungen, blaue Lichtleisten
+  terraner: { HULL: '#5d636b', HULL2: '#41464d', DARK: '#1d2025', LIGHT: '#7b8189', METAL: '#8e949b', GLOW: '#4cb6ff',
+    GLASS: '#0f1a26', PAD: '#4d5156', ORGANIC: '#2e3238', ORGANIC2: '#565c64', CRYSTAL: '#9fe3ff', TRACK: '#1a1c20',
+    VEIN: '#4cb6ff', TEAMBASE: '#4a5058', MARK: '#d9a521', LAMP: '#5cc4ff' },
+  // Geschwärzte Bronze mit Goldkanten, glühende Spalten, mauvefarbenes Tentakelgewebe
+  heliopathen: { HULL: '#5a3f2a', HULL2: '#33251c', DARK: '#1d140e', LIGHT: '#8a6433', METAL: '#c4964f', GLOW: '#ff9a2e',
+    GLASS: '#2a120a', PAD: '#4a3c31', ORGANIC: '#8e6470', ORGANIC2: '#3b2a22', CRYSTAL: '#ffc46a', TRACK: '#21170f',
+    VEIN: '#ff9a2e', TEAMBASE: '#3e2b1f', MARK: '#d2a04e', LAMP: '#ffa040' }
 };
 
 function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
@@ -113,13 +115,31 @@ function atlas(faction, seed) {
     const drip = nz(u * 4, v * 0.25, 16, 2);
     const grime = clamp((0.28 - v) * 2.6, 0, 1) * 0.55 + smooth(0.62, 0.8, drip) * 0.18 * (1 - v);
     c = mix(c, [42, 34, 28], grime);
-    return { c, gloss: (opt.gloss || 70) * (1 - grime * 0.7) + wear * 60 };
+    let illum = 0;
+    if (opt.marks !== false) {
+      const h = ((p.id * 2654435761) >>> 0) % 97;
+      if (helio) {
+        // Goldkante entlang der Fugen, vereinzelt glühende Spalte
+        if (px >= 1.0 && px < 2.6) c = mix(c, C.MARK, 0.7);
+        if (h < 9 && p.fv > 0.42 && p.fv < 0.58 && p.fu > 0.2 && p.fu < 0.8 && px > 3) { c = mix(C.LAMP, [255, 230, 170], 0.3); illum = 210; }
+      } else {
+        // Gelbe Kennzeichen in einer Paneelecke und blaue Lichtpunkte
+        const cu = h % 2 ? p.fu : 1 - p.fu, cv = h % 3 ? p.fv : 1 - p.fv;
+        if (h < 22 && cu > 0.1 && cu < (h < 8 ? 0.55 : 0.28) && cv > 0.12 && cv < 0.24) c = mix(C.MARK, [255, 255, 255], 0).map((x) => x * (0.85 + n1 * 0.2));
+        if (h >= 22 && h < 28 && cv > 0.7 && cv < 0.82) {
+          const dots = (p.fu * 5) % 1;
+          if (p.fu > 0.15 && p.fu < 0.85 && dots > 0.25 && dots < 0.75) { c = mix(C.LAMP, [255, 255, 255], 0.35); illum = 230; }
+        }
+        if (h >= 28 && h < 33 && Math.abs(p.fu - 0.5) < 0.35 && Math.abs(p.fv - 0.5) < 0.05) c = C.MARK.map((x) => x * 0.9);
+      }
+    }
+    return { c, illum, gloss: (opt.gloss || 70) * (1 - grime * 0.7) + wear * 60 };
   }
 
   const paint = {
-    [M.HULL]: (u, v) => painted(u, v, C.HULL, { rows: 2, cols: [2, 3] }),
-    [M.HULL2]: (u, v) => painted(u, v, C.HULL2, { rows: 3, cols: [2, 4, 3] }),
-    [M.LIGHT]: (u, v) => painted(u, v, C.LIGHT, { rows: 2, cols: [3, 2], gloss: 90 }),
+    [M.HULL]: (u, v) => painted(u, v, C.HULL, { rows: 4, cols: [3, 4, 2, 3] }),
+    [M.HULL2]: (u, v) => painted(u, v, C.HULL2, { rows: 4, cols: [3, 5, 4, 2] }),
+    [M.LIGHT]: (u, v) => painted(u, v, C.LIGHT, { rows: 3, cols: [3, 2, 4], gloss: 90 }),
     [M.DARK]: (u, v) => {
       // Maschinenteile: Lüftungsgitter und Schrauben
       const r = painted(u, v, C.DARK, { rows: 2, cols: [2, 2], rivets: false, gloss: 50 });
@@ -203,21 +223,30 @@ function atlas(faction, seed) {
       return { c: C.TRACK.map((x) => x * k * (0.85 + n1 * 0.3)), gloss: 40 + (link > 0.18 && link < 0.3 ? 80 : 0) };
     },
     [M.ORGANIC]: (u, v) => {
-      // Gewebe mit Zellen und leuchtenden Adern (Heliopathen) bzw. Kabel/Gummi (Terraner)
-      const cc = cells(u, v), n1 = nz(u, v, 8, 4);
-      let c = C.ORGANIC.map((x) => x * (0.75 + cc.d1 * 1.2 + n1 * 0.15));
-      let illum = 0;
-      if (cc.edge < 0.018) {
-        if (helio) { c = mix(c, C.VEIN, 0.75); illum = 150; } else c = c.map((x) => x * 0.6);
+      // Heliopathen: feuchtes Tentakelgewebe mit Saugnäpfen und schwach glühenden Adern; Terraner: Kabel/Gummi
+      const cc = cells(u, v), n1 = nz(u, v, 8, 4), n2 = nz(u + 0.4, v, 24, 3);
+      if (helio) {
+        let c = mix(C.ORGANIC.map((x) => x * 0.62), C.ORGANIC.map((x) => x * 1.25), smooth(0.2, 0.75, n1));
+        c = mix(c, [70, 38, 48], smooth(0.62, 0.8, n2) * 0.5);
+        // Saugnäpfe: Reihen kleiner Ringe
+        const su = (u * 6) % 1, sv = (v * 6 + (Math.floor(u * 6) % 2) * 0.5) % 1;
+        const d = Math.hypot(su - 0.5, sv - 0.5);
+        if (d < 0.32) c = d > 0.22 ? c.map((x) => Math.min(255, x * 1.35)) : c.map((x) => x * 0.6);
+        let illum = 0;
+        if (cc.edge < 0.006) { c = mix(c, C.VEIN, 0.4); illum = 70; }
+        return { c, illum, gloss: 175 };
       }
-      return { c, illum, gloss: helio ? 150 : 40 };
+      let c = C.ORGANIC.map((x) => x * (0.75 + cc.d1 * 1.2 + n1 * 0.15));
+      if (cc.edge < 0.018) c = c.map((x) => x * 0.6);
+      return { c, gloss: 40 };
     },
     [M.ORGANIC2]: (u, v) => {
-      // Chitinschuppen
-      const sc = scales(u, v * 1.0), n1 = nz(u, v, 16, 3);
-      const k = 0.7 + clamp(sc.edge * 9, 0, 0.45) + n1 * 0.12;
-      const c = C.ORGANIC2.map((x) => x * k);
-      return { c: sc.edge < 0.012 ? c.map((x) => x * 0.5) : c, gloss: 170 };
+      // Segmentierte Panzerschuppen mit hellen Kanten (Heliopathen: Gold auf geschwärzter Bronze)
+      const sc = scales(u, v), n1 = nz(u, v, 16, 3);
+      const k = 0.75 + clamp(sc.edge * 9, 0, 0.4) + n1 * 0.15;
+      let c = C.ORGANIC2.map((x) => x * k);
+      if (sc.edge < 0.016) c = sc.edge < 0.007 ? c.map((x) => x * 0.4) : mix(c, C.MARK, 0.75);
+      return { c, gloss: 160 };
     },
     [M.CRYSTAL]: (u, v) => {
       const fac = Math.abs(((u * 3 + v * 2) % 1) - 0.5);

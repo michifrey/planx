@@ -30,7 +30,64 @@ class Piece {
   constructor(name, parent, offset) {
     this.name = name; this.parent = parent; this.offset = offset || [0, 0, 0];
     this.children = []; this.verts = []; this.tris = [];
+    this.xf = null; // optionale Drehung + Verschiebung für alle folgenden Flächen
     if (parent) parent.children.push(this);
+  }
+  // Baut mit gedrehtem Koordinatensystem: Achsen ax, ay, az (Einheitsvektoren) und Ursprung o.
+  // Verschachtelbar; die Funktion f(p) zeichnet in lokalen Koordinaten.
+  frame(o, ax, ay, az, f) {
+    const prev = this.xf;
+    const T = (q) => add(o, add(add(scale(ax, q[0]), scale(ay, q[1])), scale(az, q[2])));
+    const R = (n) => norm(add(add(scale(ax, n[0]), scale(ay, n[1])), scale(az, n[2])));
+    this.xf = prev ? { p: (q) => prev.p(T(q)), n: (n) => prev.n(R(n)) } : { p: T, n: R };
+    try { f(this); } finally { this.xf = prev; }
+    return this;
+  }
+  // Rahmen, dessen z-Achse von a nach b zeigt (Länge |b−a|); up gibt die ungefähre y-Richtung vor.
+  along(a, b, up, f) {
+    const d = sub(b, a), len = Math.hypot(d[0], d[1], d[2]) || 1e-6;
+    const az = scale(d, 1 / len);
+    let u = up || [0, 1, 0];
+    if (Math.abs(dot(norm(u), az)) > 0.97) u = Math.abs(az[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
+    const ax = norm(cross(u, az)), ay = cross(az, ax);
+    return this.frame(a, ax, ay, az, (p) => f(p, len));
+  }
+  // Quader zwischen zwei Punkten (Querschnitt w × h, oben nach 'up').
+  beam(a, b, w, h, mat, opt) {
+    return this.along(a, b, opt && opt.up, (p, len) => p.box([0, 0, len / 2], [w, h, len + ((opt && opt.extra) || 0)], mat, opt));
+  }
+  // Schlauch entlang eines Pfades: pts Punkte, rad Radien je Punkt, mats optional Material je Abschnitt.
+  // Glatte Normalen, Rahmen mit paralleler Weiterführung (keine Verdrehung).
+  tube(pts, rad, mat, opt) {
+    opt = opt || {};
+    const seg = opt.seg || 8, n = pts.length;
+    const T = pts.map((p, i) => norm(sub(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)])));
+    let ref = Math.abs(T[0][1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    let N = norm(cross(cross(T[0], ref), T[0]));
+    const frames = [];
+    for (let i = 0; i < n; i++) {
+      if (i > 0) { const b = cross(T[i], N); N = norm(cross(b, T[i])); }
+      frames.push([N, cross(T[i], N)]);
+    }
+    const P = (i, k) => { const a = (k / seg) * Math.PI * 2, [u, v] = frames[i]; return add(pts[i], add(scale(u, Math.cos(a) * rad[i]), scale(v, Math.sin(a) * rad[i]))); };
+    const Nn = (i, k) => { const a = (k / seg) * Math.PI * 2, [u, v] = frames[i]; return norm(add(scale(u, Math.cos(a)), scale(v, Math.sin(a)))); };
+    let acc = 0;
+    for (let i = 0; i < n - 1; i++) {
+      const L = Math.hypot(...sub(pts[i + 1], pts[i]));
+      const v0 = acc / CELL_ELMOS, v1 = (acc + L) / CELL_ELMOS; acc += L;
+      const m = Array.isArray(mat) ? mat[i % mat.length] : (opt.mats ? opt.mats(i) : mat);
+      for (let k = 0; k < seg; k++) {
+        const tri = (x) => 1 - Math.abs((x % 2) - 1);
+        const u0 = tri((k / seg) * 2) * 0.9, u1 = tri(((k + 1) / seg) * 2) * 0.9;
+        const vv0 = v0 % 1, vv1 = vv0 + (v1 - v0);
+        const q = [P(i, k), P(i, k + 1), P(i + 1, k + 1), P(i + 1, k)];
+        this.face(q, m, [[u0, vv0], [u1, vv0], [u1, Math.min(1, vv1)], [u0, Math.min(1, vv1)]], [Nn(i, k), Nn(i, k + 1), Nn(i + 1, k + 1), Nn(i + 1, k)]);
+      }
+    }
+    if (opt.capEnd !== false && rad[n - 1] > 0.05) {
+      for (let k = 0; k < seg; k++) this.face([P(n - 1, k), P(n - 1, k + 1), pts[n - 1]].reverse(), opt.capMat != null ? opt.capMat : (Array.isArray(mat) ? mat[0] : mat), [[0, 0], [1, 0], [0.5, 1]]);
+    }
+    return this;
   }
   origin() {
     const o = this.offset.slice();
@@ -41,6 +98,7 @@ class Piece {
   // uvs: optionale Zell-Koordinaten (0–1); sonst planare Abbildung mit fester Texeldichte.
   // normals: optionale Normalen je Punkt (für glatte Rundungen), sonst flach.
   face(pts, mat, uvs, normals) {
+    if (this.xf) { const xf = this.xf; pts = pts.map(xf.p); if (normals) normals = normals.map(xf.n); }
     const n = normal(pts[0], pts[1], pts[2]);
     const r = cellRect(mat);
     let local = uvs;

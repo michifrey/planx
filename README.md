@@ -24,6 +24,8 @@ Erste Schritte: Pioniere wählen → `B` (Bauen) → `E` (Energieanlage) und pla
 | --- | --- |
 | ![Terranische Basis im Browser-Prototyp](prototyp/docs/prototyp-basis.jpg) | ![Konvent-Marines greifen die Heliopathen-Basis an](prototyp/docs/prototyp-angriff.jpg) |
 
+![Einheiten beider Völker im Browser-Prototyp: oben Terraner, unten Heliopathen](prototyp/docs/prototyp-einheiten.jpg)
+
 ### 2. Recoil-Version: echte RTS-Engine (Desktop)
 
 Dieselbe Spielidee auf der [Recoil-Engine](https://github.com/beyond-all-reason/RecoilEngine), mit eigener Oberfläche, 3D-Modellen und KI. Sie braucht etwas Einrichtung:
