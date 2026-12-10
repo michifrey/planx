@@ -2,13 +2,52 @@
 
 Ein Science-Fiction-Universum für ein Weltraum-Strategiespiel mit sechs Völkern, orbitaler Flottenführung, planetaren Landungen, Echtzeit-Basisbau, Kolonisation, Handel und Wurmlochreisen.
 
-**Status:** Weltbibel und Game-Design-Grundlage v0.1 mit einem ersten spielbaren RTS-Prototyp. Alle Welten, historischen Angaben, Sprachen und Spielwerte sind fiktiv. Zahlenwerte sind ein erster Designstand, kein getestetes Balancing.
+**Status:** Weltbibel und Game-Design-Grundlage v0.1, ein spielbarer RTS-Prototyp im Browser und ein lauffähiger Versuch auf der Recoil-Engine. Alle Welten, historischen Angaben, Sprachen und Spielwerte sind fiktiv. Zahlenwerte sind ein erster Designstand, kein getestetes Balancing.
 
 ![Sternenarmada](artwork/terraner/flagship-40km-command-rework.png)
+
+## Jetzt spielen
+
+Es gibt zwei spielbare Fassungen. In beiden führt man den Terranischen Konvent gegen eine Heliopathen-KI: Basis aufbauen, Rohstoffe fördern, Armee bauen, die gegnerische Basis zerstören.
+
+### 1. Browser-Prototyp: sofort spielbar
+
+```bash
+git clone https://github.com/michifrey/planx.git
+```
+
+Danach `planx/prototyp/index.html` im Browser öffnen (Doppelklick genügt). Kein Server, keine Installation. Im Startfenster Kartennummer und KI-Stufe wählen und „Landung bestätigen“ klicken.
+
+Erste Schritte: Pioniere wählen → `B` (Bauen) → `E` (Energieanlage) und platzieren, dann Förderstationen an Erz und Kristall. Linksklick wählt aus, Rechtsklick bewegt und greift an, `A` + Klick ist Angriffsbewegung, `F1` zeigt alle Tasten. Alle Tasten und Regeln stehen im [Prototyp-README](prototyp/README.md).
+
+| Basis nach sieben Minuten | Angriff auf die Heliopathen |
+| --- | --- |
+| ![Terranische Basis im Browser-Prototyp](prototyp/docs/prototyp-basis.jpg) | ![Konvent-Marines greifen die Heliopathen-Basis an](prototyp/docs/prototyp-angriff.jpg) |
+
+### 2. Recoil-Version: echte RTS-Engine (Desktop)
+
+Dieselbe Spielidee auf der [Recoil-Engine](https://github.com/beyond-all-reason/RecoilEngine), mit eigener Oberfläche, 3D-Modellen und KI. Sie braucht etwas Einrichtung:
+
+1. Recoil-Engine besorgen ([Releases](https://github.com/beyond-all-reason/RecoilEngine/releases) oder selbst bauen).
+2. Spieldaten und Karte erzeugen (braucht Node.js): `npm run recoil:build`
+3. Starten:
+
+```bash
+SPRING_DATADIR="$PWD/recoil:/pfad/zu/RecoilEngine/build" /pfad/zu/RecoilEngine/build/spring --write-dir ~/.planx-recoil recoil/scripts/gegen-ki.txt
+```
+
+Statt `gegen-ki.txt` zeigt `ki-gegen-ki.txt` zwei KIs gegeneinander, `ui-demo.txt` spielt mit Autopilot. Einzelheiten zu Engine, Datenpfaden und Einstellungen stehen im [Recoil-README](recoil/README.md).
+
+| Terraner | Heliopathen |
+| --- | --- |
+| ![Recoil-Version: Oberfläche der Terraner](recoil/docs/oberflaeche-terraner.jpg) | ![Recoil-Version: Oberfläche der Heliopathen](recoil/docs/oberflaeche-heliopathen.jpg) |
+
+![Die 17 Einheiten- und Gebäudemodelle der Recoil-Version](recoil/docs/modelle.jpg)
 
 ## Einstieg
 
 - [**Spielbarer Prototyp: Landung auf Boreas**](prototyp/README.md) — `prototyp/index.html` im Browser öffnen
+- [**Recoil-Version**](recoil/README.md) — dasselbe Spiel auf einer echten RTS-Engine
 - [UI-Plan und klickbarer Entwurf](docs/ui/README.md)
 - [Zoombare Sternenkarte](sternenkarte.html)
 - [Weltbibel und Kanon](docs/lore/weltbibel.md)
