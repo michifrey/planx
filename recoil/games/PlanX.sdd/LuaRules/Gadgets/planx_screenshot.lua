@@ -1,5 +1,6 @@
 -- Automatische Bildschirmfotos für die Dokumentation
 -- (Modoption planx_shots = "Minute:x:z:Abstand:Neigung[:Auswahl]|…", Auswahl: hq, bau, werk, armee, keine).
+-- x = z = 0 richtet die Kamera auf die dichteste Gruppe der Auswahl aus und folgt ihr bis zum Bild.
 -- Nur aktiv, wenn die Option gesetzt ist. Nach dem letzten Bild wird das Spiel beendet.
 function gadget:GetInfo()
   return {
@@ -49,6 +50,34 @@ local function pick(kind)
   return out
 end
 
+-- Kamera auf den Schuss ausrichten; bei x = z = 0 auf die Mitte der gewählten Einheiten
+local function aim(s, units)
+  local x, z = s.x, s.z
+  if x == 0 and z == 0 and units and #units > 0 then
+    -- Mitte der dichtesten Gruppe: Einheit mit den meisten Nachbarn im Umkreis, dann deren Umgebung mitteln
+    local pos = {}
+    for _, u in ipairs(units) do
+      local ux, _, uz = Spring.GetUnitPosition(u)
+      if ux then pos[#pos + 1] = { ux, uz } end
+    end
+    local best, bestN = nil, -1
+    for _, a in ipairs(pos) do
+      local n = 0
+      for _, b in ipairs(pos) do if (a[1] - b[1]) ^ 2 + (a[2] - b[2]) ^ 2 < 300 ^ 2 then n = n + 1 end end
+      if n > bestN then best, bestN = a, n end
+    end
+    if best then
+      local sx, sz, n = 0, 0, 0
+      for _, b in ipairs(pos) do
+        if (best[1] - b[1]) ^ 2 + (best[2] - b[2]) ^ 2 < 300 ^ 2 then sx, sz, n = sx + b[1], sz + b[2], n + 1 end
+      end
+      x, z = sx / n, sz / n
+    end
+  end
+  Spring.SetCameraState({ name = "spring", mode = 2, px = x, py = Spring.GetGroundHeight(x, z), pz = z,
+    dist = s.h, rx = s.rx, ry = 0.0, rz = 0, fov = 45 }, 0)
+end
+
 function gadget:Initialize()
   Spring.SendCommands("hideinterface 0")
 end
@@ -59,10 +88,12 @@ function gadget:GameFrame(f)
   if f == 1 and FAST > 1 then setSpeed(FAST) end
   if armed == 0 and f >= s.frame - 90 then
     if FAST > 1 then setSpeed(1) end
-    Spring.SetCameraState({ name = "spring", mode = 2, px = s.x, py = Spring.GetGroundHeight(s.x, s.z), pz = s.z,
-      dist = s.h, rx = s.rx, ry = 0.0, rz = 0, fov = 45 }, 0)
     armed = 1
-    if s.sel then Spring.SelectUnitArray(s.sel == "keine" and {} or pick(s.sel)) end
+    s.units = s.sel and (s.sel == "keine" and {} or pick(s.sel)) or nil
+    if s.units then Spring.SelectUnitArray(s.units) end
+    aim(s, s.units)
+  elseif armed == 1 and f < s.frame then
+    if s.x == 0 and s.z == 0 then aim(s, s.units) end
   elseif armed == 1 and f >= s.frame then
     Spring.SendCommands("screenshot png")
     Spring.Echo(string.format("PLANX_SHOT %d bei Minute %.1f", idx, f / 1800))

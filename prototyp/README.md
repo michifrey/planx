@@ -10,7 +10,7 @@ Der Terranische Konvent ist auf der Eiswelt Boreas im Haven-System gelandet. Geg
 
 - **3D-Ansicht (Babylon.js):**
   - Orthografische Kamera im isometrischen Blickwinkel, Sonnenlicht mit Echtzeitschatten, Bloom für Leuchtteile, ACES-Tonemapping, Kantenglättung und Vignette.
-  - Gebäude und Einheiten sind prozedurale 3D-Modelle aus wenigen Grundkörpern, je Fraktion eigene Formen: Terraner hell, kantig und modular mit Teamfarbe als Akzent, Heliopathen in Bronze mit Kuppeln, Stacheln und Glut.
+  - Gebäude und Einheiten sind prozedurale 3D-Modelle aus wenigen Grundkörpern, je Fraktion eigene Formen nach den Konzeptbildern: Terraner in dunklem Geschützmetall mit gelben Kennzeichen und blauen Lichtern (Marines, Walker mit rückwärts geknickten Beinen, vierbeiniger Belagerungswalker, Kettenpanzer mit Schürzen, Drohnen mit Mantelpropellern), Heliopathen als Tentakelwesen in Bronze-Exoskeletten mit Goldkamm und Glut. Die Teamfarbe ist nur ein schmaler Kennstreifen.
   - Gezeichnet wird mit Thin Instances: ein Draw-Call je Grundkörper und Material, unabhängig von der Zahl der Einheiten.
   - Gelände als Höhenmodell mit Klippenwänden, abgeschrägten Klippenecken, Rampen, Felsnadeln und Schneeverwehungen; Nebel des Krieges liegt als weiche Lichtkarte darüber.
   - Animationen: Bohrtürme, Rauch, Werkstatttore, Radarschüsseln, laufende Mechs und Exoläufer, schwebende Drohnen und Quallen, Mündungsfeuer, Granaten im Bogen und Explosionen.
